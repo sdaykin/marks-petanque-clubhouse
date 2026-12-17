@@ -458,7 +458,7 @@ const CONCEPTS = [
   { id: '07', key: '07_Club_Boulistes',   name: 'Le Club des Boulistes', tag: 'Racing-Green Paneling · Trophies',      thumb: '../images/cycles/07_club_boulistes_doorway.jpg?v=6' },
   { id: '08', key: '08_Cabane_Cassis',    name: 'La Cabane de Cassis',   tag: 'Coastal Shiplap · 6-Seat L-Lounge',     thumb: '../images/cycles/08_cabane_cassis_doorway.jpg?v=6' },
   { id: '09', key: '09_Atelier_Hiver',    name: 'L\'Atelier d\'Hiver',   tag: 'Ochre Plaster · Corner Wood Stove',     thumb: '../images/cycles/09_atelier_hiver_doorway.jpg?v=6' },
-  { id: '10', key: '10_Maison_Ricard',    name: '★ La Maison Ricard',    tag: 'Ricard Y/B · Medals · Stove · Smart Bed', thumb: '../images/cycles/10_maison_ricard_doorway.jpg?v=6' },
+  { id: '10', key: '10_Maison_Ricard',    name: '★ La Maison Ricard',    tag: 'Ricard Y/B · Medals · Stove · Smart Bed', thumb: '../images/cycles/10_maison_ricard_doorway.jpg?v=8' },
 ];
 const CONCEPT_BY_KEY = Object.fromEntries(CONCEPTS.map((c, i) => [c.key, { ...c, idx: i }]));
 
@@ -907,7 +907,7 @@ window.addEventListener('keyup', (e) => {
 // Load the mobile-optimized 10-interior Blender GLB (cache-busted!)
 const gltfLoader = new GLTFLoader();
 gltfLoader.load(
-  './marks_clubhouse_all10.glb?v=6',
+  './marks_clubhouse_all10.glb?v=8',
   (gltf) => {
     const root = gltf.scene;
     scene.add(root);
