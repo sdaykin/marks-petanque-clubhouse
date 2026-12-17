@@ -139,16 +139,16 @@
 <canvas id="gl"></canvas>
 
 <div class="bottom-hud">
-  <div class="hint" id="hint">Drag to look 360° · Swipe bar below or tap All 11 rooms</div>
+  <div class="hint" id="hint">Drag to look 360° · Swipe bar below or tap All 12 views</div>
   <div class="picker-dock" id="picker-dock">
     <div class="dock-row">
       <button class="step-btn" onclick="stepRoom(-1)" aria-label="Previous 360 view">‹</button>
-      <button class="picker-trigger" id="picker-trigger" onclick="openSheet()" aria-label="Choose from all 11 360 views">
+      <button class="picker-trigger" id="picker-trigger" onclick="openSheet()" aria-label="Choose from all 12 360 views">
         <span class="picker-main">
-          <span class="picker-count" id="picker-count">1 / 11</span>
+          <span class="picker-count" id="picker-count">1 / 12</span>
           <span class="picker-name" id="picker-name">Le Café Ricard</span>
         </span>
-        <span class="picker-all">All 11 ▴</span>
+        <span class="picker-all">All 12 ▴</span>
       </button>
       <button class="step-btn" onclick="stepRoom(1)" aria-label="Next 360 view">›</button>
     </div>
@@ -161,8 +161,8 @@
   <div class="sheet-grab"></div>
   <div class="sheet-head">
     <div>
-      <strong>Choose 360° Panorama (11 Views)</strong>
-      <span>Tap any clubhouse interior or the outdoor decking</span>
+      <strong>Choose 360° Panorama (12 Views)</strong>
+      <span>Tap any of the 11 clubhouse interiors or the outdoor decking</span>
     </div>
     <button class="sheet-close" onclick="closeSheet()" aria-label="Close">✕</button>
   </div>
@@ -171,17 +171,18 @@
 
 <script>
 const ROOMS = [
-  { id: '01', name: '1. Le Café Ricard',        tag: 'Navy Slats · Glass Fridge',     file: './pano_360_01_cafe_ricard.jpg?v=6',    thumb: '../images/cycles/01_cafe_ricard_doorway.jpg?v=6',    yaw: -0.15, pitch: -0.05 },
-  { id: '02', name: '2. L\'Atelier Bar',        tag: 'Zinc Bar · Cement Tiles',       file: './pano_360_02_atelier_bar.jpg?v=6',    thumb: '../images/cycles/02_atelier_bar_doorway.jpg?v=6',    yaw: 0.05,  pitch: -0.04 },
-  { id: '03', name: '3. Salon de Provence',     tag: 'Apex Gallery Plinth Clock',     file: './pano_360_03_salon_provence.jpg?v=6', thumb: '../images/cycles/03_salon_provence_doorway.jpg?v=6', yaw: 0.0,   pitch: -0.05 },
-  { id: '04', name: '4. Le Comptoir Ouvert',    tag: 'Match-Day Serving Hatch',       file: './pano_360_04_bistrot_terrasse.jpg?v=6', thumb: '../images/cycles/04_bistrot_terrasse_doorway.jpg?v=6', yaw: -0.10, pitch: -0.05 },
-  { id: '05', name: '5. La Gare de Provence',   tag: 'Station Clock · Drinks Trolley',file: './pano_360_05_gare_de_provence.jpg?v=6', thumb: '../images/cycles/05_gare_de_provence_doorway.jpg?v=6', yaw: 0.0,  pitch: -0.05 },
-  { id: '06', name: '6. La Cave à Pastis',      tag: 'Limestone · Wine Bottle Rack',  file: './pano_360_06_cave_provencale.jpg?v=6',  thumb: '../images/cycles/06_cave_provencale_doorway.jpg?v=6',  yaw: -0.10, pitch: -0.05 },
-  { id: '07', name: '7. Le Club des Boulistes', tag: 'Racing Green · Trophies & Map', file: './pano_360_07_club_boulistes.jpg?v=6',   thumb: '../images/cycles/07_club_boulistes_doorway.jpg?v=6',   yaw: 0.05,  pitch: -0.05 },
-  { id: '08', name: '8. La Cabane de Cassis',   tag: 'Coastal Shiplap · 6-Seat Lounge',file: './pano_360_08_cabane_cassis.jpg?v=6',   thumb: '../images/cycles/08_cabane_cassis_doorway.jpg?v=6',   yaw: -0.10, pitch: -0.05 },
-  { id: '09', name: '9. L\'Atelier d\'Hiver',   tag: 'Ochre Plaster · Wood Stove',    file: './pano_360_09_atelier_hiver.jpg?v=6',    thumb: '../images/cycles/09_atelier_hiver_doorway.jpg?v=6',   yaw: -0.05, pitch: -0.05 },
-  { id: '10', name: '★ 10. La Maison Ricard',   tag: 'Ricard Y/B · Medals · Smart Bed',file: './pano_360_10_maison_ricard.jpg?v=8',   thumb: '../images/cycles/10_maison_ricard_doorway.jpg?v=8',   yaw: -0.08, pitch: -0.05 },
-  { id: 'dk', name: 'Outdoor Decking & Piste',  tag: 'Garden · Stream · Boules Piste',file: './pano_360_decking_piste.jpg?v=6',       thumb: '../images/cycles/00_exterior_golden_hour.jpg?v=5',    yaw: 0.0,   pitch: -0.06 },
+  { id: '01', name: '1. Le Café Ricard',        tag: 'Navy Slats · Glass Fridge',     file: './pano_360_01_cafe_ricard.jpg?v=6',       thumb: '../images/cycles/01_cafe_ricard_doorway.jpg?v=6',       yaw: -0.15, pitch: -0.05 },
+  { id: '02', name: '2. L\'Atelier Bar',        tag: 'Zinc Bar · Cement Tiles',       file: './pano_360_02_atelier_bar.jpg?v=6',       thumb: '../images/cycles/02_atelier_bar_doorway.jpg?v=6',       yaw: 0.05,  pitch: -0.04 },
+  { id: '03', name: '3. Salon de Provence',     tag: 'Apex Gallery Plinth Clock',     file: './pano_360_03_salon_provence.jpg?v=6',    thumb: '../images/cycles/03_salon_provence_doorway.jpg?v=6',    yaw: 0.0,   pitch: -0.05 },
+  { id: '04', name: '4. Le Comptoir Ouvert',    tag: 'Match-Day Serving Hatch',       file: './pano_360_04_bistrot_terrasse.jpg?v=6',  thumb: '../images/cycles/04_bistrot_terrasse_doorway.jpg?v=6',  yaw: -0.10, pitch: -0.05 },
+  { id: '05', name: '5. La Gare de Provence',   tag: 'Station Clock · Drinks Trolley',file: './pano_360_05_gare_de_provence.jpg?v=6',  thumb: '../images/cycles/05_gare_de_provence_doorway.jpg?v=6',  yaw: 0.0,   pitch: -0.05 },
+  { id: '06', name: '6. La Cave à Pastis',      tag: 'Limestone · Wine Bottle Rack',  file: './pano_360_06_cave_provencale.jpg?v=6',   thumb: '../images/cycles/06_cave_provencale_doorway.jpg?v=6',   yaw: -0.10, pitch: -0.05 },
+  { id: '07', name: '7. Le Club des Boulistes', tag: 'Racing Green · Trophies & Map', file: './pano_360_07_club_boulistes.jpg?v=6',    thumb: '../images/cycles/07_club_boulistes_doorway.jpg?v=6',    yaw: 0.05,  pitch: -0.05 },
+  { id: '08', name: '8. La Cabane de Cassis',   tag: 'Coastal Shiplap · 6-Seat Lounge',file: './pano_360_08_cabane_cassis.jpg?v=6',    thumb: '../images/cycles/08_cabane_cassis_doorway.jpg?v=6',     yaw: -0.10, pitch: -0.05 },
+  { id: '09', name: '9. L\'Atelier d\'Hiver',   tag: 'Ochre Plaster · Wood Stove',    file: './pano_360_09_atelier_hiver.jpg?v=6',     thumb: '../images/cycles/09_atelier_hiver_doorway.jpg?v=6',     yaw: -0.05, pitch: -0.05 },
+  { id: '10', name: '★ 10. La Maison Ricard',   tag: 'Yacht Smart · Wall Bar · Cooler',file: './pano_360_10_maison_ricard.jpg?v=9',    thumb: '../images/cycles/10_maison_ricard_doorway.jpg?v=9',     yaw: -0.08, pitch: -0.05 },
+  { id: '11', name: '★ 11. Le Salon Lagun',     tag: '5-Seat L-Lounge · Lagun 360°',  file: './pano_360_11_lagun_l_clubhouse.jpg?v=9', thumb: '../images/cycles/11_lagun_l_clubhouse_doorway.jpg?v=9', yaw: -0.08, pitch: -0.05 },
+  { id: 'dk', name: 'Outdoor Decking & Piste',  tag: 'Garden · Stream · Boules Piste',file: './pano_360_decking_piste.jpg?v=6',        thumb: '../images/cycles/00_exterior_golden_hour.jpg?v=5',      yaw: 0.0,   pitch: -0.06 },
 ];
 const ROOM_BY_ID = Object.fromEntries(ROOMS.map((r, i) => [r.id, { ...r, idx: i }]));
 let activeId = '10';

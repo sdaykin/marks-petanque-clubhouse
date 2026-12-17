@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="robots" content="noindex, nofollow" />
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover" />
-<title>Mark's Clubhouse — Interactive 3D Fly-Through (All 10 Interiors)</title>
+<title>Mark's Clubhouse — Interactive 3D Fly-Through (All 11 Interiors)</title>
 <style>
   :root {
     --bg: rgba(14, 21, 34, 0.84);
@@ -343,7 +343,7 @@
 <div id="loader">
   <div class="loader-title">Loading Mark's 3D Clubhouse…</div>
   <div class="bar-wrap"><div class="bar-fill" id="bar"></div></div>
-  <div class="loader-sub" id="loader-sub">Preparing all 10 interiors, stream &amp; garden</div>
+  <div class="loader-sub" id="loader-sub">Preparing all 11 interiors, stream &amp; garden</div>
 </div>
 
 <div id="stage"></div>
@@ -366,10 +366,10 @@
   </div>
 </div>
 
-<div class="hint-chip" id="hint">1 finger: orbit · Swipe bar below or tap All 10 to switch interiors</div>
+<div class="hint-chip" id="hint">1 finger: orbit · Swipe bar below or tap All 11 to switch interiors</div>
 
 <div id="smart-bar">
-  <button class="smart-btn" id="btn-smart" onclick="cycleSmartMode()">⚙ Smart: Cooler &amp; Table ↻</button>
+  <button class="smart-btn" id="btn-smart" onclick="cycleSmartMode()">⚙ Yacht Bar &amp; Cooler ↻</button>
 </div>
 
 <div class="walk-pad" aria-label="Walk inside controls">
@@ -385,12 +385,12 @@
   <div class="picker-dock" id="picker-dock">
     <div class="dock-row">
       <button class="step-btn" id="btn-prev" onclick="stepInterior(-1)" aria-label="Previous interior">‹</button>
-      <button class="picker-trigger" id="picker-trigger" onclick="openConceptSheet()" aria-label="Choose from all 10 interiors">
+      <button class="picker-trigger" id="picker-trigger" onclick="openConceptSheet()" aria-label="Choose from all 11 interiors">
         <span class="picker-main">
-          <span class="picker-count" id="picker-count">1 / 10</span>
+          <span class="picker-count" id="picker-count">1 / 11</span>
           <span class="picker-name" id="picker-name">Le Café Ricard</span>
         </span>
-        <span class="picker-all">All 10 ▴</span>
+        <span class="picker-all">All 11 ▴</span>
       </button>
       <button class="step-btn" id="btn-next" onclick="stepInterior(1)" aria-label="Next interior">›</button>
     </div>
@@ -406,7 +406,8 @@
     <button class="concept-btn" id="c-07" onclick="setInterior('07_Club_Boulistes', this)">7. Boulistes</button>
     <button class="concept-btn" id="c-08" onclick="setInterior('08_Cabane_Cassis', this)">8. Cassis</button>
     <button class="concept-btn" id="c-09" onclick="setInterior('09_Atelier_Hiver', this)">9. Stove Den</button>
-    <button class="concept-btn" id="c-10" onclick="setInterior('10_Maison_Ricard', this)">★ 10. Ricard Smart</button>
+    <button class="concept-btn" id="c-10" onclick="setInterior('10_Maison_Ricard', this)">★ 10. Ricard Yacht</button>
+    <button class="concept-btn" id="c-11" onclick="setInterior('11_Lagun_L_Clubhouse', this)">★ 11. Lagun L-Lounge</button>
     <button class="concept-btn" onclick="openConceptSheet()" style="border-color:var(--gold);color:#ffe07a;">Gallery ⊞</button>
   </div>
 </div>
@@ -416,7 +417,7 @@
   <div class="sheet-grab"></div>
   <div class="sheet-head">
     <div>
-      <strong>Choose Interior Design (10)</strong>
+      <strong>Choose Interior Design (11)</strong>
       <span>Tap any clubhouse concept to switch live in 3D</span>
     </div>
     <button class="sheet-close" onclick="closeConceptSheet()" aria-label="Close">✕</button>
@@ -458,7 +459,8 @@ const CONCEPTS = [
   { id: '07', key: '07_Club_Boulistes',   name: 'Le Club des Boulistes', tag: 'Racing-Green Paneling · Trophies',      thumb: '../images/cycles/07_club_boulistes_doorway.jpg?v=6' },
   { id: '08', key: '08_Cabane_Cassis',    name: 'La Cabane de Cassis',   tag: 'Coastal Shiplap · 6-Seat L-Lounge',     thumb: '../images/cycles/08_cabane_cassis_doorway.jpg?v=6' },
   { id: '09', key: '09_Atelier_Hiver',    name: 'L\'Atelier d\'Hiver',   tag: 'Ochre Plaster · Corner Wood Stove',     thumb: '../images/cycles/09_atelier_hiver_doorway.jpg?v=6' },
-  { id: '10', key: '10_Maison_Ricard',    name: '★ La Maison Ricard',    tag: 'Ricard Y/B · Medals · Stove · Smart Bed', thumb: '../images/cycles/10_maison_ricard_doorway.jpg?v=8' },
+  { id: '10', key: '10_Maison_Ricard',     name: '★ 10. Ricard Yacht',     tag: 'Open Floor · Wall Bar · Lift Cooler · Bed', thumb: '../images/cycles/10_maison_ricard_doorway.jpg?v=9' },
+  { id: '11', key: '11_Lagun_L_Clubhouse', name: '★ 11. Le Salon Lagun',   tag: '5-Seat L-Lounge · Lagun 360° · Double Bed', thumb: '../images/cycles/11_lagun_l_clubhouse_doorway.jpg?v=9' },
 ];
 const CONCEPT_BY_KEY = Object.fromEntries(CONCEPTS.map((c, i) => [c.key, { ...c, idx: i }]));
 
@@ -687,28 +689,56 @@ let activeInterior = '01_Cafe_Ricard';
 const iterGroups = {};
 const hatchWindowObjs = [];
 
-// Live Smart-Furniture Animation state for Concept 10 (La Maison Ricard & Trophées)!
-let smartCooler = null, smartBed = null, smartLeaf = null;
-const leafProps = [];
-let coolerBaseZ = 0, bedBaseZ = 0;
-let smartModeIdx = 0;
-const SMART_MODES = [
-  { id: 'lounge',  label: '⚙ Smart: Cooler & Table ↻', toast: 'Lounge Mode · Under-seat Cooler Open & Folding Table Up',   coolerOff: 0.0,   bedOff: 0.0,   leafRotX: 0.0 },
-  { id: 'bed',     label: '🛏️ Smart: Guest Bed Mode ↻', toast: 'Guest Bed Mode · Side Table Folded & Pull-Out Bed Extended', coolerOff: 0.26,  bedOff: -0.56, leafRotX: -1.50 },
-  { id: 'compact', label: '✨ Smart: Match Compact ↻',  toast: 'Match-Day Compact · Cooler & Bed Tucked, Table Folded Flat', coolerOff: 0.26,  bedOff: 0.0,   leafRotX: -1.50 },
+// Live Tiny-Home & Yacht Smart-Furniture Animation state for BOTH Concept 10 & Concept 11!
+let it10CoolerLid = null, it10Bed = null, it10Leaf = null, it10BarFlap = null;
+let it10BedBaseZ = 0;
+const it10LeafProps = [], it10FlapProps = [];
+let smart10Idx = 0;
+const SMART10_MODES = [
+  { label: '⚙ Yacht Bar & Cooler ↻', toast: 'Yacht Bar Mode · Lift-Top Cooler & Wall Bar Open, Window Table Up', coolerX: 0.92, flapX: 0.0,  leafX: 0.0,   bedOff: 0.0 },
+  { label: '🛏️ 2.0m Guest Bed ↻',     toast: 'Guest Bed Mode · Cooler & Bars Folded Flat, Full Slat Bed Extended', coolerX: 0.0,  flapX: 1.52, leafX: -1.50, bedOff: -0.54 },
+  { label: '✨ Open Match Floor ↻',   toast: 'Open Match Floor · Wall Bar, Table & Cooler Folded Flush',          coolerX: 0.0,  flapX: 1.52, leafX: -1.50, bedOff: 0.0 },
 ];
-let smartAnim = { curCooler: 0.0, tgtCooler: 0.0, curBed: 0.0, tgtBed: 0.0, curLeaf: 0.0, tgtLeaf: 0.0 };
+const anim10 = { curCooler: 0.92, tgtCooler: 0.92, curFlap: 0.0, tgtFlap: 0.0, curLeaf: 0.0, tgtLeaf: 0.0, curBed: 0.0, tgtBed: 0.0 };
+
+let it11CoolerLid = null, it11Bed = null, it11LagArm = null, it11LagTop = null;
+let it11BedBaseZ = 0;
+let smart11Idx = 0;
+const SMART11_MODES = [
+  { label: '🍽️ Lagun: L-Dining ↻',   toast: 'Lagun L-Dining · Swivel Table Centered in 5-Seat L-Lounge, Ice Well Open', armY: 0.30, topY: -0.30, coolerX: 0.88, bedOff: 0.0 },
+  { label: '🥂 Lagun: Doorway Bar ↻', toast: 'Lagun Doorway Bar · Arm Swiveled Toward Open French Doors for Serving',    armY: 0.80, topY: -0.35, coolerX: 0.88, bedOff: 0.0 },
+  { label: '🛏️ Lagun: Double Bed ↻',  toast: 'Double Bed Mode · Lagun Stowed Aside, Ice Hatch Flush, L-Bed Extended!',   armY: 0.85, topY: 0.65,  coolerX: 0.0,  bedOff: -0.54 },
+];
+const anim11 = { curArm: 0.30, tgtArm: 0.30, curTop: -0.30, tgtTop: -0.30, curCooler: 0.88, tgtCooler: 0.88, curBed: 0.0, tgtBed: 0.0 };
+
+function syncSmartButtonLabel() {
+  const b = document.getElementById('btn-smart');
+  if (!b) return;
+  if (activeInterior === '10_Maison_Ricard') b.textContent = SMART10_MODES[smart10Idx].label;
+  else if (activeInterior === '11_Lagun_L_Clubhouse') b.textContent = SMART11_MODES[smart11Idx].label;
+}
 
 window.cycleSmartMode = () => {
   dismissHint();
-  smartModeIdx = (smartModeIdx + 1) % SMART_MODES.length;
-  const m = SMART_MODES[smartModeIdx];
-  smartAnim.tgtCooler = m.coolerOff;
-  smartAnim.tgtBed = m.bedOff;
-  smartAnim.tgtLeaf = m.leafRotX;
-  const b = document.getElementById('btn-smart');
-  if (b) b.textContent = m.label;
-  showToast(m.toast);
+  if (activeInterior === '10_Maison_Ricard') {
+    smart10Idx = (smart10Idx + 1) % SMART10_MODES.length;
+    const m = SMART10_MODES[smart10Idx];
+    anim10.tgtCooler = m.coolerX;
+    anim10.tgtFlap = m.flapX;
+    anim10.tgtLeaf = m.leafX;
+    anim10.tgtBed = m.bedOff;
+    syncSmartButtonLabel();
+    showToast(m.toast);
+  } else if (activeInterior === '11_Lagun_L_Clubhouse') {
+    smart11Idx = (smart11Idx + 1) % SMART11_MODES.length;
+    const m = SMART11_MODES[smart11Idx];
+    anim11.tgtArm = m.armY;
+    anim11.tgtTop = m.topY;
+    anim11.tgtCooler = m.coolerX;
+    anim11.tgtBed = m.bedOff;
+    syncSmartButtonLabel();
+    showToast(m.toast);
+  }
 };
 
 // Toggleable 3D Millimeter Dimension Overlay (exact 15 measurements from Mark's compass drawing!)
@@ -864,12 +894,16 @@ window.setInterior = (key, btn, silent = false) => {
   });
   const isHatch = (key === '04_Bistrot_Terrasse');
   hatchWindowObjs.forEach(o => { o.visible = !isHatch; });
-  // Turn on cozy hearth firelight for Concepts 9 & 10 (both feature the corner wood-burning stove)!
-  const hasStove = (key === '09_Atelier_Hiver' || key === '10_Maison_Ricard');
+  // Turn on cozy hearth firelight for Concepts 9, 10 & 11 (wood-burning stove / Hobbit micro-stove)!
+  const hasStove = (key === '09_Atelier_Hiver' || key === '10_Maison_Ricard' || key === '11_Lagun_L_Clubhouse');
   stoveLight.intensity = hasStove ? 3.2 : 0.0;
+  const isSmart = (key === '10_Maison_Ricard' || key === '11_Lagun_L_Clubhouse');
   const sb = document.getElementById('smart-bar');
-  if (sb) sb.classList.toggle('show', key === '10_Maison_Ricard');
-  if (key === '10_Maison_Ricard') dismissHint();
+  if (sb) sb.classList.toggle('show', isSmart);
+  if (isSmart) {
+    syncSmartButtonLabel();
+    dismissHint();
+  }
   if (!silent) showToast(`${meta.idx + 1}. ${meta.name} · ${meta.tag}`);
 };
 
@@ -904,22 +938,30 @@ window.addEventListener('keyup', (e) => {
   if (k === 'd' || k === 'arrowright') moveHeld.right = false;
 });
 
-// Load the mobile-optimized 10-interior Blender GLB (cache-busted!)
+// Load the mobile-optimized 11-interior Blender GLB (cache-busted!)
 const gltfLoader = new GLTFLoader();
 gltfLoader.load(
-  './marks_clubhouse_all10.glb?v=8',
+  './marks_clubhouse_all11.glb?v=9',
   (gltf) => {
     const root = gltf.scene;
     scene.add(root);
 
     root.traverse((obj) => {
       if (obj.name === '00_Clubhouse_Roof') roofGroup = obj;
-      if (/^(0[1-9]|10)_/.test(obj.name)) iterGroups[obj.name] = obj;
+      if (/^(0[1-9]|1[0-9])_/.test(obj.name)) iterGroups[obj.name] = obj;
       if (obj.name === 'WinGlass_3' || obj.name === 'WinMullion_3') hatchWindowObjs.push(obj);
-      if (obj.name === 'It10_CoolerDrawer') { smartCooler = obj; coolerBaseZ = obj.position.z; }
-      if (obj.name === 'It10_PullOutBed')   { smartBed = obj;    bedBaseZ = obj.position.z; }
-      if (obj.name === 'It10_DropLeafPivot'){ smartLeaf = obj; }
-      if (/^It10_(TableJug|TableBot|TableG|TableOlive|Olive_)/.test(obj.name)) leafProps.push(obj);
+      // Concept 10 Yacht Smart pivots
+      if (obj.name === 'It10_CoolerLidPivot') it10CoolerLid = obj;
+      if (obj.name === 'It10_PullOutBed')     { it10Bed = obj; it10BedBaseZ = obj.position.z; }
+      if (obj.name === 'It10_DropLeafPivot')  it10Leaf = obj;
+      if (obj.name === 'It10_BarFlapPivot')   it10BarFlap = obj;
+      if (/^It10_(TableJug|TableBot|TableG|TableOlive|Olive_)/.test(obj.name)) it10LeafProps.push(obj);
+      if (/^It10_BarFlapG/.test(obj.name))    it10FlapProps.push(obj);
+      // Concept 11 Lagun L-Lounge pivots
+      if (obj.name === 'It11_CoolerLidPivot') it11CoolerLid = obj;
+      if (obj.name === 'It11_LBedSlats')      { it11Bed = obj; it11BedBaseZ = obj.position.z; }
+      if (obj.name === 'It11_LagunArmPivot')  it11LagArm = obj;
+      if (obj.name === 'It11_LagunTopPivot')  it11LagTop = obj;
       if (obj.isMesh) {
         const m = obj.material;
         const isGlass = m && (m.transparent || (m.name && m.name.includes('StreamWater')));
@@ -952,14 +994,14 @@ gltfLoader.load(
       }
     });
 
-    // Honor ?concept=01..10, ?view=aerial|door|inside|dollhouse|hatch, and ?mode=dusk URL params!
+    // Honor ?concept=01..11, ?view=aerial|door|inside|dollhouse|hatch, and ?mode=dusk URL params!
     const qs = new URLSearchParams(location.search);
     const mapC = {
       '01': '01_Cafe_Ricard', '02': '02_Atelier_Bar', '03': '03_Salon_Provence',
       '04': '04_Bistrot_Terrasse', '05': '05_Gare_de_Provence',
       '06': '06_Cave_Provencale', '07': '07_Club_Boulistes',
       '08': '08_Cabane_Cassis', '09': '09_Atelier_Hiver',
-      '10': '10_Maison_Ricard'
+      '10': '10_Maison_Ricard', '11': '11_Lagun_L_Clubhouse'
     };
     const initC = qs.get('concept');
     if (initC && mapC[initC]) {
@@ -990,7 +1032,7 @@ gltfLoader.load(
     if (xhr.total) {
       const pct = Math.min(95, Math.round((xhr.loaded / xhr.total) * 100));
       bar.style.width = pct + '%';
-      loaderSub.textContent = `Downloading 10-interior 3D scene (${(xhr.loaded / 1e6).toFixed(1)} / ${(xhr.total / 1e6).toFixed(1)} MB)`;
+      loaderSub.textContent = `Downloading 11-interior 3D scene (${(xhr.loaded / 1e6).toFixed(1)} / ${(xhr.total / 1e6).toFixed(1)} MB)`;
     }
   },
   (err) => {
@@ -1015,23 +1057,38 @@ function animate(now) {
   const dt = Math.min(0.05, (now - lastT) / 1000);
   lastT = now;
 
-  // Subtle organic flicker on wood-burning stove firelight in Concepts 9 & 10!
-  if (activeInterior === '09_Atelier_Hiver' || activeInterior === '10_Maison_Ricard') {
+  // Subtle organic flicker on wood-burning stove firelight in Concepts 9, 10 & 11!
+  if (activeInterior === '09_Atelier_Hiver' || activeInterior === '10_Maison_Ricard' || activeInterior === '11_Lagun_L_Clubhouse') {
     stoveLight.intensity = 2.9 + Math.sin(now * 0.009) * 0.35 + Math.sin(now * 0.023) * 0.20;
   }
 
-  // Smooth spring animation for Concept 10 Smart Furniture (Cooler Drawer, Pull-Out Bed, Folding Drop-Leaf Table)!
+  // Smooth spring animation for BOTH Concept 10 (Yacht Smart) AND Concept 11 (Lagun 360° Swivel & Double Bed)!
   const k = Math.min(1, dt * 6.5);
-  smartAnim.curCooler += (smartAnim.tgtCooler - smartAnim.curCooler) * k;
-  smartAnim.curBed    += (smartAnim.tgtBed    - smartAnim.curBed) * k;
-  smartAnim.curLeaf   += (smartAnim.tgtLeaf   - smartAnim.curLeaf) * k;
-  if (smartCooler) smartCooler.position.z = coolerBaseZ + smartAnim.curCooler;
-  if (smartBed)    smartBed.position.z    = bedBaseZ    + smartAnim.curBed;
-  if (smartLeaf) {
-    smartLeaf.rotation.x = smartAnim.curLeaf;
-    const showDrinks = Math.abs(smartAnim.curLeaf) < 0.22;
-    for (let i = 0; i < leafProps.length; i++) leafProps[i].visible = showDrinks;
+  anim10.curCooler += (anim10.tgtCooler - anim10.curCooler) * k;
+  anim10.curFlap   += (anim10.tgtFlap   - anim10.curFlap)   * k;
+  anim10.curLeaf   += (anim10.tgtLeaf   - anim10.curLeaf)   * k;
+  anim10.curBed    += (anim10.tgtBed    - anim10.curBed)    * k;
+  if (it10CoolerLid) it10CoolerLid.rotation.x = anim10.curCooler;
+  if (it10Bed)       it10Bed.position.z       = it10BedBaseZ + anim10.curBed;
+  if (it10BarFlap) {
+    it10BarFlap.rotation.x = anim10.curFlap;
+    const showFlapGlasses = Math.abs(anim10.curFlap) < 0.22;
+    for (let i = 0; i < it10FlapProps.length; i++) it10FlapProps[i].visible = showFlapGlasses;
   }
+  if (it10Leaf) {
+    it10Leaf.rotation.x = anim10.curLeaf;
+    const showLeafDrinks = Math.abs(anim10.curLeaf) < 0.22;
+    for (let i = 0; i < it10LeafProps.length; i++) it10LeafProps[i].visible = showLeafDrinks;
+  }
+
+  anim11.curArm    += (anim11.tgtArm    - anim11.curArm)    * k;
+  anim11.curTop    += (anim11.tgtTop    - anim11.curTop)    * k;
+  anim11.curCooler += (anim11.tgtCooler - anim11.curCooler) * k;
+  anim11.curBed    += (anim11.tgtBed    - anim11.curBed)    * k;
+  if (it11LagArm)    it11LagArm.rotation.y    = anim11.curArm;
+  if (it11LagTop)    it11LagTop.rotation.y    = anim11.curTop;
+  if (it11CoolerLid) it11CoolerLid.rotation.x = anim11.curCooler;
+  if (it11Bed)       it11Bed.position.z       = it11BedBaseZ + anim11.curBed;
 
   if (flyAnim) {
     const raw = Math.min(1, (now - flyAnim.t0) / flyAnim.dur);
