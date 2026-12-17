@@ -169,6 +169,7 @@
   <div class="row">
     <a class="pill" href="../">← Hub</a>
     <button class="pill" id="btn-roof" onclick="toggleRoof()">Roof: ON</button>
+    <button class="pill" id="btn-dims" onclick="toggleDims()">Dims</button>
     <a class="pill ar" rel="ar" href="../ar/marks_clubhouse_ar.usdz">1:1 AR</a>
   </div>
   <div class="row">
@@ -222,13 +223,22 @@ renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 stage.appendChild(renderer.domElement);
 
 const scene = new THREE.Scene();
-scene.background = new THREE.Color(0xcde0ef);
-scene.fog = new THREE.Fog(0xd8e5ef, 22, 58);
+scene.background = new THREE.Color(0xc2d8ea);
+scene.fog = new THREE.Fog(0xd4e2ec, 24, 65);
 
-// Realistic soft environment reflections (brass, chrome boules, zinc bar, glass)
+// Realistic sunlit Poly Haven garden sky & woodland horizon + physically-based environment reflections
 const pmrem = new THREE.PMREMGenerator(renderer);
 scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
-scene.environmentIntensity = 0.65;
+scene.environmentIntensity = 0.62;
+new THREE.TextureLoader().load('./sunny_garden_sky.jpg', (skyTex) => {
+  skyTex.mapping = THREE.EquirectangularReflectionMapping;
+  skyTex.colorSpace = THREE.SRGBColorSpace;
+  scene.background = skyTex;
+  scene.backgroundBlurriness = 0.03;
+  scene.backgroundIntensity = 0.92;
+  scene.environment = pmrem.fromEquirectangular(skyTex).texture;
+  scene.environmentIntensity = 0.78;
+});
 
 const camera = new THREE.PerspectiveCamera(52, window.innerWidth / window.innerHeight, 0.08, 120);
 
@@ -271,18 +281,96 @@ scene.add(clockGlow);
 
 // Camera Presets (Three.js Y-up: X = plan x, Y = height, Z = plan y)
 const VIEWS = {
-  aerial:    { pos: [0.4, 6.4, 15.6],  tgt: [4.85, 0.75, 6.4],  fov: 48, roof: true },
-  door:      { pos: [5.65, 1.58, 5.35], tgt: [4.75, 1.24, 2.20], fov: 52, roof: true },
-  inside:    { pos: [5.52, 1.44, 3.68], tgt: [4.62, 1.26, 2.08], fov: 62, roof: true },
+  aerial:    { pos: [0.55, 5.8, 15.8],  tgt: [4.85, 0.85, 6.4],  fov: 48, roof: true },
+  door:      { pos: [5.52, 1.54, 5.30], tgt: [4.72, 1.24, 2.20], fov: 50, roof: true },
+  inside:    { pos: [5.42, 1.42, 3.82], tgt: [4.60, 1.24, 2.08], fov: 62, roof: true },
   dollhouse: { pos: [5.55, 5.15, 5.55], tgt: [4.85, 0.90, 2.45], fov: 48, roof: false },
-  hatch:     { pos: [2.58, 1.48, 5.15], tgt: [4.38, 1.16, 2.68], fov: 50, roof: true },
+  hatch:     { pos: [2.78, 1.46, 5.35], tgt: [4.38, 1.15, 2.75], fov: 48, roof: true },
 };
 
 let roofGroup = null;
 let roofVisible = true;
+let dimsVisible = false;
 let activeInterior = '01_Cafe_Ricard';
 const iterGroups = {};
 const hatchWindowObjs = [];
+
+// Toggleable 3D Millimeter Dimension Overlay (exact 15 measurements from Mark's compass drawing!)
+const dimsGroup = new THREE.Group();
+dimsGroup.visible = false;
+scene.add(dimsGroup);
+
+function makeDimBadge(text, bgColor, textColor) {
+  const c = document.createElement('canvas');
+  c.width = 256; c.height = 72;
+  const ctx = c.getContext('2d');
+  ctx.fillStyle = bgColor;
+  ctx.beginPath();
+  ctx.roundRect(6, 6, 244, 60, 18);
+  ctx.fill();
+  ctx.strokeStyle = 'rgba(255,255,255,0.65)';
+  ctx.lineWidth = 4;
+  ctx.stroke();
+  ctx.fillStyle = textColor;
+  ctx.font = 'bold 31px -apple-system, BlinkMacSystemFont, sans-serif';
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillText(text, 128, 37);
+  const tex = new THREE.CanvasTexture(c);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  const mat = new THREE.SpriteMaterial({ map: tex, depthTest: false, transparent: true });
+  const sp = new THREE.Sprite(mat);
+  sp.scale.set(0.72, 0.20, 1);
+  sp.renderOrder = 999;
+  return sp;
+}
+
+function addDimSpan(p1, p2, y, label, lineHex, bgHex, txtHex) {
+  const v1 = new THREE.Vector3(p1[0], y, p1[1]);
+  const v2 = new THREE.Vector3(p2[0], y, p2[1]);
+  const geo = new THREE.BufferGeometry().setFromPoints([v1, v2]);
+  const line = new THREE.Line(geo, new THREE.LineBasicMaterial({ color: lineHex, depthTest: false, transparent: true, opacity: 0.92 }));
+  line.renderOrder = 998;
+  dimsGroup.add(line);
+  const mid = v1.clone().add(v2).multiplyScalar(0.5);
+  mid.y += 0.14;
+  const badge = makeDimBadge(label, bgHex, txtHex);
+  badge.position.copy(mid);
+  dimsGroup.add(badge);
+}
+
+// Outer 6-vertex decking/boundary (gold)
+addDimSpan([3.600, 6.200], [6.700, 6.200], 0.28, '3100 mm', 0xf2b705, 'rgba(18,28,46,0.92)', '#ffd24a');
+addDimSpan([6.700, 6.200], [6.700, 2.350], 0.72, '3850 mm', 0xf2b705, 'rgba(18,28,46,0.92)', '#ffd24a');
+addDimSpan([6.700, 2.350], [4.823, 0.936], 2.02, '2350 mm', 0xf2b705, 'rgba(18,28,46,0.92)', '#ffd24a');
+addDimSpan([4.823, 0.936], [1.745, 4.354], 2.02, '4600 mm', 0xf2b705, 'rgba(18,28,46,0.92)', '#ffd24a');
+addDimSpan([1.745, 4.354], [3.903, 4.782], 0.28, '2200 mm', 0xf2b705, 'rgba(18,28,46,0.92)', '#ffd24a');
+addDimSpan([3.903, 4.782], [3.600, 6.200], 0.28, '1450 mm', 0xf2b705, 'rgba(18,28,46,0.92)', '#ffd24a');
+
+// Inner clubhouse walls (crisp sky white)
+addDimSpan([4.835, 1.064], [3.166, 2.918], 2.52, '2400 mm', 0xffffff, 'rgba(20,52,110,0.94)', '#ffffff');
+addDimSpan([4.835, 1.064], [6.437, 2.271], 2.52, '1850 mm', 0xffffff, 'rgba(20,52,110,0.94)', '#ffffff');
+addDimSpan([6.437, 2.271], [6.437, 3.961], 2.52, '1600 mm', 0xffffff, 'rgba(20,52,110,0.94)', '#ffffff');
+addDimSpan([6.437, 3.961], [4.637, 3.961], 2.52, '1800 mm', 0xffffff, 'rgba(20,52,110,0.94)', '#ffffff');
+addDimSpan([4.637, 3.961], [3.166, 2.918], 2.52, '1800 mm', 0xffffff, 'rgba(20,52,110,0.94)', '#ffffff');
+
+// Veranda overhang (warm coral-amber)
+addDimSpan([3.166, 2.918], [2.630, 3.513], 2.52, '800 mm', 0x5be3d0, 'rgba(12,68,66,0.94)', '#a8fff2');
+addDimSpan([6.437, 3.961], [6.437, 4.731], 2.52, '770 mm', 0x5be3d0, 'rgba(12,68,66,0.94)', '#a8fff2');
+addDimSpan([6.437, 4.731], [4.467, 4.731], 2.52, '1970 mm', 0x5be3d0, 'rgba(12,68,66,0.94)', '#a8fff2');
+addDimSpan([4.467, 4.731], [2.630, 3.513], 2.52, '2260 mm', 0x5be3d0, 'rgba(12,68,66,0.94)', '#a8fff2');
+
+// Hero Smith of Derby 1.32 m Clock badge
+const clkBadge = makeDimBadge('Ø 1320 mm Clock', 'rgba(176,72,32,0.94)', '#fff5e0');
+clkBadge.position.set(4.35, 2.48, 2.15);
+clkBadge.scale.set(0.86, 0.22, 1);
+dimsGroup.add(clkBadge);
+
+window.toggleDims = () => {
+  dimsVisible = !dimsVisible;
+  dimsGroup.visible = dimsVisible;
+  document.getElementById('btn-dims').classList.toggle('on', dimsVisible);
+};
 
 // Smooth camera glide state
 let flyAnim = null;
@@ -394,13 +482,16 @@ gltfLoader.load(
         if (obj.material && obj.material.name) {
           if (obj.material.name.includes('ClockDialGlow')) {
             obj.material.emissive = new THREE.Color(0xffe7ba);
-            obj.material.emissiveIntensity = 1.65;
+            obj.material.emissiveIntensity = 1.15;
           } else if (obj.material.name.includes('BulbGlow')) {
-            obj.material.emissive = new THREE.Color(0xffd27a);
-            obj.material.emissiveIntensity = 2.5;
-          } else if (obj.material.name.includes('FridgeGlow')) {
-            obj.material.emissive = new THREE.Color(0x88c8ec);
-            obj.material.emissiveIntensity = 1.1;
+            obj.material.emissive = new THREE.Color(0xffcf6b);
+            obj.material.emissiveIntensity = 2.6;
+          } else if (obj.material.name.includes('FridgeLED')) {
+            obj.material.emissive = new THREE.Color(0xc4ecff);
+            obj.material.emissiveIntensity = 2.2;
+          } else if (obj.material.name.includes('WarmLED')) {
+            obj.material.emissive = new THREE.Color(0xffd280);
+            obj.material.emissiveIntensity = 1.8;
           }
         }
       }
