@@ -10,7 +10,8 @@
   canvas { display:block; width:100vw; height:100vh; cursor:grab; touch-action:none; }
   canvas:active { cursor:grabbing; }
   #hud { position:fixed; top:12px; left:12px; right:12px; display:flex; flex-wrap:wrap; gap:8px; align-items:center; justify-content:space-between; pointer-events:none; z-index:10; }
-  .pillbar { display:flex; flex-wrap:wrap; gap:6px; align-items:center; background:rgba(16,22,32,.84); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); padding:7px 9px; border-radius:14px; border:1px solid rgba(255,255,255,.16); pointer-events:auto; max-width:100%; }
+  .pillbar { display:flex; flex-wrap:nowrap; overflow-x:auto; scrollbar-width:none; gap:6px; align-items:center; background:rgba(16,22,32,.84); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); padding:7px 9px; border-radius:14px; border:1px solid rgba(255,255,255,.16); pointer-events:auto; max-width:100%; }
+  .pillbar::-webkit-scrollbar { display:none; }
   button, a.btn { background:rgba(255,255,255,.11); color:#fff; border:1px solid rgba(255,255,255,.20); border-radius:9px; padding:7px 11px; font-size:12.5px; font-weight:600; cursor:pointer; text-decoration:none; transition:background .15s, transform .1s; white-space:nowrap; }
   button:hover, a.btn:hover { background:rgba(255,255,255,.22); }
   button.on { background:#f0b408; color:#101620; border-color:#f0b408; }
@@ -33,7 +34,11 @@
     <button id="b-02" onclick="loadPano('02', this)">2. Atelier Bar</button>
     <button id="b-03" onclick="loadPano('03', this)">3. Salon Plinth</button>
     <button id="b-04" onclick="loadPano('04', this)">4. Serving Hatch</button>
-    <button id="b-05" onclick="loadPano('05', this)">5. Gare de Provence</button>
+    <button id="b-05" onclick="loadPano('05', this)">5. Gare</button>
+    <button id="b-06" onclick="loadPano('06', this)">6. La Cave</button>
+    <button id="b-07" onclick="loadPano('07', this)">7. Boulistes</button>
+    <button id="b-08" onclick="loadPano('08', this)">8. Cassis</button>
+    <button id="b-09" onclick="loadPano('09', this)">9. Hiver Stove</button>
     <button id="b-dk" onclick="loadPano('dk', this)">Decking &amp; Piste</button>
     <a class="btn ar" rel="ar" href="../ar/marks_clubhouse_ar.usdz">1:1 AR (iOS)</a>
   </div>
@@ -48,6 +53,10 @@ const FILES = {
   '03': { file: './pano_360_03_salon_provence.jpg', yaw: 0.0, pitch: -0.05 },
   '04': { file: './pano_360_04_bistrot_terrasse.jpg', yaw: -0.10, pitch: -0.05 },
   '05': { file: './pano_360_05_gare_de_provence.jpg', yaw: 0.0, pitch: -0.05 },
+  '06': { file: './pano_360_06_cave_provencale.jpg', yaw: -0.10, pitch: -0.05 },
+  '07': { file: './pano_360_07_club_boulistes.jpg', yaw: 0.05, pitch: -0.05 },
+  '08': { file: './pano_360_08_cabane_cassis.jpg', yaw: -0.10, pitch: -0.05 },
+  '09': { file: './pano_360_09_atelier_hiver.jpg', yaw: -0.05, pitch: -0.05 },
   'dk': { file: './pano_360_decking_piste.jpg', yaw: 0.0, pitch: -0.06 },
 };
 

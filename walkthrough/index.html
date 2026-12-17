@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="robots" content="noindex, nofollow" />
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover" />
-<title>Mark's Clubhouse — Interactive 3D Fly-Through (All 5 Interiors)</title>
+<title>Mark's Clubhouse — Interactive 3D Fly-Through (All 9 Interiors)</title>
 <style>
   :root {
     --bg: rgba(14, 21, 34, 0.84);
@@ -26,25 +26,25 @@
     position: fixed;
     top: max(10px, env(safe-area-inset-top));
     left: 10px; right: 10px;
-    display: flex; flex-direction: column; gap: 7px;
+    display: flex; flex-direction: column; gap: 6px;
     pointer-events: none; z-index: 20;
   }
   .row {
-    display: flex; align-items: center; gap: 6px;
+    display: flex; align-items: center; gap: 5px;
     overflow-x: auto; scrollbar-width: none;
     pointer-events: auto;
     padding-bottom: 2px;
   }
   .row::-webkit-scrollbar { display: none; }
   .pill {
-    display: inline-flex; align-items: center; gap: 5px;
+    display: inline-flex; align-items: center; gap: 4px;
     background: var(--bg);
     backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
     color: #eef4fc;
     border: 1px solid var(--border);
-    border-radius: 11px;
-    padding: 8px 12px;
-    font-size: 13px; font-weight: 700;
+    border-radius: 10px;
+    padding: 7px 11px;
+    font-size: 12.5px; font-weight: 700;
     cursor: pointer; text-decoration: none;
     white-space: nowrap; flex-shrink: 0;
     transition: background .14s, transform .1s;
@@ -52,9 +52,29 @@
   .pill:active { transform: scale(.96); }
   .pill.on { background: var(--gold); color: var(--ink); border-color: var(--gold); }
   .pill.roof-off { background: #c2512c; color: #fff; border-color: #f48c6a; }
+  .pill.dusk-on { background: #26376b; color: #ffe17d; border-color: rgba(240,180,8,.65); }
   .pill.ar { background: #193b78; border-color: rgba(240,180,8,.45); }
 
-  /* Bottom thumb bar: 5 interior concepts */
+  /* Brief non-blocking concept toast pill */
+  #concept-toast {
+    position: fixed;
+    top: calc(max(10px, env(safe-area-inset-top)) + 84px);
+    left: 50%; transform: translateX(-50%);
+    background: rgba(14, 21, 34, 0.86);
+    backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(240, 180, 8, 0.42);
+    color: #ffe388;
+    border-radius: 999px;
+    padding: 5px 14px;
+    font-size: 12px; font-weight: 700;
+    white-space: nowrap; max-width: calc(100vw - 24px);
+    overflow: hidden; text-overflow: ellipsis;
+    pointer-events: none; z-index: 19;
+    opacity: 0; transition: opacity .28s;
+  }
+  #concept-toast.show { opacity: 1; }
+
+  /* Bottom thumb bar: 9 scrollable interior concepts */
   .bottom-hud {
     position: fixed;
     bottom: max(10px, env(safe-area-inset-bottom));
@@ -63,23 +83,24 @@
     pointer-events: none; z-index: 20;
   }
   .concept-strip {
-    display: flex; align-items: center; gap: 6px;
+    display: flex; align-items: center; gap: 5px;
     overflow-x: auto; scrollbar-width: none;
     background: var(--bg);
     backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
     border: 1px solid var(--border);
-    border-radius: 15px;
-    padding: 7px 8px;
+    border-radius: 14px;
+    padding: 6px 7px;
     pointer-events: auto;
+    scroll-behavior: smooth;
   }
   .concept-strip::-webkit-scrollbar { display: none; }
   .concept-btn {
     background: rgba(255,255,255,.10);
     color: #fff;
     border: 1px solid rgba(255,255,255,.16);
-    border-radius: 10px;
-    padding: 8px 12px;
-    font-size: 12.5px; font-weight: 700;
+    border-radius: 9px;
+    padding: 7px 10px;
+    font-size: 12px; font-weight: 700;
     cursor: pointer; white-space: nowrap; flex-shrink: 0;
   }
   .concept-btn.on { background: var(--gold); color: var(--ink); border-color: var(--gold); }
@@ -87,21 +108,21 @@
   .walk-pad {
     position: fixed;
     right: 12px;
-    bottom: calc(max(10px, env(safe-area-inset-bottom)) + 64px);
+    bottom: calc(max(10px, env(safe-area-inset-bottom)) + 62px);
     display: grid;
-    grid-template-columns: repeat(3, 40px);
-    grid-template-rows: repeat(2, 40px);
+    grid-template-columns: repeat(3, 39px);
+    grid-template-rows: repeat(2, 39px);
     gap: 5px;
     pointer-events: auto;
     z-index: 20;
   }
   .walk-btn {
-    width: 40px; height: 40px;
-    border-radius: 11px;
+    width: 39px; height: 39px;
+    border-radius: 10px;
     background: var(--bg);
     backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
     border: 1px solid var(--border);
-    color: #fff; font-size: 16px; font-weight: 800;
+    color: #fff; font-size: 15px; font-weight: 800;
     display: flex; align-items: center; justify-content: center;
     cursor: pointer; touch-action: none;
   }
@@ -111,20 +132,20 @@
   .hint-chip {
     position: fixed;
     left: 10px;
-    bottom: calc(max(10px, env(safe-area-inset-bottom)) + 64px);
-    max-width: calc(100vw - 164px);
-    background: rgba(14,21,34,.76);
+    bottom: calc(max(10px, env(safe-area-inset-bottom)) + 62px);
+    max-width: calc(100vw - 160px);
+    background: rgba(14,21,34,.78);
     border: 1px solid rgba(255,255,255,.14);
-    border-radius: 12px;
-    padding: 6px 10px;
+    border-radius: 11px;
+    padding: 6px 9px;
     font-size: 11px; line-height: 1.3; color: #dbe5f2;
     pointer-events: none; z-index: 18;
     transition: opacity .35s;
   }
   .hint-chip.fade { opacity: 0; }
   @media (max-width: 520px) {
-    .pill { padding: 6px 9px; font-size: 11.5px; border-radius: 9px; }
-    .concept-btn { padding: 7px 8px; font-size: 11.5px; flex: 1 1 auto; text-align: center; }
+    .pill { padding: 6px 8px; font-size: 11.2px; border-radius: 9px; }
+    .concept-btn { padding: 7px 9px; font-size: 11.5px; }
     .concept-strip { gap: 4px; padding: 5px 6px; }
     .long-lbl { display: none; }
   }
@@ -160,20 +181,22 @@
 <div id="loader">
   <div class="loader-title">Loading Mark's 3D Clubhouse…</div>
   <div class="bar-wrap"><div class="bar-fill" id="bar"></div></div>
-  <div class="loader-sub" id="loader-sub">Preparing all 5 interiors &amp; garden</div>
+  <div class="loader-sub" id="loader-sub">Preparing all 9 interiors, stream &amp; garden</div>
 </div>
 
 <div id="stage"></div>
+<div id="concept-toast"></div>
 
 <div class="top-hud">
   <div class="row">
     <a class="pill" href="../">← Hub</a>
     <button class="pill" id="btn-roof" onclick="toggleRoof()">Roof: ON</button>
+    <button class="pill" id="btn-dusk" onclick="toggleDusk()">☾ Dusk</button>
     <button class="pill" id="btn-dims" onclick="toggleDims()">Dims</button>
     <a class="pill ar" rel="ar" href="../ar/marks_clubhouse_ar.usdz">1:1 AR</a>
   </div>
   <div class="row">
-    <button class="pill" id="v-aerial" onclick="flyTo('aerial')"><span class="long-lbl">Garden Out</span><span class="short-lbl">Garden</span></button>
+    <button class="pill" id="v-aerial" onclick="flyTo('aerial')"><span class="long-lbl">Garden &amp; Stream</span><span class="short-lbl">Garden</span></button>
     <button class="pill on" id="v-door" onclick="flyTo('door')"><span class="long-lbl">Doorway</span><span class="short-lbl">Door</span></button>
     <button class="pill" id="v-inside" onclick="flyTo('inside')"><span class="long-lbl">Fly Inside Hut</span><span class="short-lbl">Inside</span></button>
     <button class="pill" id="v-dollhouse" onclick="flyTo('dollhouse')"><span class="long-lbl">Dollhouse (Roof Off)</span><span class="short-lbl">Roof Off</span></button>
@@ -181,7 +204,7 @@
   </div>
 </div>
 
-<div class="hint-chip" id="hint">1 finger: orbit · 2 fingers: zoom/pan · Arrows: walk inside</div>
+<div class="hint-chip" id="hint">1 finger: orbit · 2 fingers: zoom/pan · Swipe bar below for all 9 designs</div>
 
 <div class="walk-pad" aria-label="Walk inside controls">
   <div class="empty"></div>
@@ -193,12 +216,16 @@
 </div>
 
 <div class="bottom-hud">
-  <div class="concept-strip">
+  <div class="concept-strip" id="concept-strip">
     <button class="concept-btn on" id="c-01" onclick="setInterior('01_Cafe_Ricard', this)"><span class="long-lbl">1. Café Ricard</span><span class="short-lbl">1. Ricard</span></button>
     <button class="concept-btn" id="c-02" onclick="setInterior('02_Atelier_Bar', this)"><span class="long-lbl">2. Atelier Bar</span><span class="short-lbl">2. Bar</span></button>
     <button class="concept-btn" id="c-03" onclick="setInterior('03_Salon_Provence', this)"><span class="long-lbl">3. Salon Plinth</span><span class="short-lbl">3. Salon</span></button>
     <button class="concept-btn" id="c-04" onclick="setInterior('04_Bistrot_Terrasse', this)"><span class="long-lbl">4. Serving Hatch</span><span class="short-lbl">4. Hatch</span></button>
     <button class="concept-btn" id="c-05" onclick="setInterior('05_Gare_de_Provence', this)"><span class="long-lbl">5. Gare de Provence</span><span class="short-lbl">5. Gare</span></button>
+    <button class="concept-btn" id="c-06" onclick="setInterior('06_Cave_Provencale', this)"><span class="long-lbl">6. La Cave à Vin</span><span class="short-lbl">6. Cave</span></button>
+    <button class="concept-btn" id="c-07" onclick="setInterior('07_Club_Boulistes', this)"><span class="long-lbl">7. Club Boulistes</span><span class="short-lbl">7. Club</span></button>
+    <button class="concept-btn" id="c-08" onclick="setInterior('08_Cabane_Cassis', this)"><span class="long-lbl">8. Cabane Cassis</span><span class="short-lbl">8. Cassis</span></button>
+    <button class="concept-btn" id="c-09" onclick="setInterior('09_Atelier_Hiver', this)"><span class="long-lbl">9. Stove &amp; Den</span><span class="short-lbl">9. Stove</span></button>
   </div>
 </div>
 
@@ -212,32 +239,68 @@ const stage = document.getElementById('stage');
 const bar = document.getElementById('bar');
 const loaderEl = document.getElementById('loader');
 const loaderSub = document.getElementById('loader-sub');
+const toastEl = document.getElementById('concept-toast');
+let toastTimer = null;
+
+function dismissHint() {
+  document.getElementById('hint')?.classList.add('fade');
+}
+
+function showToast(msg) {
+  toastEl.textContent = msg;
+  toastEl.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2400);
+}
+
+const CONCEPT_LABELS = {
+  '01_Cafe_Ricard':      '1. Le Café Ricard · Navy Slats & Glass Fridge',
+  '02_Atelier_Bar':      '2. L\'Atelier Bar · Zinc Counter & Cement Tiles',
+  '03_Salon_Provence':   '3. Salon de Provence · Apex Plinth Clock',
+  '04_Bistrot_Terrasse': '4. Le Comptoir Ouvert · Match-Day Serving Hatch',
+  '05_Gare_de_Provence': '5. La Gare de Provence · Station Clock & Trolley',
+  '06_Cave_Provencale':  '6. La Cave à Pastis & Vin · Limestone & Wine Rack',
+  '07_Club_Boulistes':   '7. Le Club des Boulistes · Trophy & Map Room',
+  '08_Cabane_Cassis':    '8. La Cabane de Cassis · 6-Seat Coastal L-Lounge',
+  '09_Atelier_Hiver':    '9. L\'Atelier d\'Hiver · Year-Round Wood Stove Den',
+};
 
 const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
 renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
 renderer.setSize(window.innerWidth, window.innerHeight);
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
-renderer.toneMappingExposure = 1.08;
+renderer.toneMappingExposure = 1.06;
 renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 stage.appendChild(renderer.domElement);
 
 const scene = new THREE.Scene();
 scene.background = new THREE.Color(0xc2d8ea);
-scene.fog = new THREE.Fog(0xd4e2ec, 24, 65);
+scene.fog = new THREE.Fog(0xd4e2ec, 24, 68);
 
-// Realistic sunlit Poly Haven garden sky & woodland horizon + physically-based environment reflections
 const pmrem = new THREE.PMREMGenerator(renderer);
-scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+const fallbackEnv = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+scene.environment = fallbackEnv;
 scene.environmentIntensity = 0.62;
-new THREE.TextureLoader().load('./sunny_garden_sky.jpg', (skyTex) => {
+
+let daySkyTex = null, dayEnvTex = null;
+let duskSkyTex = null, duskEnvTex = null;
+let isDusk = false;
+
+const texLoader = new THREE.TextureLoader();
+texLoader.load('./sunny_garden_sky.jpg?v=5', (skyTex) => {
   skyTex.mapping = THREE.EquirectangularReflectionMapping;
   skyTex.colorSpace = THREE.SRGBColorSpace;
-  scene.background = skyTex;
-  scene.backgroundBlurriness = 0.03;
-  scene.backgroundIntensity = 0.92;
-  scene.environment = pmrem.fromEquirectangular(skyTex).texture;
-  scene.environmentIntensity = 0.78;
+  daySkyTex = skyTex;
+  dayEnvTex = pmrem.fromEquirectangular(skyTex).texture;
+  if (!isDusk) applyLightingMode();
+});
+texLoader.load('./dusk_garden_sky.jpg?v=5', (skyTex) => {
+  skyTex.mapping = THREE.EquirectangularReflectionMapping;
+  skyTex.colorSpace = THREE.SRGBColorSpace;
+  duskSkyTex = skyTex;
+  duskEnvTex = pmrem.fromEquirectangular(skyTex).texture;
+  if (isDusk) applyLightingMode();
 });
 
 const camera = new THREE.PerspectiveCamera(52, window.innerWidth / window.innerHeight, 0.08, 120);
@@ -250,11 +313,11 @@ controls.screenSpacePanning = true;
 controls.rotateSpeed = 0.72;
 controls.zoomSpeed = 1.05;
 controls.panSpeed = 0.85;
-controls.minDistance = 0.22; // Lets Mark zoom RIGHT INSIDE the hut around shelves & chairs!
+controls.minDistance = 0.22;
 controls.maxDistance = 26.0;
 controls.maxPolarAngle = Math.PI * 0.495;
 
-// Warm golden-hour Provençal sunlight + interior practical bounce
+// Lights (dynamically tuned for Day vs Dusk!)
 const hemi = new THREE.HemisphereLight(0xf2f7ff, 0x7b6b52, 0.85);
 scene.add(hemi);
 
@@ -271,7 +334,7 @@ sun.shadow.camera.bottom = -12;
 sun.shadow.bias = -0.0004;
 scene.add(sun);
 
-const hutLight = new THREE.PointLight(0xffdca6, 2.6, 7.5, 1.4);
+const hutLight = new THREE.PointLight(0xffdca6, 2.5, 7.5, 1.4);
 hutLight.position.set(4.85, 2.15, 2.55);
 scene.add(hutLight);
 
@@ -279,14 +342,85 @@ const clockGlow = new THREE.PointLight(0xffe7ba, 1.4, 5.5, 1.5);
 clockGlow.position.set(4.65, 1.65, 2.25);
 scene.add(clockGlow);
 
-// Camera Presets (Three.js Y-up: X = plan x, Y = height, Z = plan y)
-const VIEWS = {
-  aerial:    { pos: [0.55, 5.8, 15.8],  tgt: [4.85, 0.85, 6.4],  fov: 48, roof: true },
-  door:      { pos: [5.52, 1.54, 5.30], tgt: [4.72, 1.24, 2.20], fov: 50, roof: true },
-  inside:    { pos: [5.42, 1.42, 3.82], tgt: [4.60, 1.24, 2.08], fov: 62, roof: true },
-  dollhouse: { pos: [5.55, 5.15, 5.55], tgt: [4.85, 0.90, 2.45], fov: 48, roof: false },
-  hatch:     { pos: [2.78, 1.46, 5.35], tgt: [4.38, 1.15, 2.75], fov: 48, roof: true },
+const festoonLight = new THREE.PointLight(0xffbe5e, 0.4, 11.0, 1.5);
+festoonLight.position.set(4.60, 2.45, 5.20);
+scene.add(festoonLight);
+
+const stoveLight = new THREE.PointLight(0xff6b24, 0.0, 4.5, 1.6);
+stoveLight.position.set(5.78, 0.78, 2.52);
+scene.add(stoveLight);
+
+function applyLightingMode() {
+  if (isDusk) {
+    if (duskSkyTex) {
+      scene.background = duskSkyTex;
+      scene.backgroundBlurriness = 0.04;
+      scene.backgroundIntensity = 0.58;
+      scene.environment = duskEnvTex;
+    } else {
+      scene.background = new THREE.Color(0x162238);
+    }
+    scene.fog.color.setHex(0x1a263b);
+    scene.environmentIntensity = 0.36;
+    hemi.color.setHex(0x526b9c);
+    hemi.groundColor.setHex(0x28211b);
+    hemi.intensity = 0.42;
+    sun.intensity = 0.25;
+    sun.color.setHex(0x9fb8e8);
+    hutLight.intensity = 4.6;
+    clockGlow.intensity = 2.6;
+    festoonLight.intensity = 3.8;
+    renderer.toneMappingExposure = 1.12;
+  } else {
+    if (daySkyTex) {
+      scene.background = daySkyTex;
+      scene.backgroundBlurriness = 0.03;
+      scene.backgroundIntensity = 0.92;
+      scene.environment = dayEnvTex;
+    } else {
+      scene.background = new THREE.Color(0xc2d8ea);
+    }
+    scene.fog.color.setHex(0xd4e2ec);
+    scene.environmentIntensity = 0.76;
+    hemi.color.setHex(0xf2f7ff);
+    hemi.groundColor.setHex(0x7b6b52);
+    hemi.intensity = 0.85;
+    sun.intensity = 2.3;
+    sun.color.setHex(0xfff1d6);
+    hutLight.intensity = 2.5;
+    clockGlow.intensity = 1.4;
+    festoonLight.intensity = 0.4;
+    renderer.toneMappingExposure = 1.06;
+  }
+  const btn = document.getElementById('btn-dusk');
+  if (btn) {
+    btn.textContent = isDusk ? '☀ Day' : '☾ Dusk';
+    btn.classList.toggle('dusk-on', isDusk);
+  }
+}
+
+window.toggleDusk = () => {
+  dismissHint();
+  isDusk = !isDusk;
+  applyLightingMode();
 };
+
+function isPortraitPhone() {
+  return window.innerWidth / Math.max(1, window.innerHeight) < 0.78;
+}
+
+// Camera Presets (Three.js Y-up: X = plan x, Y = height, Z = plan y)
+function getView(name) {
+  const port = isPortraitPhone();
+  const base = {
+    aerial:    { pos: [0.35, 5.8, 15.6],  tgt: [4.65, 0.80, 6.2],  fov: port ? 54 : 48, roof: true },
+    door:      { pos: [5.52, 1.54, 5.30], tgt: [4.72, 1.24, 2.20], fov: port ? 58 : 50, roof: true },
+    inside:    { pos: port ? [5.46, 1.42, 3.96] : [5.42, 1.42, 3.82], tgt: [4.60, 1.24, 2.08], fov: port ? 74 : 62, roof: true },
+    dollhouse: { pos: [5.55, 5.15, 5.55], tgt: [4.85, 0.90, 2.45], fov: port ? 54 : 48, roof: false },
+    hatch:     { pos: [2.78, 1.46, 5.35], tgt: [4.38, 1.15, 2.75], fov: port ? 54 : 48, roof: true },
+  };
+  return base[name];
+}
 
 let roofGroup = null;
 let roofVisible = true;
@@ -333,7 +467,7 @@ function addDimSpan(p1, p2, y, label, lineHex, bgHex, txtHex) {
   line.renderOrder = 998;
   dimsGroup.add(line);
   const mid = v1.clone().add(v2).multiplyScalar(0.5);
-  mid.y += 0.14;
+  mid.y += 0.12;
   const badge = makeDimBadge(label, bgHex, txtHex);
   badge.position.copy(mid);
   dimsGroup.add(badge);
@@ -347,14 +481,14 @@ addDimSpan([4.823, 0.936], [1.745, 4.354], 2.02, '4600 mm', 0xf2b705, 'rgba(18,2
 addDimSpan([1.745, 4.354], [3.903, 4.782], 0.28, '2200 mm', 0xf2b705, 'rgba(18,28,46,0.92)', '#ffd24a');
 addDimSpan([3.903, 4.782], [3.600, 6.200], 0.28, '1450 mm', 0xf2b705, 'rgba(18,28,46,0.92)', '#ffd24a');
 
-// Inner clubhouse walls (crisp sky white)
+// Inner clubhouse walls (sky white)
 addDimSpan([4.835, 1.064], [3.166, 2.918], 2.52, '2400 mm', 0xffffff, 'rgba(20,52,110,0.94)', '#ffffff');
 addDimSpan([4.835, 1.064], [6.437, 2.271], 2.52, '1850 mm', 0xffffff, 'rgba(20,52,110,0.94)', '#ffffff');
 addDimSpan([6.437, 2.271], [6.437, 3.961], 2.52, '1600 mm', 0xffffff, 'rgba(20,52,110,0.94)', '#ffffff');
 addDimSpan([6.437, 3.961], [4.637, 3.961], 2.52, '1800 mm', 0xffffff, 'rgba(20,52,110,0.94)', '#ffffff');
 addDimSpan([4.637, 3.961], [3.166, 2.918], 2.52, '1800 mm', 0xffffff, 'rgba(20,52,110,0.94)', '#ffffff');
 
-// Veranda overhang (warm coral-amber)
+// Veranda overhang (teal)
 addDimSpan([3.166, 2.918], [2.630, 3.513], 2.52, '800 mm', 0x5be3d0, 'rgba(12,68,66,0.94)', '#a8fff2');
 addDimSpan([6.437, 3.961], [6.437, 4.731], 2.52, '770 mm', 0x5be3d0, 'rgba(12,68,66,0.94)', '#a8fff2');
 addDimSpan([6.437, 4.731], [4.467, 4.731], 2.52, '1970 mm', 0x5be3d0, 'rgba(12,68,66,0.94)', '#a8fff2');
@@ -367,6 +501,7 @@ clkBadge.scale.set(0.56, 0.145, 1);
 dimsGroup.add(clkBadge);
 
 window.toggleDims = () => {
+  dismissHint();
   dimsVisible = !dimsVisible;
   dimsGroup.visible = dimsVisible;
   document.getElementById('btn-dims').classList.toggle('on', dimsVisible);
@@ -381,7 +516,7 @@ function setCameraImmediate(v) {
   camera.updateProjectionMatrix();
   controls.update();
 }
-setCameraImmediate(VIEWS.door);
+setCameraImmediate(getView('door'));
 
 function updateRoofBtn() {
   const b = document.getElementById('btn-roof');
@@ -391,12 +526,14 @@ function updateRoofBtn() {
 }
 
 window.toggleRoof = () => {
+  dismissHint();
   roofVisible = !roofVisible;
   updateRoofBtn();
 };
 
 window.flyTo = (name) => {
-  const v = VIEWS[name];
+  dismissHint();
+  const v = getView(name);
   if (!v) return;
   document.querySelectorAll('[id^="v-"]').forEach(b => b.classList.remove('on'));
   const btn = document.getElementById('v-' + name);
@@ -410,7 +547,7 @@ window.flyTo = (name) => {
   }
   flyAnim = {
     t0: performance.now(),
-    dur: 780,
+    dur: 760,
     p0: camera.position.clone(),
     tStart: controls.target.clone(),
     f0: camera.fov,
@@ -420,28 +557,34 @@ window.flyTo = (name) => {
   };
 };
 
-window.setInterior = (key, btn) => {
+window.setInterior = (key, btn, silent = false) => {
+  if (!silent) dismissHint();
   activeInterior = key;
   document.querySelectorAll('.concept-btn').forEach(b => b.classList.remove('on'));
-  if (btn) btn.classList.add('on');
+  if (btn) {
+    btn.classList.add('on');
+    btn.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+  }
   Object.entries(iterGroups).forEach(([k, grp]) => {
     grp.visible = (k === key);
   });
   const isHatch = (key === '04_Bistrot_Terrasse');
   hatchWindowObjs.forEach(o => { o.visible = !isHatch; });
+  // Turn on cozy hearth firelight exclusively for Concept 9 (L'Atelier d'Hiver)!
+  stoveLight.intensity = (key === '09_Atelier_Hiver') ? 3.2 : 0.0;
+  if (!silent && CONCEPT_LABELS[key]) showToast(CONCEPT_LABELS[key]);
 };
 
-// Cancel fly animation & gently dismiss gesture hint once user starts interacting
 controls.addEventListener('start', () => {
   flyAnim = null;
-  document.getElementById('hint')?.classList.add('fade');
+  dismissHint();
 });
 
-// Continuous walk / fly D-pad & WASD movement (moves camera AND orbit target together!)
+// Continuous walk / fly D-pad & WASD movement
 const moveHeld = { fwd: false, back: false, left: false, right: false };
 document.querySelectorAll('.walk-btn').forEach(btn => {
   const dir = btn.dataset.move;
-  const down = (e) => { e.preventDefault(); flyAnim = null; moveHeld[dir] = true; btn.classList.add('held'); };
+  const down = (e) => { e.preventDefault(); flyAnim = null; dismissHint(); moveHeld[dir] = true; btn.classList.add('held'); };
   const up = () => { moveHeld[dir] = false; btn.classList.remove('held'); };
   btn.addEventListener('pointerdown', down);
   btn.addEventListener('pointerup', up);
@@ -463,60 +606,77 @@ window.addEventListener('keyup', (e) => {
   if (k === 'd' || k === 'arrowright') moveHeld.right = false;
 });
 
-// Load the mobile-optimized 5-interior Blender GLB
+// Load the mobile-optimized 9-interior Blender GLB (cache-busted!)
 const gltfLoader = new GLTFLoader();
 gltfLoader.load(
-  './marks_clubhouse_all5.glb',
+  './marks_clubhouse_all9.glb?v=5',
   (gltf) => {
     const root = gltf.scene;
     scene.add(root);
 
     root.traverse((obj) => {
       if (obj.name === '00_Clubhouse_Roof') roofGroup = obj;
-      if (/^0[1-5]_/.test(obj.name)) iterGroups[obj.name] = obj;
+      if (/^0[1-9]_/.test(obj.name)) iterGroups[obj.name] = obj;
       if (obj.name === 'WinGlass_3' || obj.name === 'WinMullion_3') hatchWindowObjs.push(obj);
       if (obj.isMesh) {
-        const isGlass = obj.material && obj.material.transparent;
+        const m = obj.material;
+        const isGlass = m && (m.transparent || (m.name && m.name.includes('StreamWater')));
         obj.castShadow = !isGlass;
         obj.receiveShadow = true;
-        if (obj.material && obj.material.name) {
-          if (obj.material.name.includes('ClockDialGlow')) {
-            obj.material.emissive = new THREE.Color(0xffe7ba);
-            obj.material.emissiveIntensity = 1.15;
-          } else if (obj.material.name.includes('BulbGlow')) {
-            obj.material.emissive = new THREE.Color(0xffcf6b);
-            obj.material.emissiveIntensity = 2.6;
-          } else if (obj.material.name.includes('FridgeLED')) {
-            obj.material.emissive = new THREE.Color(0xc4ecff);
-            obj.material.emissiveIntensity = 2.2;
-          } else if (obj.material.name.includes('WarmLED')) {
-            obj.material.emissive = new THREE.Color(0xffd280);
-            obj.material.emissiveIntensity = 1.8;
+        if (m && m.name) {
+          if (m.name.includes('ClockDialGlow')) {
+            m.emissive = new THREE.Color(0xffe7ba);
+            m.emissiveIntensity = 1.15;
+          } else if (m.name.includes('BulbGlow')) {
+            m.emissive = new THREE.Color(0xffcf6b);
+            m.emissiveIntensity = 2.8;
+          } else if (m.name.includes('FridgeLED')) {
+            m.emissive = new THREE.Color(0xc4ecff);
+            m.emissiveIntensity = 2.2;
+          } else if (m.name.includes('WarmLED')) {
+            m.emissive = new THREE.Color(0xffd280);
+            m.emissiveIntensity = 1.8;
+          } else if (m.name.includes('FireEmber')) {
+            m.emissive = new THREE.Color(0xff5e14);
+            m.emissiveIntensity = 3.2;
+          } else if (m.name.includes('StreamWater')) {
+            m.color = new THREE.Color(0x2d6e78);
+            m.roughness = 0.06;
+            m.metalness = 0.12;
+            m.transparent = true;
+            m.opacity = 0.78;
           }
         }
       }
     });
 
-    // Honor ?concept=01..05 and ?view=aerial|door|inside|dollhouse|hatch URL params!
+    // Honor ?concept=01..09, ?view=aerial|door|inside|dollhouse|hatch, and ?mode=dusk URL params!
     const qs = new URLSearchParams(location.search);
     const mapC = {
       '01': '01_Cafe_Ricard', '02': '02_Atelier_Bar', '03': '03_Salon_Provence',
-      '04': '04_Bistrot_Terrasse', '05': '05_Gare_de_Provence'
+      '04': '04_Bistrot_Terrasse', '05': '05_Gare_de_Provence',
+      '06': '06_Cave_Provencale', '07': '07_Club_Boulistes',
+      '08': '08_Cabane_Cassis', '09': '09_Atelier_Hiver'
     };
     const initC = qs.get('concept');
     if (initC && mapC[initC]) {
-      window.setInterior(mapC[initC], document.getElementById('c-' + initC));
+      window.setInterior(mapC[initC], document.getElementById('c-' + initC), true);
     } else {
-      window.setInterior('01_Cafe_Ricard', document.getElementById('c-01'));
+      window.setInterior('01_Cafe_Ricard', document.getElementById('c-01'), true);
     }
 
     const initV = qs.get('view');
-    if (initV && VIEWS[initV]) {
-      if (typeof VIEWS[initV].roof === 'boolean') roofVisible = VIEWS[initV].roof;
-      setCameraImmediate(VIEWS[initV]);
+    if (initV && getView(initV)) {
+      const v = getView(initV);
+      if (typeof v.roof === 'boolean') roofVisible = v.roof;
+      setCameraImmediate(v);
       document.querySelectorAll('[id^="v-"]').forEach(b => b.classList.remove('on'));
       const vb = document.getElementById('v-' + initV);
       if (vb) vb.classList.add('on');
+    }
+    if (qs.get('mode') === 'dusk') {
+      isDusk = true;
+      applyLightingMode();
     }
     updateRoofBtn();
 
@@ -527,7 +687,7 @@ gltfLoader.load(
     if (xhr.total) {
       const pct = Math.min(95, Math.round((xhr.loaded / xhr.total) * 100));
       bar.style.width = pct + '%';
-      loaderSub.textContent = `Downloading 3D scene (${(xhr.loaded / 1e6).toFixed(1)} / ${(xhr.total / 1e6).toFixed(1)} MB)`;
+      loaderSub.textContent = `Downloading 9-interior 3D scene (${(xhr.loaded / 1e6).toFixed(1)} / ${(xhr.total / 1e6).toFixed(1)} MB)`;
     }
   },
   (err) => {
@@ -552,6 +712,11 @@ function animate(now) {
   const dt = Math.min(0.05, (now - lastT) / 1000);
   lastT = now;
 
+  // Subtle organic flicker on wood-burning stove firelight in Concept 9!
+  if (activeInterior === '09_Atelier_Hiver') {
+    stoveLight.intensity = 2.9 + Math.sin(now * 0.009) * 0.35 + Math.sin(now * 0.023) * 0.20;
+  }
+
   if (flyAnim) {
     const raw = Math.min(1, (now - flyAnim.t0) / flyAnim.dur);
     const t = 1 - Math.pow(1 - raw, 3);
@@ -562,7 +727,6 @@ function animate(now) {
     if (raw >= 1) flyAnim = null;
   }
 
-  // Smooth horizontal walk / fly through the open doors and around furniture!
   if (moveHeld.fwd || moveHeld.back || moveHeld.left || moveHeld.right) {
     const speed = 2.6 * dt;
     camera.getWorldDirection(fwdVec);

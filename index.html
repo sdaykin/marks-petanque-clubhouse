@@ -138,11 +138,21 @@
   .sec-head h2 { margin: 0 0 6px; font-size: clamp(1.45rem, 3.2vw, 2rem); color: var(--navy); letter-spacing: -.015em; }
   .sec-head p { margin: 0; color: var(--muted); max-width: 720px; }
 
-  /* Editorial Hero Gallery */
+  /* Editorial Hero Gallery: full-width garden+stream lead + symmetrical 2x2 grid */
   .hero-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 16px;
+  }
+  .photo-card.lead {
+    grid-column: 1 / -1;
+  }
+  .photo-card.lead img {
+    aspect-ratio: 16 / 9;
+  }
+  @media (max-width: 720px) {
+    .hero-grid { grid-template-columns: 1fr; }
+    .photo-card.lead { grid-column: auto; }
   }
   .photo-card {
     background: var(--card);
@@ -166,21 +176,21 @@
   .photo-cap strong { display: block; color: var(--navy); font-size: 15px; margin-bottom: 4px; }
   .photo-cap span { font-size: 13.5px; color: var(--muted); }
 
-  /* Interactive 5-Interior Switcher */
+  /* Interactive 9-Interior Switcher */
   .tabs {
     display: flex;
     flex-wrap: wrap;
-    gap: 8px;
+    gap: 7px;
     margin-bottom: 18px;
   }
   .tab {
     background: var(--card);
     border: 1px solid var(--border);
     color: var(--navy);
-    padding: 9px 14px;
-    border-radius: 11px;
+    padding: 8px 12px;
+    border-radius: 10px;
     font-weight: 700;
-    font-size: 13.5px;
+    font-size: 13px;
     cursor: pointer;
     transition: all .15s;
   }
@@ -364,13 +374,13 @@
   <div class="hero-inner">
     <span class="eyebrow">Pétanque · Pastis · Provence · 1.32 m Bristol Clock</span>
     <h1>Mark's Boules Clubhouse</h1>
-    <p class="hero-sub">Built to your exact millimeter sketch and garden photo — fly freely in 3D from garden overview straight inside the hut, lift the roof off, swap all 5 interior layouts live on your phone, or drop it 1:1 into your garden with iPhone AR.</p>
+    <p class="hero-sub">Built to your exact millimeter sketch and garden photo — including the little stream behind the black railings and the rising far-side bank. Fly freely in 3D straight inside the hut, toggle Day &amp; Dusk lighting, lift the roof off, swap all 9 interior layouts live on your phone, or drop it 1:1 into your garden with iPhone AR.</p>
     <div class="cta-row">
-      <a class="btn btn-gold" href="./walkthrough/">Fly Through in 3D (All 5 Interiors)</a>
+      <a class="btn btn-gold" href="./walkthrough/">Fly Through in 3D (All 9 Interiors)</a>
       <a class="btn btn-navy" href="./walkthrough/?view=dollhouse">Dollhouse View (Roof Off)</a>
-      <a class="btn btn-outline" href="./tour/tour_360.html">360° Photo Tour</a>
+      <a class="btn btn-outline" href="./tour/tour_360.html">360° Photo Tour (10 Views)</a>
       <a class="btn btn-outline" rel="ar" href="./ar/marks_clubhouse_ar.usdz">
-        <img src="./images/cycles/00_exterior_golden_hour.jpg" alt="" style="width:20px;height:20px;border-radius:4px;object-fit:cover;" />
+        <img src="./images/cycles/00_exterior_golden_hour.jpg?v=5" alt="" style="width:20px;height:20px;border-radius:4px;object-fit:cover;" />
         1:1 AR (iPhone)
       </a>
     </div>
@@ -399,15 +409,15 @@
 
   <section id="editorial">
     <div class="sec-head">
-      <h2>Photorealistic Garden &amp; Dusk Visuals</h2>
-      <p>Geometry-locked directly to your measured 3D Blender model — exact four raised beds (including the right-angled triangular sleeper bed &amp; lower brick bed), spectator bench facing the boules piste, dry-stone wall, and glowing blank clock. Tap any image to expand.</p>
+      <h2>Photorealistic Garden, Stream &amp; Interior Visuals</h2>
+      <p>Geometry-locked directly to your measured 3D Blender model — exact four raised beds (including the right-angled triangular sleeper bed &amp; lower brick bed), sunken garden stream behind the black iron railings rising up the far bank to the cedar fence, spectator bench facing the boules piste, dry-stone wall, and glowing blank clock. Tap any image to expand.</p>
     </div>
     <div class="hero-grid">
-      <figure class="photo-card">
-        <img src="./images/hero/00_hero_golden_hour_editorial.jpg" alt="Golden hour garden overview" onclick="openLightbox(this.src)" />
+      <figure class="photo-card lead">
+        <img src="./images/hero/00_hero_golden_hour_editorial.jpg?v=5" alt="Golden hour garden overview with stream" onclick="openLightbox(this.src)" />
         <figcaption class="photo-cap">
-          <strong>Golden-Hour Full Garden Overview</strong>
-          <span>Shows all four polygonal raised beds, buff riven flagstones, spectator bench facing the boules piste, black-iron café lamp post with draped Edison festoons, 9-course dry-stone wall &amp; lavender bank.</span>
+          <strong>Golden-Hour Full Garden &amp; Stream Overview</strong>
+          <span>Shows the sunken rippling garden stream over mossy cobbles directly behind the black iron railings, sloping green fern bank rising up to the upper golden cedar fence, all four polygonal raised beds, buff flagstones, spectator bench facing the boules piste, black-iron café lamp post with festoons, and 9-course dry-stone wall.</span>
         </figcaption>
       </figure>
       <figure class="photo-card">
@@ -415,6 +425,13 @@
         <figcaption class="photo-cap">
           <strong>Blue-Hour Dusk &amp; Glowing 1.32 m Clock</strong>
           <span>Board-varied Western Red Cedar, warm Edison festoon lights, open anthracite French doors, Café Ricard interior, and the backlit Bristol Bus Station drum clock glowing like a lantern.</span>
+        </figcaption>
+      </figure>
+      <figure class="photo-card">
+        <img src="./images/hero/07_hero_club_boulistes_editorial.jpg?v=5" alt="Le Club des Boulistes heritage interior" onclick="openLightbox(this.src)" />
+        <figcaption class="photo-cap">
+          <strong>Le Club des Boulistes (New Concept 7)</strong>
+          <span>French racing-green paneled oak walls, brushed brass trophy cups, travel books, vintage Carte de Provence map, pebbled cognac leather club chairs, and the riveted 1.32 m blank single-hand clock.</span>
         </figcaption>
       </figure>
       <figure class="photo-card">
@@ -436,8 +453,8 @@
 
   <section id="interiors">
     <div class="sec-head">
-      <h2>Five Modular Interior Concepts</h2>
-      <p>Every concept fits inside the exact 5.99 m² footprint and celebrates your 1.32 m Smith of Derby clock in a different way. Switch concepts below or step straight inside any room in 360°.</p>
+      <h2>Nine Modular Interior Concepts</h2>
+      <p>Every concept fits inside your exact 5.99 m² footprint and celebrates the 1.32 m Smith of Derby clock in a completely different way — from Marseille pastis bars and a limestone wine cellar to a coastal Cassis banquette and a year-round wood-stove winter den. Switch concepts below, fly inside in 3D, or spin around in 360°.</p>
     </div>
 
     <div class="tabs" role="tablist">
@@ -446,6 +463,10 @@
       <button class="tab" onclick="selectConcept('03', this)">3. Salon Plinth</button>
       <button class="tab" onclick="selectConcept('04', this)">4. Serving Hatch</button>
       <button class="tab" onclick="selectConcept('05', this)">5. Gare de Provence</button>
+      <button class="tab" onclick="selectConcept('06', this)">6. La Cave à Vin</button>
+      <button class="tab" onclick="selectConcept('07', this)">7. Club Boulistes</button>
+      <button class="tab" onclick="selectConcept('08', this)">8. Cabane Cassis</button>
+      <button class="tab" onclick="selectConcept('09', this)">9. Atelier d'Hiver</button>
     </div>
 
     <div class="concept-panel" id="concept-panel">
@@ -483,7 +504,7 @@
         <div>
           <img class="tool-thumb" src="./images/cycles/00_cutaway_cafe_ricard.jpg" alt="3D Fly-through preview" onclick="openLightbox(this.src)" />
           <h3 style="margin-top:12px;">Interactive 3D Fly-Through (Best on Phone)</h3>
-          <p>Now with full photographic PBR textures, sunlit sky dome &amp; a live <strong>Dims (mm)</strong> measurement overlay — pan way out over the garden, fly right inside the hut, lift the roof off, and swap all 5 interiors live at 60 FPS.</p>
+          <p>Now with all <strong>9 toggleable interiors</strong>, a live <strong>Day / Dusk lighting switcher</strong>, the real garden stream &amp; sloped bank, full photographic PBR textures &amp; a live <strong>Dims (mm)</strong> measurement overlay — pan way out over the garden, fly right inside the hut, and lift the roof off at 60 FPS.</p>
         </div>
         <div class="cta-row">
           <a class="btn btn-gold" href="./walkthrough/">Launch 3D Fly-Through →</a>
@@ -492,26 +513,26 @@
 
       <div class="tool-card">
         <div>
-          <img class="tool-thumb" src="./images/cycles/00_exterior_golden_hour.jpg" alt="360 Tour preview" onclick="openLightbox(this.src)" />
+          <img class="tool-thumb" src="./images/cycles/00_exterior_golden_hour.jpg?v=5" alt="360 Tour preview" onclick="openLightbox(this.src)" />
           <h3 style="margin-top:12px;">Photorealistic 360° Tour &amp; 2D Plan</h3>
-          <p>Spin around ray-traced 360° photos inside every room, or open the interactive 2D/3D OpenLandscape3D site plan with all 10 millimeter measurements from your sketch.</p>
+          <p>Spin around ray-traced 360° photos inside all 9 interior rooms plus the outdoor decking &amp; boules piste, or open the interactive 2D/3D OpenLandscape3D site plan with every millimeter measurement from your sketch.</p>
         </div>
         <div class="cta-row">
-          <a class="btn btn-dark" href="./tour/tour_360.html?room=dk">360° Photo Tour</a>
+          <a class="btn btn-dark" href="./tour/tour_360.html?room=dk">360° Photo Tour (10 Views)</a>
           <a class="btn btn-dark" href="./planner/#/mark-view" style="background:#3a4a63;">2D / 3D Measured Plan</a>
         </div>
       </div>
 
       <div class="tool-card">
         <div>
-          <img class="tool-thumb" src="./images/cycles/00_exterior_dusk_clock_glow.jpg" alt="AR Quick Look preview" onclick="openLightbox(this.src)" />
+          <img class="tool-thumb" src="./images/cycles/00_exterior_dusk_clock_glow.jpg?v=5" alt="AR Quick Look preview" onclick="openLightbox(this.src)" />
           <h3 style="margin-top:12px;">1:1 Augmented Reality (iPhone &amp; iPad)</h3>
           <p>Open on iPhone/iPad Safari and tap below to drop the clubhouse at true 1:1 scale directly onto your garden corner. Use the Fast 4G version if signal in the garden is patchy.</p>
         </div>
         <div class="ar-links">
           <a class="ar-thumb-link" rel="ar" href="./ar/marks_clubhouse_ar.usdz">
-            <img src="./images/cycles/00_exterior_golden_hour.jpg" alt="" />
-            Full Textured AR (8.9 MB)
+            <img src="./images/cycles/00_exterior_golden_hour.jpg?v=5" alt="" />
+            Full Textured AR (9.0 MB)
           </a>
           <a class="ar-lite" rel="ar" href="./ar/marks_clubhouse_ar_lite.usdz">
             <img src="./images/cycles/00_exterior_golden_hour.jpg" alt="" style="width:18px;height:18px;border-radius:3px;object-fit:cover;" />
@@ -525,7 +546,7 @@
 
   <section class="mix-box">
     <h2>Mix &amp; Match Any Ideas You Like</h2>
-    <p>Every concept lives in its own toggleable layer in our master 3D file, so nothing is locked in — for example, you could pair <strong>Concept 1's deep Ricard-navy slat wall</strong> with <strong>Concept 4's open match-day serving hatch</strong>, or wheel <strong>Concept 5's brass &amp; oak Ricard drinks trolley</strong> out onto the decking beside <strong>Concept 3's apex plinth clock</strong>. Tell Stephen which elements feel most like your dream clubhouse!</p>
+    <p>Every concept lives in its own toggleable layer in our master 3D file, so nothing is locked in — for example, you could pair <strong>Concept 7's racing-green trophy paneling</strong> or <strong>Concept 9's corner wood-burning stove</strong> with <strong>Concept 4's open match-day serving hatch</strong>, or bring <strong>Concept 8's 6-seater banquette</strong> together with <strong>Concept 6's Provençal bottle cellar rack</strong>. Tell Stephen which elements feel most like your dream clubhouse!</p>
   </section>
 </main>
 
@@ -579,7 +600,7 @@ const CONCEPTS = {
     badge: 'Hosting & Match-Day Hatch',
     title: '4. Le Comptoir Ouvert',
     img: './images/cycles/04_bistrot_terrasse_doorway.jpg',
-    imgAlt: './images/cycles/04b_bistrot_serving_hatch.jpg',
+    imgAlt: './images/cycles/04b_bistrot_serving_hatch.jpg?v=5',
     desc: 'Warm Provençal terracotta plaster meets practical match-day hosting: the angled front-left picture window swings up as an awning hatch over a continuous indoor-outdoor pastis counter.',
     specs: [
       ['1.32 m Clock', 'Wall-mounted against warm Provençal terracotta plaster with sleek anthracite & oak credenza below.'],
@@ -598,6 +619,54 @@ const CONCEPTS = {
       ['Pastis Service', 'Rolling brass & oak Ricard drinks trolley that wheels straight out through the open French doors to the piste!'],
       ['Seating', 'Classic slatted oak & cast-iron waiting-room bench with overhead brass luggage & boules rack.'],
       ['Details', 'Deep olive plaster walls and twin framed vintage PLM Côte d\'Azur railway posters.']
+    ]
+  },
+  '06': {
+    badge: 'Provençal Wine & Pastis Cellar',
+    title: '6. La Cave à Pastis & Vin',
+    img: './images/cycles/06_cave_provencale_doorway.jpg?v=5',
+    desc: 'Hand-dressed Provence limestone ashlar walls and warm terracotta floor tiles transform the clubhouse into an atmospheric village wine & pastis cellar — complete with a tall oak bottle library and marble tasting bar.',
+    specs: [
+      ['1.32 m Clock', 'Floating proudly against the chiseled pale limestone back-left wall with warm gallery halo lighting.'],
+      ['Bottle Library', 'Floor-to-ceiling oak wine & pastis rack holding 16 horizontal vintages plus top-shelf Ricard bottles & carafe.'],
+      ['Tasting Bar', 'High marble-topped bar table with turned steel-and-oak stools facing the bottles and clock.'],
+      ['Details', 'Low leather tasting bench, wooden Provence wine crates, brass pendant & cool cellar atmosphere.']
+    ]
+  },
+  '07': {
+    badge: 'Heritage French Boules Club',
+    title: '7. Le Club des Boulistes',
+    img: './images/cycles/07_club_boulistes_doorway.jpg?v=5',
+    desc: 'Deep French racing-green paneled timber wainscoting and brass accents channel a classic Southern French boules club — balancing heritage character with club-chair comfort.',
+    specs: [
+      ['1.32 m Clock', 'Mounted dramatically on the dark racing-green paneled back-right wall, catching warm brass floor-lamp light.'],
+      ['Trophy & Map Wall', 'Three floating oak shelves displaying brushed-brass trophy cups, French travel volumes, boules & a gold-framed vintage Carte de Provence road map.'],
+      ['Bar Credenza', 'Deep painted-green oak sideboard with brass handles, Ricard pitcher, anise bottle & chilled glasses.'],
+      ['Seating', 'Pair of deep cognac & espresso pebbled-leather club armchairs around a brass-rimmed travertine table.']
+    ]
+  },
+  '08': {
+    badge: 'Light-Filled Coastal Social Lounge',
+    title: '8. La Cabane de Cassis',
+    img: './images/cycles/08_cabane_cassis_doorway.jpg?v=5',
+    desc: 'Crisp whitewashed coastal shiplap timber and a wrap-around 6-seater banquette maximize seating for post-match tournaments — bringing the airy Mediterranean feel of Cassis straight into the garden.',
+    specs: [
+      ['1.32 m Clock', 'Centred high on the bright whitewashed shiplap back-left wall, glowing cleanly above the deep lounge seating.'],
+      ['6-Seater Banquette', 'Continuous L-shaped cushioned timber banquette with deep brass-pull storage drawers underneath for boules bags & cushions.'],
+      ['Palette & Art', 'Riviera-blue, Ricard-yellow & coral scatter cushions paired with twin framed Cassis Calanques & PLM Côte d\'Azur prints.'],
+      ['Centre Table', 'White-framed honey-oak coffee table ready for Ricard carafe, chrome ice bucket & four pastis glasses.']
+    ]
+  },
+  '09': {
+    badge: 'Four-Season Wood-Stove Den',
+    title: '9. L\'Atelier d\'Hiver',
+    img: './images/cycles/09_atelier_hiver_doorway.jpg?v=5',
+    desc: 'Designed for crisp autumn and winter boules matches: Roussillon clay-ochre lime plaster meets a real cylindrical cast-iron corner wood-burning stove on a Welsh slate hearth with stacked oak firewood.',
+    specs: [
+      ['Wood-Burning Stove', 'Matte-black cylindrical cast-iron poêle à bois on a Welsh slate hearth with limestone heat-shield wall & vertical twin-wall flue pipe.'],
+      ['Firewood Niche', 'Bespoke matte-black steel vertical log store stocked with split oak logs, doubling as a side-bar shelf for Ricard.'],
+      ['1.32 m Clock', 'Backlit Bristol drum clock glowing warmly against sun-baked Luberon ochre plaster above a cognac leather loveseat.'],
+      ['Seating & Art', 'Two-seat cognac leather bench, angled fireside club chair, brass-rimmed marble table & framed Provence lavender print.']
     ]
   }
 };
