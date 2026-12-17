@@ -74,26 +74,95 @@
   }
   #concept-toast.show { opacity: 1; }
 
-  /* Bottom thumb bar: 9 scrollable interior concepts */
+  /* Bottom thumb dock: mobile-first swipeable stepper + 10-dot pager + visual bottom-sheet trigger */
   .bottom-hud {
     position: fixed;
     bottom: max(10px, env(safe-area-inset-bottom));
     left: 10px; right: 10px;
-    display: flex; flex-direction: column; gap: 8px;
-    pointer-events: none; z-index: 20;
+    display: flex; flex-direction: column; align-items: center; gap: 6px;
+    pointer-events: none; z-index: 22;
   }
-  .concept-strip {
-    display: flex; align-items: center; gap: 5px;
+  .picker-dock {
+    width: 100%; max-width: 560px;
+    background: var(--bg);
+    backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 6px 7px 7px;
+    pointer-events: auto;
+    box-shadow: 0 10px 30px rgba(8, 14, 26, 0.42);
+    touch-action: pan-y;
+  }
+  .dock-row {
+    display: flex; align-items: center; gap: 6px;
+  }
+  .step-btn {
+    width: 38px; height: 38px; flex-shrink: 0;
+    border-radius: 11px;
+    background: rgba(255,255,255,.11);
+    color: #fff;
+    border: 1px solid rgba(255,255,255,.18);
+    font-size: 20px; font-weight: 700; line-height: 1;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer;
+    transition: background .12s, transform .1s;
+  }
+  .step-btn:active { background: var(--gold); color: var(--ink); transform: scale(.94); }
+  .picker-trigger {
+    flex: 1; min-width: 0; height: 38px;
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    background: rgba(255,255,255,.08);
+    border: 1px solid rgba(240,180,8,.38);
+    border-radius: 11px;
+    padding: 0 10px;
+    color: #fff; cursor: pointer;
+    text-align: left;
+  }
+  .picker-trigger:active { background: rgba(240,180,8,.18); }
+  .picker-main {
+    display: flex; align-items: center; gap: 7px; min-width: 0;
+  }
+  .picker-count {
+    background: var(--gold); color: var(--ink);
+    font-size: 11px; font-weight: 800;
+    padding: 2px 7px; border-radius: 999px; flex-shrink: 0;
+  }
+  .picker-name {
+    font-size: 12.5px; font-weight: 800; color: #fff;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .picker-all {
+    font-size: 11px; font-weight: 700; color: #ffe07a;
+    white-space: nowrap; flex-shrink: 0;
+    background: rgba(240,180,8,.14);
+    padding: 3px 7px; border-radius: 7px;
+  }
+  .dock-dots {
+    display: flex; align-items: center; justify-content: center; gap: 5px;
+    margin-top: 6px;
+  }
+  .dot-btn {
+    width: 6px; height: 6px; padding: 0;
+    border-radius: 999px; border: none;
+    background: rgba(255,255,255,.28);
+    cursor: pointer; transition: width .2s, background .2s;
+  }
+  .dot-btn.on { width: 18px; background: var(--gold); }
+
+  /* Desktop quick-strip shown above dock only on wider screens */
+  .desktop-strip {
+    display: none;
+    max-width: min(980px, 100%);
+    align-items: center; gap: 5px;
     overflow-x: auto; scrollbar-width: none;
     background: var(--bg);
     backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
     border: 1px solid var(--border);
     border-radius: 14px;
-    padding: 6px 7px;
+    padding: 6px 8px;
     pointer-events: auto;
-    scroll-behavior: smooth;
   }
-  .concept-strip::-webkit-scrollbar { display: none; }
+  .desktop-strip::-webkit-scrollbar { display: none; }
   .concept-btn {
     background: rgba(255,255,255,.10);
     color: #fff;
@@ -104,11 +173,80 @@
     cursor: pointer; white-space: nowrap; flex-shrink: 0;
   }
   .concept-btn.on { background: var(--gold); color: var(--ink); border-color: var(--gold); }
+  @media (min-width: 820px) {
+    .picker-dock { display: none; }
+    .desktop-strip { display: flex; }
+  }
+
+  /* Slide-Up Visual Photo Sheet (All 10 Interiors) */
+  #sheet-backdrop {
+    position: fixed; inset: 0; z-index: 40;
+    background: rgba(8, 13, 24, 0.56);
+    backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px);
+    opacity: 0; pointer-events: none; transition: opacity .24s;
+  }
+  #sheet-backdrop.open { opacity: 1; pointer-events: auto; }
+  #concept-sheet {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 41;
+    max-height: 76vh;
+    background: rgba(13, 22, 39, 0.96);
+    backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+    border-top: 1px solid rgba(255,255,255,.18);
+    border-radius: 22px 22px 0 0;
+    padding: 10px 14px max(18px, env(safe-area-inset-bottom));
+    display: flex; flex-direction: column; gap: 10px;
+    transform: translateY(105%);
+    transition: transform .28s cubic-bezier(.22,1,.36,1);
+    box-shadow: 0 -16px 48px rgba(0,0,0,.55);
+  }
+  #concept-sheet.open { transform: translateY(0); }
+  .sheet-grab {
+    width: 40px; height: 4px; border-radius: 99px;
+    background: rgba(255,255,255,.28); margin: 0 auto;
+  }
+  .sheet-head {
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .sheet-head strong { font-size: 15px; color: #fff; }
+  .sheet-head span { font-size: 12px; color: #b7c6dd; display: block; }
+  .sheet-close {
+    width: 32px; height: 32px; border-radius: 99px;
+    background: rgba(255,255,255,.12); color: #fff; border: none;
+    font-size: 16px; font-weight: 700; cursor: pointer;
+  }
+  .sheet-grid {
+    overflow-y: auto; -webkit-overflow-scrolling: touch;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px; padding-bottom: 8px;
+  }
+  @media (min-width: 680px) {
+    #concept-sheet { max-width: 780px; margin: 0 auto; }
+    .sheet-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+  .sheet-card {
+    background: rgba(255,255,255,.06);
+    border: 1.5px solid rgba(255,255,255,.14);
+    border-radius: 13px; overflow: hidden;
+    padding: 0; text-align: left; color: #fff; cursor: pointer;
+    display: flex; flex-direction: column;
+    transition: transform .12s, border-color .15s;
+  }
+  .sheet-card:active { transform: scale(.97); }
+  .sheet-card.on { border-color: var(--gold); box-shadow: 0 0 0 2px rgba(240,180,8,.30); }
+  .sheet-card img {
+    width: 100%; aspect-ratio: 16 / 10; object-fit: cover; display: block;
+    background: #10192b;
+  }
+  .sheet-cap { padding: 7px 8px 8px; }
+  .sheet-cap b { display: block; font-size: 12px; color: #fff; line-height: 1.25; }
+  .sheet-cap small { display: block; font-size: 10.5px; color: #b9c8df; margin-top: 2px; line-height: 1.25; }
+  .sheet-card.on .sheet-cap b { color: #ffe07a; }
 
   .walk-pad {
     position: fixed;
     right: 12px;
-    bottom: calc(max(10px, env(safe-area-inset-bottom)) + 62px);
+    bottom: calc(max(10px, env(safe-area-inset-bottom)) + 78px);
     display: grid;
     grid-template-columns: repeat(3, 39px);
     grid-template-rows: repeat(2, 39px);
@@ -132,7 +270,7 @@
   .hint-chip {
     position: fixed;
     left: 10px;
-    bottom: calc(max(10px, env(safe-area-inset-bottom)) + 62px);
+    bottom: calc(max(10px, env(safe-area-inset-bottom)) + 78px);
     max-width: calc(100vw - 160px);
     background: rgba(14,21,34,.78);
     border: 1px solid rgba(255,255,255,.14);
@@ -143,11 +281,11 @@
     transition: opacity .35s;
   }
   .hint-chip.fade { opacity: 0; }
-  /* Concept 10 live Smart-Furniture Transform control (bottom-left, zero overlap with walk-pad!) */
+  /* Concept 10 live Smart-Furniture Transform control (bottom-left, zero overlap with walk-pad or dock!) */
   #smart-bar {
     position: fixed;
     left: 10px;
-    bottom: calc(max(10px, env(safe-area-inset-bottom)) + 62px);
+    bottom: calc(max(10px, env(safe-area-inset-bottom)) + 78px);
     max-width: calc(100vw - 156px);
     display: none;
     pointer-events: auto;
@@ -228,7 +366,7 @@
   </div>
 </div>
 
-<div class="hint-chip" id="hint">1 finger: orbit · 2 fingers: zoom/pan · Swipe bar below for all 10 designs</div>
+<div class="hint-chip" id="hint">1 finger: orbit · Swipe bar below or tap All 10 to switch interiors</div>
 
 <div id="smart-bar">
   <button class="smart-btn" id="btn-smart" onclick="cycleSmartMode()">⚙ Smart: Cooler &amp; Table ↻</button>
@@ -244,18 +382,46 @@
 </div>
 
 <div class="bottom-hud">
-  <div class="concept-strip" id="concept-strip">
-    <button class="concept-btn on" id="c-01" onclick="setInterior('01_Cafe_Ricard', this)"><span class="long-lbl">1. Café Ricard</span><span class="short-lbl">1. Ricard</span></button>
-    <button class="concept-btn" id="c-02" onclick="setInterior('02_Atelier_Bar', this)"><span class="long-lbl">2. Atelier Bar</span><span class="short-lbl">2. Bar</span></button>
-    <button class="concept-btn" id="c-03" onclick="setInterior('03_Salon_Provence', this)"><span class="long-lbl">3. Salon Plinth</span><span class="short-lbl">3. Salon</span></button>
-    <button class="concept-btn" id="c-04" onclick="setInterior('04_Bistrot_Terrasse', this)"><span class="long-lbl">4. Serving Hatch</span><span class="short-lbl">4. Hatch</span></button>
-    <button class="concept-btn" id="c-05" onclick="setInterior('05_Gare_de_Provence', this)"><span class="long-lbl">5. Gare de Provence</span><span class="short-lbl">5. Gare</span></button>
-    <button class="concept-btn" id="c-06" onclick="setInterior('06_Cave_Provencale', this)"><span class="long-lbl">6. La Cave à Vin</span><span class="short-lbl">6. Cave</span></button>
-    <button class="concept-btn" id="c-07" onclick="setInterior('07_Club_Boulistes', this)"><span class="long-lbl">7. Club Boulistes</span><span class="short-lbl">7. Club</span></button>
-    <button class="concept-btn" id="c-08" onclick="setInterior('08_Cabane_Cassis', this)"><span class="long-lbl">8. Cabane Cassis</span><span class="short-lbl">8. Cassis</span></button>
-    <button class="concept-btn" id="c-09" onclick="setInterior('09_Atelier_Hiver', this)"><span class="long-lbl">9. Stove &amp; Den</span><span class="short-lbl">9. Stove</span></button>
-    <button class="concept-btn" id="c-10" onclick="setInterior('10_Maison_Ricard', this)"><span class="long-lbl">10. Ricard &amp; Smart</span><span class="short-lbl">10. Ricard+</span></button>
+  <div class="picker-dock" id="picker-dock">
+    <div class="dock-row">
+      <button class="step-btn" id="btn-prev" onclick="stepInterior(-1)" aria-label="Previous interior">‹</button>
+      <button class="picker-trigger" id="picker-trigger" onclick="openConceptSheet()" aria-label="Choose from all 10 interiors">
+        <span class="picker-main">
+          <span class="picker-count" id="picker-count">1 / 10</span>
+          <span class="picker-name" id="picker-name">Le Café Ricard</span>
+        </span>
+        <span class="picker-all">All 10 ▴</span>
+      </button>
+      <button class="step-btn" id="btn-next" onclick="stepInterior(1)" aria-label="Next interior">›</button>
+    </div>
+    <div class="dock-dots" id="dock-dots"></div>
   </div>
+  <div class="desktop-strip" id="concept-strip">
+    <button class="concept-btn on" id="c-01" onclick="setInterior('01_Cafe_Ricard', this)">1. Café Ricard</button>
+    <button class="concept-btn" id="c-02" onclick="setInterior('02_Atelier_Bar', this)">2. Atelier Bar</button>
+    <button class="concept-btn" id="c-03" onclick="setInterior('03_Salon_Provence', this)">3. Salon Plinth</button>
+    <button class="concept-btn" id="c-04" onclick="setInterior('04_Bistrot_Terrasse', this)">4. Serving Hatch</button>
+    <button class="concept-btn" id="c-05" onclick="setInterior('05_Gare_de_Provence', this)">5. Gare</button>
+    <button class="concept-btn" id="c-06" onclick="setInterior('06_Cave_Provencale', this)">6. La Cave</button>
+    <button class="concept-btn" id="c-07" onclick="setInterior('07_Club_Boulistes', this)">7. Boulistes</button>
+    <button class="concept-btn" id="c-08" onclick="setInterior('08_Cabane_Cassis', this)">8. Cassis</button>
+    <button class="concept-btn" id="c-09" onclick="setInterior('09_Atelier_Hiver', this)">9. Stove Den</button>
+    <button class="concept-btn" id="c-10" onclick="setInterior('10_Maison_Ricard', this)">★ 10. Ricard Smart</button>
+    <button class="concept-btn" onclick="openConceptSheet()" style="border-color:var(--gold);color:#ffe07a;">Gallery ⊞</button>
+  </div>
+</div>
+
+<div id="sheet-backdrop" onclick="closeConceptSheet()"></div>
+<div id="concept-sheet" role="dialog" aria-label="Choose interior design">
+  <div class="sheet-grab"></div>
+  <div class="sheet-head">
+    <div>
+      <strong>Choose Interior Design (10)</strong>
+      <span>Tap any clubhouse concept to switch live in 3D</span>
+    </div>
+    <button class="sheet-close" onclick="closeConceptSheet()" aria-label="Close">✕</button>
+  </div>
+  <div class="sheet-grid" id="sheet-grid"></div>
 </div>
 
 <script type="module">
@@ -282,18 +448,80 @@ function showToast(msg) {
   toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2400);
 }
 
-const CONCEPT_LABELS = {
-  '01_Cafe_Ricard':      '1. Le Café Ricard · Navy Slats & Glass Fridge',
-  '02_Atelier_Bar':      '2. L\'Atelier Bar · Zinc Counter & Cement Tiles',
-  '03_Salon_Provence':   '3. Salon de Provence · Apex Plinth Clock',
-  '04_Bistrot_Terrasse': '4. Le Comptoir Ouvert · Match-Day Serving Hatch',
-  '05_Gare_de_Provence': '5. La Gare de Provence · Station Clock & Trolley',
-  '06_Cave_Provencale':  '6. La Cave à Pastis & Vin · Limestone & Wine Rack',
-  '07_Club_Boulistes':   '7. Le Club des Boulistes · Trophy & Map Room',
-  '08_Cabane_Cassis':    '8. La Cabane de Cassis · 6-Seat Coastal L-Lounge',
-  '09_Atelier_Hiver':    '9. L\'Atelier d\'Hiver · Year-Round Wood Stove Den',
-  '10_Maison_Ricard':    '10. La Maison Ricard · Medals, Stove & Smart Furniture',
+const CONCEPTS = [
+  { id: '01', key: '01_Cafe_Ricard',      name: 'Le Café Ricard',        tag: 'Navy Slats · Glass Drinks Fridge',      thumb: '../images/cycles/01_cafe_ricard_doorway.jpg?v=6' },
+  { id: '02', key: '02_Atelier_Bar',      name: 'L\'Atelier Bar',        tag: 'Zinc Counter · Provençal Tiles',        thumb: '../images/cycles/02_atelier_bar_doorway.jpg?v=6' },
+  { id: '03', key: '03_Salon_Provence',   name: 'Salon de Provence',     tag: 'Apex Gallery Plinth Clock',             thumb: '../images/cycles/03_salon_provence_doorway.jpg?v=6' },
+  { id: '04', key: '04_Bistrot_Terrasse', name: 'Le Comptoir Ouvert',    tag: 'Match-Day Outdoor Serving Hatch',       thumb: '../images/cycles/04_bistrot_terrasse_doorway.jpg?v=6' },
+  { id: '05', key: '05_Gare_de_Provence', name: 'La Gare de Provence',   tag: 'Station Gantry Clock · Rolling Bar',    thumb: '../images/cycles/05_gare_de_provence_doorway.jpg?v=6' },
+  { id: '06', key: '06_Cave_Provencale',  name: 'La Cave à Pastis',      tag: 'Limestone Wall · Wine Bottle Library',  thumb: '../images/cycles/06_cave_provencale_doorway.jpg?v=6' },
+  { id: '07', key: '07_Club_Boulistes',   name: 'Le Club des Boulistes', tag: 'Racing-Green Paneling · Trophies',      thumb: '../images/cycles/07_club_boulistes_doorway.jpg?v=6' },
+  { id: '08', key: '08_Cabane_Cassis',    name: 'La Cabane de Cassis',   tag: 'Coastal Shiplap · 6-Seat L-Lounge',     thumb: '../images/cycles/08_cabane_cassis_doorway.jpg?v=6' },
+  { id: '09', key: '09_Atelier_Hiver',    name: 'L\'Atelier d\'Hiver',   tag: 'Ochre Plaster · Corner Wood Stove',     thumb: '../images/cycles/09_atelier_hiver_doorway.jpg?v=6' },
+  { id: '10', key: '10_Maison_Ricard',    name: '★ La Maison Ricard',    tag: 'Ricard Y/B · Medals · Stove · Smart Bed', thumb: '../images/cycles/10_maison_ricard_doorway.jpg?v=6' },
+];
+const CONCEPT_BY_KEY = Object.fromEntries(CONCEPTS.map((c, i) => [c.key, { ...c, idx: i }]));
+
+// Populate mobile 10-dot pager & visual thumbnail bottom-sheet grid
+const dotsEl = document.getElementById('dock-dots');
+const sheetGridEl = document.getElementById('sheet-grid');
+CONCEPTS.forEach((c, idx) => {
+  const dot = document.createElement('button');
+  dot.className = 'dot-btn' + (idx === 0 ? ' on' : '');
+  dot.id = 'dot-' + c.id;
+  dot.setAttribute('aria-label', `${idx + 1}. ${c.name}`);
+  dot.onclick = () => window.setInterior(c.key, document.getElementById('c-' + c.id));
+  dotsEl.appendChild(dot);
+
+  const card = document.createElement('button');
+  card.className = 'sheet-card' + (idx === 0 ? ' on' : '');
+  card.id = 'sc-' + c.id;
+  card.innerHTML = `<img src="${c.thumb}" loading="lazy" alt="${c.name}" /><div class="sheet-cap"><b>${idx + 1}. ${c.name}</b><small>${c.tag}</small></div>`;
+  card.onclick = () => {
+    window.setInterior(c.key, document.getElementById('c-' + c.id));
+    window.closeConceptSheet();
+  };
+  sheetGridEl.appendChild(card);
+});
+
+window.openConceptSheet = () => {
+  dismissHint();
+  document.getElementById('sheet-backdrop').classList.add('open');
+  document.getElementById('concept-sheet').classList.add('open');
 };
+window.closeConceptSheet = () => {
+  document.getElementById('sheet-backdrop').classList.remove('open');
+  document.getElementById('concept-sheet').classList.remove('open');
+};
+window.stepInterior = (delta) => {
+  const cur = CONCEPT_BY_KEY[activeInterior]?.idx ?? 0;
+  const nextIdx = (cur + delta + CONCEPTS.length) % CONCEPTS.length;
+  const c = CONCEPTS[nextIdx];
+  window.setInterior(c.key, document.getElementById('c-' + c.id));
+};
+
+// Natural left/right swipe on the bottom dock to flip interiors (and swipe up to open the photo gallery!)
+(() => {
+  const dock = document.getElementById('picker-dock');
+  let sx = 0, sy = 0, swiping = false;
+  dock.addEventListener('pointerdown', (e) => { sx = e.clientX; sy = e.clientY; swiping = true; });
+  dock.addEventListener('pointerup', (e) => {
+    if (!swiping) return;
+    swiping = false;
+    const dx = e.clientX - sx, dy = e.clientY - sy;
+    if (Math.abs(dx) > 36 && Math.abs(dx) > Math.abs(dy)) {
+      window.stepInterior(dx < 0 ? 1 : -1);
+    } else if (dy < -36 && Math.abs(dy) > Math.abs(dx)) {
+      window.openConceptSheet();
+    }
+  });
+  const sheet = document.getElementById('concept-sheet');
+  let shY = 0;
+  sheet.addEventListener('touchstart', (e) => { shY = e.touches[0].clientY; }, { passive: true });
+  sheet.addEventListener('touchend', (e) => {
+    if (e.changedTouches[0].clientY - shY > 70 && sheetGridEl.scrollTop <= 0) window.closeConceptSheet();
+  }, { passive: true });
+})();
 
 const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
 renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
@@ -614,11 +842,23 @@ window.flyTo = (name) => {
 window.setInterior = (key, btn, silent = false) => {
   if (!silent) dismissHint();
   activeInterior = key;
+  const meta = CONCEPT_BY_KEY[key] || CONCEPTS[0];
   document.querySelectorAll('.concept-btn').forEach(b => b.classList.remove('on'));
-  if (btn) {
-    btn.classList.add('on');
-    btn.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+  const targetBtn = btn || document.getElementById('c-' + meta.id);
+  if (targetBtn) {
+    targetBtn.classList.add('on');
+    targetBtn.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
   }
+  // Sync mobile swipe dock counter, label, 10-dot pager & visual photo sheet active state
+  const cntEl = document.getElementById('picker-count');
+  const nmEl = document.getElementById('picker-name');
+  if (cntEl) cntEl.textContent = `${meta.idx + 1} / ${CONCEPTS.length}`;
+  if (nmEl) nmEl.textContent = meta.name;
+  document.querySelectorAll('.dot-btn').forEach(d => d.classList.remove('on'));
+  document.getElementById('dot-' + meta.id)?.classList.add('on');
+  document.querySelectorAll('.sheet-card').forEach(c => c.classList.remove('on'));
+  document.getElementById('sc-' + meta.id)?.classList.add('on');
+
   Object.entries(iterGroups).forEach(([k, grp]) => {
     grp.visible = (k === key);
   });
@@ -630,7 +870,7 @@ window.setInterior = (key, btn, silent = false) => {
   const sb = document.getElementById('smart-bar');
   if (sb) sb.classList.toggle('show', key === '10_Maison_Ricard');
   if (key === '10_Maison_Ricard') dismissHint();
-  if (!silent && CONCEPT_LABELS[key]) showToast(CONCEPT_LABELS[key]);
+  if (!silent) showToast(`${meta.idx + 1}. ${meta.name} · ${meta.tag}`);
 };
 
 controls.addEventListener('start', () => {

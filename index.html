@@ -169,12 +169,28 @@
   .photo-cap strong { display: block; color: var(--navy); font-size: 15px; margin-bottom: 4px; }
   .photo-cap span { font-size: 13.5px; color: var(--muted); }
 
-  /* Interactive 9-Interior Switcher */
+  /* Interactive 10-Interior Switcher (desktop grid -> clean mobile single-row horizontal snap-swipe bar + prev/next!) */
+  .tabs-shell {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  .tab-nav {
+    display: none;
+    width: 34px; height: 34px; flex-shrink: 0;
+    border-radius: 10px;
+    background: var(--navy); color: #fff;
+    border: none; font-size: 18px; font-weight: 800;
+    align-items: center; justify-content: center;
+    cursor: pointer;
+  }
   .tabs {
     display: flex;
     flex-wrap: wrap;
     gap: 7px;
-    margin-bottom: 18px;
+    flex: 1;
+    min-width: 0;
   }
   .tab {
     background: var(--card);
@@ -186,6 +202,30 @@
     font-size: 13px;
     cursor: pointer;
     transition: all .15s;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .swipe-hint-mobile {
+    display: none;
+    font-size: 12px;
+    color: var(--muted);
+    margin: -6px 0 12px;
+  }
+  @media (max-width: 680px) {
+    .tab-nav { display: inline-flex; }
+    .tabs {
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      scrollbar-width: none;
+      scroll-snap-type: x proximity;
+      -webkit-overflow-scrolling: touch;
+      padding: 2px 0 4px;
+      mask-image: linear-gradient(90deg, transparent 0, #000 8px, #000 calc(100% - 18px), transparent 100%);
+      -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 8px, #000 calc(100% - 18px), transparent 100%);
+    }
+    .tabs::-webkit-scrollbar { display: none; }
+    .tab { scroll-snap-align: center; }
+    .swipe-hint-mobile { display: flex; align-items: center; justify-content: space-between; }
   }
   .tab:hover { border-color: var(--navy); }
   .tab.active {
@@ -457,17 +497,25 @@
       <p>Every concept fits inside your exact 5.99 m² footprint, now with a <strong>solid fence-facing right wall</strong> unlocking full 3-wall storage, <strong>4K scanned CC0 textures</strong>, and clean rafter headroom above the 1.32 m Smith of Derby clock. Switch concepts below or launch Concept 10 in 3D to animate the pull-out bed, cooler drawer &amp; folding side table live.</p>
     </div>
 
-    <div class="tabs" role="tablist">
-      <button class="tab active" onclick="selectConcept('10', this)" style="border-color:var(--gold);">★ 10. Ricard &amp; Smart</button>
-      <button class="tab" onclick="selectConcept('01', this)">1. Le Café Ricard</button>
-      <button class="tab" onclick="selectConcept('02', this)">2. L'Atelier Bar</button>
-      <button class="tab" onclick="selectConcept('03', this)">3. Salon Plinth</button>
-      <button class="tab" onclick="selectConcept('04', this)">4. Serving Hatch</button>
-      <button class="tab" onclick="selectConcept('05', this)">5. Gare de Provence</button>
-      <button class="tab" onclick="selectConcept('06', this)">6. La Cave à Vin</button>
-      <button class="tab" onclick="selectConcept('07', this)">7. Club Boulistes</button>
-      <button class="tab" onclick="selectConcept('08', this)">8. Cabane Cassis</button>
-      <button class="tab" onclick="selectConcept('09', this)">9. Atelier d'Hiver</button>
+    <div class="tabs-shell">
+      <button class="tab-nav" onclick="stepTab(-1)" aria-label="Previous concept">‹</button>
+      <div class="tabs" id="concept-tabs" role="tablist">
+        <button class="tab active" data-key="10" onclick="selectConcept('10', this)" style="border-color:var(--gold);">★ 10. Ricard &amp; Smart</button>
+        <button class="tab" data-key="01" onclick="selectConcept('01', this)">1. Le Café Ricard</button>
+        <button class="tab" data-key="02" onclick="selectConcept('02', this)">2. L'Atelier Bar</button>
+        <button class="tab" data-key="03" onclick="selectConcept('03', this)">3. Salon Plinth</button>
+        <button class="tab" data-key="04" onclick="selectConcept('04', this)">4. Serving Hatch</button>
+        <button class="tab" data-key="05" onclick="selectConcept('05', this)">5. Gare de Provence</button>
+        <button class="tab" data-key="06" onclick="selectConcept('06', this)">6. La Cave à Vin</button>
+        <button class="tab" data-key="07" onclick="selectConcept('07', this)">7. Club Boulistes</button>
+        <button class="tab" data-key="08" onclick="selectConcept('08', this)">8. Cabane Cassis</button>
+        <button class="tab" data-key="09" onclick="selectConcept('09', this)">9. Atelier d'Hiver</button>
+      </div>
+      <button class="tab-nav" onclick="stepTab(1)" aria-label="Next concept">›</button>
+    </div>
+    <div class="swipe-hint-mobile">
+      <span>← Swipe strip or tap arrows for all 10 interiors →</span>
+      <strong id="mob-counter" style="color:var(--navy);">1 / 10</strong>
     </div>
 
     <div class="concept-panel" id="concept-panel">
@@ -687,12 +735,19 @@ const CONCEPTS = {
   }
 };
 
+const TAB_ORDER = ['10','01','02','03','04','05','06','07','08','09'];
 let currentKey = '10';
 function selectConcept(key, btn) {
   currentKey = key;
   const c = CONCEPTS[key];
   document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
-  if (btn) btn.classList.add('active');
+  const target = btn || document.querySelector(`.tab[data-key="${key}"]`);
+  if (target) {
+    target.classList.add('active');
+    target.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+  }
+  const mc = document.getElementById('mob-counter');
+  if (mc) mc.textContent = `${TAB_ORDER.indexOf(key) + 1} / ${TAB_ORDER.length}`;
   document.getElementById('c-badge').textContent = c.badge;
   document.getElementById('c-title').textContent = c.title;
   document.getElementById('c-desc').textContent = c.desc;
@@ -712,6 +767,11 @@ function selectConcept(key, btn) {
   } else {
     sub.style.display = 'none';
   }
+}
+
+function stepTab(delta) {
+  const idx = (TAB_ORDER.indexOf(currentKey) + delta + TAB_ORDER.length) % TAB_ORDER.length;
+  selectConcept(TAB_ORDER[idx]);
 }
 
 function setHatchView(mode) {
