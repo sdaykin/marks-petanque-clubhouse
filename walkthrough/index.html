@@ -302,25 +302,25 @@ scene.add(dimsGroup);
 
 function makeDimBadge(text, bgColor, textColor) {
   const c = document.createElement('canvas');
-  c.width = 256; c.height = 72;
+  c.width = 320; c.height = 84;
   const ctx = c.getContext('2d');
   ctx.fillStyle = bgColor;
   ctx.beginPath();
-  ctx.roundRect(6, 6, 244, 60, 18);
+  ctx.roundRect(8, 8, 304, 68, 22);
   ctx.fill();
-  ctx.strokeStyle = 'rgba(255,255,255,0.65)';
+  ctx.strokeStyle = 'rgba(255,255,255,0.72)';
   ctx.lineWidth = 4;
   ctx.stroke();
   ctx.fillStyle = textColor;
-  ctx.font = 'bold 31px -apple-system, BlinkMacSystemFont, sans-serif';
+  ctx.font = 'bold 30px -apple-system, BlinkMacSystemFont, sans-serif';
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
-  ctx.fillText(text, 128, 37);
+  ctx.fillText(text, 160, 43);
   const tex = new THREE.CanvasTexture(c);
   tex.colorSpace = THREE.SRGBColorSpace;
   const mat = new THREE.SpriteMaterial({ map: tex, depthTest: false, transparent: true });
   const sp = new THREE.Sprite(mat);
-  sp.scale.set(0.72, 0.20, 1);
+  sp.scale.set(0.46, 0.12, 1);
   sp.renderOrder = 999;
   return sp;
 }
@@ -363,7 +363,7 @@ addDimSpan([4.467, 4.731], [2.630, 3.513], 2.52, '2260 mm', 0x5be3d0, 'rgba(12,6
 // Hero Smith of Derby 1.32 m Clock badge
 const clkBadge = makeDimBadge('Ø 1320 mm Clock', 'rgba(176,72,32,0.94)', '#fff5e0');
 clkBadge.position.set(4.35, 2.48, 2.15);
-clkBadge.scale.set(0.86, 0.22, 1);
+clkBadge.scale.set(0.56, 0.145, 1);
 dimsGroup.add(clkBadge);
 
 window.toggleDims = () => {
