@@ -461,6 +461,7 @@ const hatchWindowObjs = [];
 
 // Live Smart-Furniture Animation state for Concept 10 (La Maison Ricard & Trophées)!
 let smartCooler = null, smartBed = null, smartLeaf = null;
+const leafProps = [];
 let coolerBaseZ = 0, bedBaseZ = 0;
 let smartModeIdx = 0;
 const SMART_MODES = [
@@ -678,6 +679,7 @@ gltfLoader.load(
       if (obj.name === 'It10_CoolerDrawer') { smartCooler = obj; coolerBaseZ = obj.position.z; }
       if (obj.name === 'It10_PullOutBed')   { smartBed = obj;    bedBaseZ = obj.position.z; }
       if (obj.name === 'It10_DropLeafPivot'){ smartLeaf = obj; }
+      if (/^It10_(TableJug|TableBot|TableG|TableOlive|Olive_)/.test(obj.name)) leafProps.push(obj);
       if (obj.isMesh) {
         const m = obj.material;
         const isGlass = m && (m.transparent || (m.name && m.name.includes('StreamWater')));
@@ -785,7 +787,11 @@ function animate(now) {
   smartAnim.curLeaf   += (smartAnim.tgtLeaf   - smartAnim.curLeaf) * k;
   if (smartCooler) smartCooler.position.z = coolerBaseZ + smartAnim.curCooler;
   if (smartBed)    smartBed.position.z    = bedBaseZ    + smartAnim.curBed;
-  if (smartLeaf)   smartLeaf.rotation.x   = smartAnim.curLeaf;
+  if (smartLeaf) {
+    smartLeaf.rotation.x = smartAnim.curLeaf;
+    const showDrinks = Math.abs(smartAnim.curLeaf) < 0.22;
+    for (let i = 0; i < leafProps.length; i++) leafProps[i].visible = showDrinks;
+  }
 
   if (flyAnim) {
     const raw = Math.min(1, (now - flyAnim.t0) / flyAnim.dur);
