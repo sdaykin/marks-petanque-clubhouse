@@ -450,17 +450,17 @@ function showToast(msg) {
 }
 
 const CONCEPTS = [
-  { id: '01', key: '01_Cafe_Ricard',      name: 'Le Café Ricard',        tag: 'Navy Slats · Glass Drinks Fridge',      thumb: '../images/cycles/01_cafe_ricard_doorway.jpg?v=6' },
-  { id: '02', key: '02_Atelier_Bar',      name: 'L\'Atelier Bar',        tag: 'Zinc Counter · Provençal Tiles',        thumb: '../images/cycles/02_atelier_bar_doorway.jpg?v=6' },
-  { id: '03', key: '03_Salon_Provence',   name: 'Salon de Provence',     tag: 'Apex Gallery Plinth Clock',             thumb: '../images/cycles/03_salon_provence_doorway.jpg?v=6' },
-  { id: '04', key: '04_Bistrot_Terrasse', name: 'Le Comptoir Ouvert',    tag: 'Match-Day Outdoor Serving Hatch',       thumb: '../images/cycles/04_bistrot_terrasse_doorway.jpg?v=6' },
-  { id: '05', key: '05_Gare_de_Provence', name: 'La Gare de Provence',   tag: 'Station Gantry Clock · Rolling Bar',    thumb: '../images/cycles/05_gare_de_provence_doorway.jpg?v=6' },
-  { id: '06', key: '06_Cave_Provencale',  name: 'La Cave à Pastis',      tag: 'Limestone Wall · Wine Bottle Library',  thumb: '../images/cycles/06_cave_provencale_doorway.jpg?v=6' },
-  { id: '07', key: '07_Club_Boulistes',   name: 'Le Club des Boulistes', tag: 'Racing-Green Paneling · Trophies',      thumb: '../images/cycles/07_club_boulistes_doorway.jpg?v=6' },
-  { id: '08', key: '08_Cabane_Cassis',    name: 'La Cabane de Cassis',   tag: 'Coastal Shiplap · 6-Seat L-Lounge',     thumb: '../images/cycles/08_cabane_cassis_doorway.jpg?v=6' },
-  { id: '09', key: '09_Atelier_Hiver',    name: 'L\'Atelier d\'Hiver',   tag: 'Ochre Plaster · Corner Wood Stove',     thumb: '../images/cycles/09_atelier_hiver_doorway.jpg?v=6' },
-  { id: '10', key: '10_Maison_Ricard',     name: '★ 10. Ricard Yacht',     tag: 'Open Floor · Wall Bar · Lift Cooler · Bed', thumb: '../images/cycles/10_maison_ricard_doorway.jpg?v=9' },
-  { id: '11', key: '11_Lagun_L_Clubhouse', name: '★ 11. Le Salon Lagun',   tag: '5-Seat L-Lounge · Lagun 360° · Double Bed', thumb: '../images/cycles/11_lagun_l_clubhouse_doorway.jpg?v=9' },
+  { id: '01', key: '01_Cafe_Ricard',      name: 'Le Café Ricard',        tag: 'Navy Slats · Glass Drinks Fridge',      thumb: '../images/cycles/01_cafe_ricard_doorway.jpg?v=10' },
+  { id: '02', key: '02_Atelier_Bar',      name: 'L\'Atelier Bar',        tag: 'Zinc Counter · Provençal Tiles',        thumb: '../images/cycles/02_atelier_bar_doorway.jpg?v=10' },
+  { id: '03', key: '03_Salon_Provence',   name: 'Salon de Provence',     tag: 'Apex Gallery Plinth Clock',             thumb: '../images/cycles/03_salon_provence_doorway.jpg?v=10' },
+  { id: '04', key: '04_Bistrot_Terrasse', name: 'Le Comptoir Ouvert',    tag: 'Match-Day Outdoor Serving Hatch',       thumb: '../images/cycles/04_bistrot_terrasse_doorway.jpg?v=10' },
+  { id: '05', key: '05_Gare_de_Provence', name: 'La Gare de Provence',   tag: 'Station Gantry Clock · Rolling Bar',    thumb: '../images/cycles/05_gare_de_provence_doorway.jpg?v=10' },
+  { id: '06', key: '06_Cave_Provencale',  name: 'La Cave à Pastis',      tag: 'Limestone Wall · Wine Bottle Library',  thumb: '../images/cycles/06_cave_provencale_doorway.jpg?v=10' },
+  { id: '07', key: '07_Club_Boulistes',   name: 'Le Club des Boulistes', tag: 'Racing-Green Paneling · Trophies',      thumb: '../images/cycles/07_club_boulistes_doorway.jpg?v=10' },
+  { id: '08', key: '08_Cabane_Cassis',    name: 'La Cabane de Cassis',   tag: 'Coastal Shiplap · 6-Seat L-Lounge',     thumb: '../images/cycles/08_cabane_cassis_doorway.jpg?v=10' },
+  { id: '09', key: '09_Atelier_Hiver',    name: 'L\'Atelier d\'Hiver',   tag: 'Ochre Plaster · Corner Wood Stove',     thumb: '../images/cycles/09_atelier_hiver_doorway.jpg?v=10' },
+  { id: '10', key: '10_Maison_Ricard',     name: '★ 10. Ricard Yacht',     tag: 'Open Floor · Wall Bar · Lift Cooler · Bed', thumb: '../images/cycles/10_maison_ricard_doorway.jpg?v=10' },
+  { id: '11', key: '11_Lagun_L_Clubhouse', name: '★ 11. Le Salon Lagun',   tag: '5-Seat L-Lounge · Bolted Lagun 360° · Bed', thumb: '../images/cycles/11_lagun_l_clubhouse_doorway.jpg?v=10' },
 ];
 const CONCEPT_BY_KEY = Object.fromEntries(CONCEPTS.map((c, i) => [c.key, { ...c, idx: i }]));
 
@@ -705,11 +705,11 @@ let it11CoolerLid = null, it11Bed = null, it11LagArm = null, it11LagTop = null;
 let it11BedBaseZ = 0;
 let smart11Idx = 0;
 const SMART11_MODES = [
-  { label: '🍽️ Lagun: L-Dining ↻',   toast: 'Lagun L-Dining · Swivel Table Centered in 5-Seat L-Lounge, Ice Well Open', armY: 0.30, topY: -0.30, coolerX: 0.88, bedOff: 0.0 },
-  { label: '🥂 Lagun: Doorway Bar ↻', toast: 'Lagun Doorway Bar · Arm Swiveled Toward Open French Doors for Serving',    armY: 0.80, topY: -0.35, coolerX: 0.88, bedOff: 0.0 },
-  { label: '🛏️ Lagun: Double Bed ↻',  toast: 'Double Bed Mode · Lagun Stowed Aside, Ice Hatch Flush, L-Bed Extended!',   armY: 0.85, topY: 0.65,  coolerX: 0.0,  bedOff: -0.54 },
+  { label: '🍽️ Lagun: L-Dining ↻',   toast: 'Lagun L-Dining · Bolted Swivel Arm Centered in L-Lounge, Ice Well Open',      armY: 0.26,  topY: -0.26, coolerX: 0.88, bedOff: 0.0 },
+  { label: '🥂 Lagun: Doorway Bar ↻', toast: 'Lagun Doorway Bar · Arm Swiveled Toward Open French Doors for Serving',       armY: 0.78,  topY: -0.35, coolerX: 0.88, bedOff: 0.0 },
+  { label: '🛏️ Stow Table & Bed ↻',   toast: 'Double Bed Mode · Lagun Parked Flush Over Corner Console, Double Bed Open!', armY: -1.65, topY: 1.65,  coolerX: 0.0,  bedOff: -0.54 },
 ];
-const anim11 = { curArm: 0.30, tgtArm: 0.30, curTop: -0.30, tgtTop: -0.30, curCooler: 0.88, tgtCooler: 0.88, curBed: 0.0, tgtBed: 0.0 };
+const anim11 = { curArm: 0.26, tgtArm: 0.26, curTop: -0.26, tgtTop: -0.26, curCooler: 0.88, tgtCooler: 0.88, curBed: 0.0, tgtBed: 0.0 };
 
 function syncSmartButtonLabel() {
   const b = document.getElementById('btn-smart');
@@ -941,7 +941,7 @@ window.addEventListener('keyup', (e) => {
 // Load the mobile-optimized 11-interior Blender GLB (cache-busted!)
 const gltfLoader = new GLTFLoader();
 gltfLoader.load(
-  './marks_clubhouse_all11.glb?v=9',
+  './marks_clubhouse_all11.glb?v=10',
   (gltf) => {
     const root = gltf.scene;
     scene.add(root);
