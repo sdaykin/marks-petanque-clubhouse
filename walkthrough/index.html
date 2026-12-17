@@ -1,0 +1,496 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="robots" content="noindex, nofollow" />
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover" />
+<title>Mark's Clubhouse — Interactive 3D Fly-Through (All 5 Interiors)</title>
+<style>
+  :root {
+    --bg: rgba(14, 21, 34, 0.84);
+    --border: rgba(255, 255, 255, 0.16);
+    --gold: #f0b408;
+    --ink: #0f1724;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0; height: 100%; overflow: hidden;
+    background: #87aac7;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    color: #fff; user-select: none; -webkit-user-select: none;
+  }
+  #stage { position: fixed; inset: 0; width: 100%; height: 100%; touch-action: none; }
+
+  /* Top compact mobile-friendly HUD */
+  .top-hud {
+    position: fixed;
+    top: max(10px, env(safe-area-inset-top));
+    left: 10px; right: 10px;
+    display: flex; flex-direction: column; gap: 7px;
+    pointer-events: none; z-index: 20;
+  }
+  .row {
+    display: flex; align-items: center; gap: 6px;
+    overflow-x: auto; scrollbar-width: none;
+    pointer-events: auto;
+    padding-bottom: 2px;
+  }
+  .row::-webkit-scrollbar { display: none; }
+  .pill {
+    display: inline-flex; align-items: center; gap: 5px;
+    background: var(--bg);
+    backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+    color: #eef4fc;
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    padding: 8px 12px;
+    font-size: 13px; font-weight: 700;
+    cursor: pointer; text-decoration: none;
+    white-space: nowrap; flex-shrink: 0;
+    transition: background .14s, transform .1s;
+  }
+  .pill:active { transform: scale(.96); }
+  .pill.on { background: var(--gold); color: var(--ink); border-color: var(--gold); }
+  .pill.roof-off { background: #c2512c; color: #fff; border-color: #f48c6a; }
+  .pill.ar { background: #193b78; border-color: rgba(240,180,8,.45); }
+
+  /* Bottom thumb bar: 5 interior concepts */
+  .bottom-hud {
+    position: fixed;
+    bottom: max(10px, env(safe-area-inset-bottom));
+    left: 10px; right: 10px;
+    display: flex; flex-direction: column; gap: 8px;
+    pointer-events: none; z-index: 20;
+  }
+  .concept-strip {
+    display: flex; align-items: center; gap: 6px;
+    overflow-x: auto; scrollbar-width: none;
+    background: var(--bg);
+    backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    padding: 7px 8px;
+    pointer-events: auto;
+  }
+  .concept-strip::-webkit-scrollbar { display: none; }
+  .concept-btn {
+    background: rgba(255,255,255,.10);
+    color: #fff;
+    border: 1px solid rgba(255,255,255,.16);
+    border-radius: 10px;
+    padding: 8px 12px;
+    font-size: 12.5px; font-weight: 700;
+    cursor: pointer; white-space: nowrap; flex-shrink: 0;
+  }
+  .concept-btn.on { background: var(--gold); color: var(--ink); border-color: var(--gold); }
+
+  .walk-pad {
+    position: fixed;
+    right: 12px;
+    bottom: calc(max(10px, env(safe-area-inset-bottom)) + 64px);
+    display: grid;
+    grid-template-columns: repeat(3, 40px);
+    grid-template-rows: repeat(2, 40px);
+    gap: 5px;
+    pointer-events: auto;
+    z-index: 20;
+  }
+  .walk-btn {
+    width: 40px; height: 40px;
+    border-radius: 11px;
+    background: var(--bg);
+    backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+    border: 1px solid var(--border);
+    color: #fff; font-size: 16px; font-weight: 800;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer; touch-action: none;
+  }
+  .walk-btn:active, .walk-btn.held { background: var(--gold); color: var(--ink); border-color: var(--gold); }
+  .walk-pad .empty { visibility: hidden; pointer-events: none; }
+
+  .hint-chip {
+    position: fixed;
+    left: 10px;
+    bottom: calc(max(10px, env(safe-area-inset-bottom)) + 64px);
+    max-width: calc(100vw - 164px);
+    background: rgba(14,21,34,.76);
+    border: 1px solid rgba(255,255,255,.14);
+    border-radius: 12px;
+    padding: 6px 10px;
+    font-size: 11px; line-height: 1.3; color: #dbe5f2;
+    pointer-events: none; z-index: 18;
+    transition: opacity .35s;
+  }
+  .hint-chip.fade { opacity: 0; }
+  @media (max-width: 520px) {
+    .pill { padding: 6px 9px; font-size: 11.5px; border-radius: 9px; }
+    .concept-btn { padding: 7px 8px; font-size: 11.5px; flex: 1 1 auto; text-align: center; }
+    .concept-strip { gap: 4px; padding: 5px 6px; }
+    .long-lbl { display: none; }
+  }
+  @media (min-width: 521px) {
+    .short-lbl { display: none; }
+  }
+
+  /* Loading overlay */
+  #loader {
+    position: fixed; inset: 0; z-index: 50;
+    background: linear-gradient(155deg, #0d1d3a 0%, #193566 100%);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 14px; padding: 24px; text-align: center;
+    transition: opacity .35s;
+  }
+  #loader.done { opacity: 0; pointer-events: none; }
+  .bar-wrap { width: min(280px, 76vw); height: 8px; background: rgba(255,255,255,.16); border-radius: 999px; overflow: hidden; }
+  .bar-fill { width: 8%; height: 100%; background: var(--gold); border-radius: 999px; transition: width .2s; }
+  .loader-title { font-size: 1.15rem; font-weight: 800; color: #fff; }
+  .loader-sub { font-size: 13px; color: #c8d6eb; }
+</style>
+<script type="importmap">
+{
+  "imports": {
+    "three": "./vendor/three.module.js",
+    "three/addons/": "./vendor/"
+  }
+}
+</script>
+</head>
+<body>
+
+<div id="loader">
+  <div class="loader-title">Loading Mark's 3D Clubhouse…</div>
+  <div class="bar-wrap"><div class="bar-fill" id="bar"></div></div>
+  <div class="loader-sub" id="loader-sub">Preparing all 5 interiors &amp; garden</div>
+</div>
+
+<div id="stage"></div>
+
+<div class="top-hud">
+  <div class="row">
+    <a class="pill" href="../">← Hub</a>
+    <button class="pill" id="btn-roof" onclick="toggleRoof()">Roof: ON</button>
+    <a class="pill ar" rel="ar" href="../ar/marks_clubhouse_ar.usdz">1:1 AR</a>
+  </div>
+  <div class="row">
+    <button class="pill" id="v-aerial" onclick="flyTo('aerial')"><span class="long-lbl">Garden Out</span><span class="short-lbl">Garden</span></button>
+    <button class="pill on" id="v-door" onclick="flyTo('door')"><span class="long-lbl">Doorway</span><span class="short-lbl">Door</span></button>
+    <button class="pill" id="v-inside" onclick="flyTo('inside')"><span class="long-lbl">Fly Inside Hut</span><span class="short-lbl">Inside</span></button>
+    <button class="pill" id="v-dollhouse" onclick="flyTo('dollhouse')"><span class="long-lbl">Dollhouse (Roof Off)</span><span class="short-lbl">Roof Off</span></button>
+    <button class="pill" id="v-hatch" onclick="flyTo('hatch')"><span class="long-lbl">Serving Hatch</span><span class="short-lbl">Hatch</span></button>
+  </div>
+</div>
+
+<div class="hint-chip" id="hint">1 finger: orbit · 2 fingers: zoom/pan · Arrows: walk inside</div>
+
+<div class="walk-pad" aria-label="Walk inside controls">
+  <div class="empty"></div>
+  <button class="walk-btn" data-move="fwd" title="Move Forward (W)">↑</button>
+  <div class="empty"></div>
+  <button class="walk-btn" data-move="left" title="Strafe Left (A)">←</button>
+  <button class="walk-btn" data-move="back" title="Move Back (S)">↓</button>
+  <button class="walk-btn" data-move="right" title="Strafe Right (D)">→</button>
+</div>
+
+<div class="bottom-hud">
+  <div class="concept-strip">
+    <button class="concept-btn on" id="c-01" onclick="setInterior('01_Cafe_Ricard', this)"><span class="long-lbl">1. Café Ricard</span><span class="short-lbl">1. Ricard</span></button>
+    <button class="concept-btn" id="c-02" onclick="setInterior('02_Atelier_Bar', this)"><span class="long-lbl">2. Atelier Bar</span><span class="short-lbl">2. Bar</span></button>
+    <button class="concept-btn" id="c-03" onclick="setInterior('03_Salon_Provence', this)"><span class="long-lbl">3. Salon Plinth</span><span class="short-lbl">3. Salon</span></button>
+    <button class="concept-btn" id="c-04" onclick="setInterior('04_Bistrot_Terrasse', this)"><span class="long-lbl">4. Serving Hatch</span><span class="short-lbl">4. Hatch</span></button>
+    <button class="concept-btn" id="c-05" onclick="setInterior('05_Gare_de_Provence', this)"><span class="long-lbl">5. Gare de Provence</span><span class="short-lbl">5. Gare</span></button>
+  </div>
+</div>
+
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+const stage = document.getElementById('stage');
+const bar = document.getElementById('bar');
+const loaderEl = document.getElementById('loader');
+const loaderSub = document.getElementById('loader-sub');
+
+const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+renderer.setSize(window.innerWidth, window.innerHeight);
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.08;
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+stage.appendChild(renderer.domElement);
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0xcde0ef);
+scene.fog = new THREE.Fog(0xd8e5ef, 22, 58);
+
+// Realistic soft environment reflections (brass, chrome boules, zinc bar, glass)
+const pmrem = new THREE.PMREMGenerator(renderer);
+scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+scene.environmentIntensity = 0.65;
+
+const camera = new THREE.PerspectiveCamera(52, window.innerWidth / window.innerHeight, 0.08, 120);
+
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true;
+controls.dampingFactor = 0.08;
+controls.enablePan = true;
+controls.screenSpacePanning = true;
+controls.rotateSpeed = 0.72;
+controls.zoomSpeed = 1.05;
+controls.panSpeed = 0.85;
+controls.minDistance = 0.22; // Lets Mark zoom RIGHT INSIDE the hut around shelves & chairs!
+controls.maxDistance = 26.0;
+controls.maxPolarAngle = Math.PI * 0.495;
+
+// Warm golden-hour Provençal sunlight + interior practical bounce
+const hemi = new THREE.HemisphereLight(0xf2f7ff, 0x7b6b52, 0.85);
+scene.add(hemi);
+
+const sun = new THREE.DirectionalLight(0xfff1d6, 2.3);
+sun.position.set(14, 15, 11);
+sun.castShadow = true;
+sun.shadow.mapSize.set(2048, 2048);
+sun.shadow.camera.near = 2;
+sun.shadow.camera.far = 42;
+sun.shadow.camera.left = -12;
+sun.shadow.camera.right = 12;
+sun.shadow.camera.top = 12;
+sun.shadow.camera.bottom = -12;
+sun.shadow.bias = -0.0004;
+scene.add(sun);
+
+const hutLight = new THREE.PointLight(0xffdca6, 2.6, 7.5, 1.4);
+hutLight.position.set(4.85, 2.15, 2.55);
+scene.add(hutLight);
+
+const clockGlow = new THREE.PointLight(0xffe7ba, 1.4, 5.5, 1.5);
+clockGlow.position.set(4.65, 1.65, 2.25);
+scene.add(clockGlow);
+
+// Camera Presets (Three.js Y-up: X = plan x, Y = height, Z = plan y)
+const VIEWS = {
+  aerial:    { pos: [0.4, 6.4, 15.6],  tgt: [4.85, 0.75, 6.4],  fov: 48, roof: true },
+  door:      { pos: [5.65, 1.58, 5.35], tgt: [4.75, 1.24, 2.20], fov: 52, roof: true },
+  inside:    { pos: [5.52, 1.44, 3.68], tgt: [4.62, 1.26, 2.08], fov: 62, roof: true },
+  dollhouse: { pos: [5.55, 5.15, 5.55], tgt: [4.85, 0.90, 2.45], fov: 48, roof: false },
+  hatch:     { pos: [2.58, 1.48, 5.15], tgt: [4.38, 1.16, 2.68], fov: 50, roof: true },
+};
+
+let roofGroup = null;
+let roofVisible = true;
+let activeInterior = '01_Cafe_Ricard';
+const iterGroups = {};
+const hatchWindowObjs = [];
+
+// Smooth camera glide state
+let flyAnim = null;
+function setCameraImmediate(v) {
+  camera.position.set(...v.pos);
+  controls.target.set(...v.tgt);
+  camera.fov = v.fov;
+  camera.updateProjectionMatrix();
+  controls.update();
+}
+setCameraImmediate(VIEWS.door);
+
+function updateRoofBtn() {
+  const b = document.getElementById('btn-roof');
+  b.textContent = roofVisible ? 'Roof: ON' : 'Roof: OFF';
+  b.classList.toggle('roof-off', !roofVisible);
+  if (roofGroup) roofGroup.visible = roofVisible;
+}
+
+window.toggleRoof = () => {
+  roofVisible = !roofVisible;
+  updateRoofBtn();
+};
+
+window.flyTo = (name) => {
+  const v = VIEWS[name];
+  if (!v) return;
+  document.querySelectorAll('[id^="v-"]').forEach(b => b.classList.remove('on'));
+  const btn = document.getElementById('v-' + name);
+  if (btn) btn.classList.add('on');
+  if (typeof v.roof === 'boolean') {
+    roofVisible = v.roof;
+    updateRoofBtn();
+  }
+  if (name === 'hatch' && activeInterior !== '04_Bistrot_Terrasse') {
+    window.setInterior('04_Bistrot_Terrasse', document.getElementById('c-04'));
+  }
+  flyAnim = {
+    t0: performance.now(),
+    dur: 780,
+    p0: camera.position.clone(),
+    tStart: controls.target.clone(),
+    f0: camera.fov,
+    p1: new THREE.Vector3(...v.pos),
+    tEnd: new THREE.Vector3(...v.tgt),
+    f1: v.fov,
+  };
+};
+
+window.setInterior = (key, btn) => {
+  activeInterior = key;
+  document.querySelectorAll('.concept-btn').forEach(b => b.classList.remove('on'));
+  if (btn) btn.classList.add('on');
+  Object.entries(iterGroups).forEach(([k, grp]) => {
+    grp.visible = (k === key);
+  });
+  const isHatch = (key === '04_Bistrot_Terrasse');
+  hatchWindowObjs.forEach(o => { o.visible = !isHatch; });
+};
+
+// Cancel fly animation & gently dismiss gesture hint once user starts interacting
+controls.addEventListener('start', () => {
+  flyAnim = null;
+  document.getElementById('hint')?.classList.add('fade');
+});
+
+// Continuous walk / fly D-pad & WASD movement (moves camera AND orbit target together!)
+const moveHeld = { fwd: false, back: false, left: false, right: false };
+document.querySelectorAll('.walk-btn').forEach(btn => {
+  const dir = btn.dataset.move;
+  const down = (e) => { e.preventDefault(); flyAnim = null; moveHeld[dir] = true; btn.classList.add('held'); };
+  const up = () => { moveHeld[dir] = false; btn.classList.remove('held'); };
+  btn.addEventListener('pointerdown', down);
+  btn.addEventListener('pointerup', up);
+  btn.addEventListener('pointerleave', up);
+  btn.addEventListener('pointercancel', up);
+});
+window.addEventListener('keydown', (e) => {
+  const k = e.key.toLowerCase();
+  if (k === 'w' || k === 'arrowup') { flyAnim = null; moveHeld.fwd = true; }
+  if (k === 's' || k === 'arrowdown') { flyAnim = null; moveHeld.back = true; }
+  if (k === 'a' || k === 'arrowleft') { flyAnim = null; moveHeld.left = true; }
+  if (k === 'd' || k === 'arrowright') { flyAnim = null; moveHeld.right = true; }
+});
+window.addEventListener('keyup', (e) => {
+  const k = e.key.toLowerCase();
+  if (k === 'w' || k === 'arrowup') moveHeld.fwd = false;
+  if (k === 's' || k === 'arrowdown') moveHeld.back = false;
+  if (k === 'a' || k === 'arrowleft') moveHeld.left = false;
+  if (k === 'd' || k === 'arrowright') moveHeld.right = false;
+});
+
+// Load the mobile-optimized 5-interior Blender GLB
+const gltfLoader = new GLTFLoader();
+gltfLoader.load(
+  './marks_clubhouse_all5.glb',
+  (gltf) => {
+    const root = gltf.scene;
+    scene.add(root);
+
+    root.traverse((obj) => {
+      if (obj.name === '00_Clubhouse_Roof') roofGroup = obj;
+      if (/^0[1-5]_/.test(obj.name)) iterGroups[obj.name] = obj;
+      if (obj.name === 'WinGlass_3' || obj.name === 'WinMullion_3') hatchWindowObjs.push(obj);
+      if (obj.isMesh) {
+        const isGlass = obj.material && obj.material.transparent;
+        obj.castShadow = !isGlass;
+        obj.receiveShadow = true;
+        if (obj.material && obj.material.name) {
+          if (obj.material.name.includes('ClockDialGlow')) {
+            obj.material.emissive = new THREE.Color(0xffe7ba);
+            obj.material.emissiveIntensity = 1.65;
+          } else if (obj.material.name.includes('BulbGlow')) {
+            obj.material.emissive = new THREE.Color(0xffd27a);
+            obj.material.emissiveIntensity = 2.5;
+          } else if (obj.material.name.includes('FridgeGlow')) {
+            obj.material.emissive = new THREE.Color(0x88c8ec);
+            obj.material.emissiveIntensity = 1.1;
+          }
+        }
+      }
+    });
+
+    // Honor ?concept=01..05 and ?view=aerial|door|inside|dollhouse|hatch URL params!
+    const qs = new URLSearchParams(location.search);
+    const mapC = {
+      '01': '01_Cafe_Ricard', '02': '02_Atelier_Bar', '03': '03_Salon_Provence',
+      '04': '04_Bistrot_Terrasse', '05': '05_Gare_de_Provence'
+    };
+    const initC = qs.get('concept');
+    if (initC && mapC[initC]) {
+      window.setInterior(mapC[initC], document.getElementById('c-' + initC));
+    } else {
+      window.setInterior('01_Cafe_Ricard', document.getElementById('c-01'));
+    }
+
+    const initV = qs.get('view');
+    if (initV && VIEWS[initV]) {
+      if (typeof VIEWS[initV].roof === 'boolean') roofVisible = VIEWS[initV].roof;
+      setCameraImmediate(VIEWS[initV]);
+      document.querySelectorAll('[id^="v-"]').forEach(b => b.classList.remove('on'));
+      const vb = document.getElementById('v-' + initV);
+      if (vb) vb.classList.add('on');
+    }
+    updateRoofBtn();
+
+    bar.style.width = '100%';
+    setTimeout(() => loaderEl.classList.add('done'), 180);
+  },
+  (xhr) => {
+    if (xhr.total) {
+      const pct = Math.min(95, Math.round((xhr.loaded / xhr.total) * 100));
+      bar.style.width = pct + '%';
+      loaderSub.textContent = `Downloading 3D scene (${(xhr.loaded / 1e6).toFixed(1)} / ${(xhr.total / 1e6).toFixed(1)} MB)`;
+    }
+  },
+  (err) => {
+    console.error(err);
+    loaderSub.textContent = 'Error loading 3D scene. Please refresh.';
+  }
+);
+
+window.addEventListener('resize', () => {
+  camera.aspect = window.innerWidth / window.innerHeight;
+  camera.updateProjectionMatrix();
+  renderer.setSize(window.innerWidth, window.innerHeight);
+});
+
+const fwdVec = new THREE.Vector3();
+const rightVec = new THREE.Vector3();
+const upVec = new THREE.Vector3(0, 1, 0);
+let lastT = performance.now();
+
+function animate(now) {
+  requestAnimationFrame(animate);
+  const dt = Math.min(0.05, (now - lastT) / 1000);
+  lastT = now;
+
+  if (flyAnim) {
+    const raw = Math.min(1, (now - flyAnim.t0) / flyAnim.dur);
+    const t = 1 - Math.pow(1 - raw, 3);
+    camera.position.lerpVectors(flyAnim.p0, flyAnim.p1, t);
+    controls.target.lerpVectors(flyAnim.tStart, flyAnim.tEnd, t);
+    camera.fov = THREE.MathUtils.lerp(flyAnim.f0, flyAnim.f1, t);
+    camera.updateProjectionMatrix();
+    if (raw >= 1) flyAnim = null;
+  }
+
+  // Smooth horizontal walk / fly through the open doors and around furniture!
+  if (moveHeld.fwd || moveHeld.back || moveHeld.left || moveHeld.right) {
+    const speed = 2.6 * dt;
+    camera.getWorldDirection(fwdVec);
+    fwdVec.y = 0;
+    if (fwdVec.lengthSq() > 1e-5) fwdVec.normalize();
+    rightVec.crossVectors(fwdVec, upVec).normalize();
+    const delta = new THREE.Vector3();
+    if (moveHeld.fwd) delta.addScaledVector(fwdVec, speed);
+    if (moveHeld.back) delta.addScaledVector(fwdVec, -speed);
+    if (moveHeld.right) delta.addScaledVector(rightVec, speed);
+    if (moveHeld.left) delta.addScaledVector(rightVec, -speed);
+    camera.position.add(delta);
+    controls.target.add(delta);
+  }
+
+  controls.update();
+  renderer.render(scene, camera);
+}
+requestAnimationFrame(animate);
+</script>
+</body>
+</html>

@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="robots" content="noindex, nofollow" />
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no" />
+<title>Mark's Boules Clubhouse — 360° Interactive Tour</title>
+<style>
+  html,body { margin:0; height:100%; overflow:hidden; background:#101620; font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color:#fff; user-select:none; -webkit-user-select:none; }
+  canvas { display:block; width:100vw; height:100vh; cursor:grab; touch-action:none; }
+  canvas:active { cursor:grabbing; }
+  #hud { position:fixed; top:12px; left:12px; right:12px; display:flex; flex-wrap:wrap; gap:8px; align-items:center; justify-content:space-between; pointer-events:none; z-index:10; }
+  .pillbar { display:flex; flex-wrap:wrap; gap:6px; align-items:center; background:rgba(16,22,32,.84); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); padding:7px 9px; border-radius:14px; border:1px solid rgba(255,255,255,.16); pointer-events:auto; max-width:100%; }
+  button, a.btn { background:rgba(255,255,255,.11); color:#fff; border:1px solid rgba(255,255,255,.20); border-radius:9px; padding:7px 11px; font-size:12.5px; font-weight:600; cursor:pointer; text-decoration:none; transition:background .15s, transform .1s; white-space:nowrap; }
+  button:hover, a.btn:hover { background:rgba(255,255,255,.22); }
+  button.on { background:#f0b408; color:#101620; border-color:#f0b408; }
+  a.back { background:rgba(255,255,255,.06); color:#d8e2ee; }
+  a.ar { background:#183a76; border-color:rgba(240,180,8,.45); }
+  #status { position:fixed; top:50%; left:50%; transform:translate(-50%,-50%); background:rgba(16,22,32,.88); padding:10px 18px; border-radius:999px; font-size:13px; color:#f0b408; pointer-events:none; transition:opacity .25s; opacity:0; border:1px solid rgba(255,255,255,.14); }
+  #status.show { opacity:1; }
+  .hint { position:fixed; bottom:14px; left:50%; transform:translateX(-50%); background:rgba(16,22,32,.80); padding:6px 14px; border-radius:20px; font-size:12px; color:#d8e2ee; pointer-events:none; white-space:nowrap; border:1px solid rgba(255,255,255,.12); }
+  @media (max-width: 640px) {
+    button, a.btn { padding:6px 9px; font-size:11.5px; }
+    .hint { font-size:11px; padding:5px 11px; }
+  }
+</style>
+</head>
+<body>
+<div id="hud">
+  <div class="pillbar">
+    <a class="btn back" href="../">← Hub</a>
+    <button id="b-01" onclick="loadPano('01', this)">1. Café Ricard</button>
+    <button id="b-02" onclick="loadPano('02', this)">2. Atelier Bar</button>
+    <button id="b-03" onclick="loadPano('03', this)">3. Salon Plinth</button>
+    <button id="b-04" onclick="loadPano('04', this)">4. Serving Hatch</button>
+    <button id="b-05" onclick="loadPano('05', this)">5. Gare de Provence</button>
+    <button id="b-dk" onclick="loadPano('dk', this)">Decking &amp; Piste</button>
+    <a class="btn ar" rel="ar" href="../ar/marks_clubhouse_ar.usdz">1:1 AR (iOS)</a>
+  </div>
+</div>
+<div id="status" class="show">Loading 360° view…</div>
+<canvas id="gl"></canvas>
+<div class="hint">Drag or swipe 360° · Pinch or scroll to zoom</div>
+<script>
+const FILES = {
+  '01': { file: './pano_360_01_cafe_ricard.jpg', yaw: -0.15, pitch: -0.05 },
+  '02': { file: './pano_360_02_atelier_bar.jpg', yaw: 0.05, pitch: -0.04 },
+  '03': { file: './pano_360_03_salon_provence.jpg', yaw: 0.0, pitch: -0.05 },
+  '04': { file: './pano_360_04_bistrot_terrasse.jpg', yaw: -0.10, pitch: -0.05 },
+  '05': { file: './pano_360_05_gare_de_provence.jpg', yaw: 0.0, pitch: -0.05 },
+  'dk': { file: './pano_360_decking_piste.jpg', yaw: 0.0, pitch: -0.06 },
+};
+
+const canvas = document.getElementById('gl');
+const statusEl = document.getElementById('status');
+const gl = canvas.getContext('webgl', { antialias: true }) || canvas.getContext('experimental-webgl');
+
+const vs = `
+attribute vec2 aPos;
+varying vec2 vUv;
+void main() {
+  vUv = aPos;
+  gl_Position = vec4(aPos, 0.0, 1.0);
+}`;
+
+const fs = `
+precision highp float;
+varying vec2 vUv;
+uniform sampler2D uTex;
+uniform float uYaw;
+uniform float uPitch;
+uniform float uFov;
+uniform float uAspect;
+const float PI = 3.141592653589793;
+void main() {
+  float t = tan(radians(uFov) * 0.5);
+  vec3 dir = normalize(vec3(vUv.x * uAspect * t, vUv.y * t, -1.0));
+  float cp = cos(uPitch), sp = sin(uPitch);
+  dir = vec3(dir.x, dir.y * cp - dir.z * sp, dir.y * sp + dir.z * cp);
+  float cy = cos(uYaw), sy = sin(uYaw);
+  dir = vec3(dir.x * cy + dir.z * sy, dir.y, -dir.x * sy + dir.z * cy);
+  float lon = atan(dir.x, -dir.z);
+  float lat = asin(clamp(dir.y, -1.0, 1.0));
+  vec2 uv = vec2(lon / (2.0 * PI) + 0.5, 0.5 - lat / PI);
+  gl_FragColor = texture2D(uTex, uv);
+}`;
+
+function compile(type, src) {
+  const s = gl.createShader(type);
+  gl.shaderSource(s, src);
+  gl.compileShader(s);
+  if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s));
+  return s;
+}
+const prog = gl.createProgram();
+gl.attachShader(prog, compile(gl.VERTEX_SHADER, vs));
+gl.attachShader(prog, compile(gl.FRAGMENT_SHADER, fs));
+gl.linkProgram(prog);
+gl.useProgram(prog);
+
+const buf = gl.createBuffer();
+gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 1,-1, -1,1, -1,1, 1,-1, 1,1]), gl.STATIC_DRAW);
+const loc = gl.getAttribLocation(prog, 'aPos');
+gl.enableVertexAttribArray(loc);
+gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+
+const tex = gl.createTexture();
+gl.bindTexture(gl.TEXTURE_2D, tex);
+gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.REPEAT);
+gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+
+const uYaw = gl.getUniformLocation(prog, 'uYaw');
+const uPitch = gl.getUniformLocation(prog, 'uPitch');
+const uFov = gl.getUniformLocation(prog, 'uFov');
+const uAspect = gl.getUniformLocation(prog, 'uAspect');
+
+let yaw = 0.0, pitch = -0.05, fov = 74.0, ready = false;
+const cache = {};
+
+function resize() {
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  canvas.width = Math.floor(window.innerWidth * dpr);
+  canvas.height = Math.floor(window.innerHeight * dpr);
+  gl.viewport(0, 0, canvas.width, canvas.height);
+}
+window.addEventListener('resize', resize);
+resize();
+
+function applyImg(img) {
+  gl.bindTexture(gl.TEXTURE_2D, tex);
+  gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img);
+  ready = true;
+  statusEl.classList.remove('show');
+}
+
+window.loadPano = (key, btn) => {
+  const cfg = FILES[key] || FILES['01'];
+  document.querySelectorAll('button').forEach(b => b.classList.remove('on'));
+  const targetBtn = btn || document.getElementById('b-' + key);
+  if (targetBtn) targetBtn.classList.add('on');
+  yaw = cfg.yaw;
+  pitch = cfg.pitch;
+  if (cache[key]) {
+    applyImg(cache[key]);
+    return;
+  }
+  statusEl.textContent = 'Loading 360° view…';
+  statusEl.classList.add('show');
+  const img = new Image();
+  img.crossOrigin = 'anonymous';
+  img.onload = () => { cache[key] = img; applyImg(img); };
+  img.onerror = () => { statusEl.textContent = 'Failed to load panorama'; };
+  img.src = cfg.file;
+};
+
+// Pointer drag + pinch zoom support for iPhone/iPad & desktop
+const pointers = new Map();
+let dragging = false, sx = 0, sy = 0, syaw = 0, spitch = 0, pinchDist = 0, pinchFov = 74;
+
+canvas.addEventListener('pointerdown', (e) => {
+  pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+  canvas.setPointerCapture(e.pointerId);
+  if (pointers.size === 1) {
+    dragging = true; sx = e.clientX; sy = e.clientY; syaw = yaw; spitch = pitch;
+  } else if (pointers.size === 2) {
+    dragging = false;
+    const pts = Array.from(pointers.values());
+    pinchDist = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
+    pinchFov = fov;
+  }
+});
+canvas.addEventListener('pointermove', (e) => {
+  if (!pointers.has(e.pointerId)) return;
+  pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+  if (pointers.size === 2) {
+    const pts = Array.from(pointers.values());
+    const d = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
+    if (pinchDist > 10) fov = Math.max(38, Math.min(100, pinchFov * (pinchDist / d)));
+    return;
+  }
+  if (!dragging) return;
+  yaw = syaw - (e.clientX - sx) * 0.0048;
+  pitch = Math.max(-1.35, Math.min(1.35, spitch + (e.clientY - sy) * 0.0048));
+});
+const endPtr = (e) => {
+  pointers.delete(e.pointerId);
+  if (pointers.size === 0) dragging = false;
+};
+canvas.addEventListener('pointerup', endPtr);
+canvas.addEventListener('pointercancel', endPtr);
+canvas.addEventListener('wheel', (e) => {
+  fov = Math.max(38, Math.min(100, fov + e.deltaY * 0.04));
+}, { passive: true });
+window.addEventListener('keydown', (e) => {
+  if (e.key === 'ArrowLeft') yaw -= 0.12;
+  if (e.key === 'ArrowRight') yaw += 0.12;
+  if (e.key === 'ArrowUp') pitch = Math.min(1.35, pitch + 0.08);
+  if (e.key === 'ArrowDown') pitch = Math.max(-1.35, pitch - 0.08);
+});
+
+function draw() {
+  requestAnimationFrame(draw);
+  if (!ready) return;
+  gl.uniform1f(uYaw, yaw);
+  gl.uniform1f(uPitch, pitch);
+  gl.uniform1f(uFov, fov);
+  gl.uniform1f(uAspect, canvas.width / Math.max(1, canvas.height));
+  gl.drawArrays(gl.TRIANGLES, 0, 6);
+}
+
+const initRoom = new URLSearchParams(location.search).get('room') || '01';
+loadPano(FILES[initRoom] ? initRoom : '01');
+draw();
+</script>
+</body>
+</html>
