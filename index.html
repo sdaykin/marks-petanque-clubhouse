@@ -30,7 +30,7 @@
   }
   .hero {
     position: relative;
-    min-height: 76vh;
+    min-height: 70vh;
     display: flex;
     align-items: flex-end;
     background: var(--navy-deep);
@@ -43,14 +43,16 @@
     width: 100%;
     height: 100%;
     object-fit: cover;
-    object-position: center 45%;
-    filter: brightness(.78);
+    object-position: center 42%;
+    filter: brightness(.82);
   }
   .hero::after {
     content: "";
     position: absolute;
     inset: 0;
-    background: linear-gradient(180deg, rgba(13,29,58,.22) 0%, rgba(13,29,58,.45) 45%, rgba(13,29,58,.92) 100%);
+    background:
+      linear-gradient(180deg, rgba(11,22,44,.16) 0%, rgba(11,22,44,.48) 42%, rgba(11,22,44,.94) 100%),
+      linear-gradient(90deg, rgba(11,22,44,.62) 0%, rgba(11,22,44,.22) 55%, rgba(11,22,44,.06) 100%);
   }
   .hero-inner {
     position: relative;
@@ -58,37 +60,58 @@
     width: 100%;
     max-width: 1120px;
     margin: 0 auto;
-    padding: 48px 22px 44px;
+    padding: 56px 22px 38px;
   }
   .eyebrow {
     display: inline-block;
-    background: rgba(240,180,8,.18);
-    border: 1px solid rgba(240,180,8,.5);
-    color: #ffe07a;
-    font-size: 12px;
+    background: rgba(13,29,58,.68);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid rgba(240,180,8,.58);
+    color: #ffe282;
+    font-size: 11.5px;
     font-weight: 700;
-    letter-spacing: .08em;
+    letter-spacing: .07em;
     text-transform: uppercase;
     padding: 5px 12px;
     border-radius: 999px;
-    margin-bottom: 14px;
+    margin-bottom: 12px;
+    white-space: nowrap;
   }
   h1 {
-    margin: 0 0 12px;
-    font-size: clamp(2rem, 5vw, 3.25rem);
-    line-height: 1.1;
+    margin: 0 0 10px;
+    font-size: clamp(1.95rem, 5vw, 3.25rem);
+    line-height: 1.08;
     letter-spacing: -.02em;
+    text-shadow: 0 2px 16px rgba(8,16,32,.45);
   }
   .hero-sub {
-    max-width: 680px;
-    font-size: clamp(1rem, 2.2vw, 1.15rem);
-    color: #dce4f0;
-    margin: 0 0 26px;
+    max-width: 620px;
+    font-size: clamp(.96rem, 2.1vw, 1.12rem);
+    color: #e9eff8;
+    margin: 0 0 22px;
+    text-shadow: 0 1px 10px rgba(8,16,32,.55);
   }
   .cta-row {
     display: flex;
     flex-wrap: wrap;
     gap: 10px;
+  }
+  .hero-ctas {
+    display: grid;
+    grid-template-columns: repeat(4, max-content);
+    gap: 10px;
+  }
+  @media (max-width: 720px) {
+    .hero { min-height: 64vh; }
+    .hero-inner { padding: 48px 18px 28px; }
+    .eyebrow { font-size: 10.5px; letter-spacing: .06em; padding: 4px 10px; }
+    .hero-ctas {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+    .hero-ctas .btn-primary-wide { grid-column: 1 / -1; }
+    .hero-ctas .btn { justify-content: center; padding: 11px 12px; font-size: 13.5px; text-align: center; }
   }
   .btn {
     display: inline-flex;
@@ -403,18 +426,18 @@
 <body>
 
 <header class="hero">
-  <img class="hero-bg" src="./images/hero/00_hero_dusk_clock_glow_editorial.jpg" alt="Mark's Pétanque Clubhouse at dusk" />
+  <img class="hero-bg" src="./images/cycles/00_exterior_dusk_clock_glow.jpg?v=11" alt="Mark's Pétanque Clubhouse at dusk" />
   <div class="hero-inner">
-    <span class="eyebrow">Pétanque · Pastis · Provence · 1.32 m Bristol Clock</span>
+    <span class="eyebrow">Pétanque · Provence · 1.32 m Bristol Clock</span>
     <h1>Mark's Boules Clubhouse</h1>
-    <p class="hero-sub">Built to your exact millimeter sketch and garden photo — with the real garden stream behind the railings, solid rear-fence wall unlocking full 3-wall storage, true 4K PBR finishes, and <strong>11 toggleable interiors</strong> including two brand-new zero-collision tiny-home &amp; yacht layouts: <strong>Concept 10 (La Maison Ricard · Yacht Smart)</strong> and <strong>Concept 11 (Le Salon Lagun · 5-Seat L-Lounge &amp; Lagun 360° Swivel Table)</strong>.</p>
-    <div class="cta-row">
-      <a class="btn btn-gold" href="./walkthrough/?concept=10&view=inside">Fly Through in 3D (All 11 Interiors)</a>
-      <a class="btn btn-navy" href="./walkthrough/?concept=11&view=inside">Try Lagun 360° Table in 3D</a>
-      <a class="btn btn-outline" href="./tour/tour_360.html">360° Photo Tour (12 Views)</a>
-      <a class="btn btn-outline" rel="ar" href="./ar/marks_clubhouse_ar.usdz">
-        <img src="./images/cycles/00_exterior_golden_hour.jpg?v=5" alt="" style="width:20px;height:20px;border-radius:4px;object-fit:cover;" />
-        1:1 AR (iPhone)
+    <p class="hero-sub">Built to your millimeter sketch with <strong>4K architectural tiles, French parquet &amp; woven linens</strong>, the garden stream behind the railings, and <strong>11 interactive interiors</strong> — including zero-collision <strong>Concept 10 (Ricard Yacht)</strong> &amp; <strong>Concept 11 (Lagun 360° L-Lounge)</strong>.</p>
+    <div class="hero-ctas">
+      <a class="btn btn-gold btn-primary-wide" href="./walkthrough/?concept=10&view=inside">Fly Through in 3D (All 11 Interiors)</a>
+      <a class="btn btn-navy" href="./walkthrough/?concept=11&view=inside">Lagun 360° in 3D</a>
+      <a class="btn btn-outline" href="./tour/tour_360.html?room=10">360° Photo Tour</a>
+      <a class="btn btn-outline btn-primary-wide" rel="ar" href="./ar/marks_clubhouse_ar.usdz">
+        <img src="./images/cycles/00_exterior_golden_hour.jpg?v=11" alt="" style="width:19px;height:19px;border-radius:4px;object-fit:cover;" />
+        1:1 Garden AR (iPhone)
       </a>
     </div>
   </div>
@@ -461,7 +484,7 @@
         </figcaption>
       </figure>
       <figure class="photo-card">
-        <img src="./images/hero/10_hero_maison_ricard_editorial.jpg?v=9" alt="La Maison Ricard Yacht Smart clubhouse interior" onclick="openLightbox(this.src)" />
+        <img src="./images/hero/10_hero_maison_ricard_editorial.jpg?v=11" alt="La Maison Ricard Yacht Smart clubhouse interior" onclick="openLightbox(this.src)" />
         <figcaption class="photo-cap">
           <strong>Option A · La Maison Ricard · Yacht Smart (Concept 10)</strong>
           <span>Zero-collision tiny-home &amp; yacht redesign: 100% open oak floor under the floating wall-hung drop-front Ricard bar, upward-lifting gas-strut corner marine cooler in the apex, full-length telescoping oak slat bed, folding window drop-leaf table, elevated Hobbit micro-stove on firewood plinth, wall-hung folding bistro chairs, medals, trophies &amp; French posters.</span>
@@ -521,7 +544,7 @@
 
     <div class="concept-panel" id="concept-panel">
       <div class="concept-media">
-        <img id="c-img" src="./images/cycles/10_maison_ricard_doorway.jpg?v=10" alt="Interior concept render" onclick="openLightbox(this.src)" />
+        <img id="c-img" src="./images/cycles/10_maison_ricard_doorway.jpg?v=11" alt="Interior concept render" onclick="openLightbox(this.src)" />
         <div class="sub-toggle" id="c-subtoggle" style="display:none;">
           <button id="sub-in" class="on" onclick="setHatchView('in')">Inside Lounge</button>
           <button id="sub-out" onclick="setHatchView('out')">Outside Serving Hatch</button>
@@ -552,7 +575,7 @@
     <div class="tools-grid">
       <div class="tool-card">
         <div>
-          <img class="tool-thumb" src="./images/cycles/11_cutaway_lagun_l_clubhouse.jpg?v=10" alt="3D Fly-through preview" onclick="openLightbox(this.src)" />
+          <img class="tool-thumb" src="./images/cycles/11_cutaway_lagun_l_clubhouse.jpg?v=11" alt="3D Fly-through preview" onclick="openLightbox(this.src)" />
           <h3 style="margin-top:12px;">Interactive 3D Fly-Through (Best on Phone)</h3>
           <p>Now with all <strong>11 toggleable interiors</strong>, live <strong>Smart Furniture &amp; Lagun 360° Swivel Table animation</strong> in Concepts 10 &amp; 11 (lift-top corner cooler, floating drop-front wall bar, folding drop-leaf table, Lagun swing-arm &amp; pull-out beds), <strong>Day / Dusk switcher</strong>, real garden stream &amp; <strong>Dims (mm)</strong> overlay at 60 FPS.</p>
         </div>
@@ -563,9 +586,9 @@
 
       <div class="tool-card">
         <div>
-          <img class="tool-thumb" src="./images/cycles/00_exterior_golden_hour.jpg?v=5" alt="360 Tour preview" onclick="openLightbox(this.src)" />
+          <img class="tool-thumb" src="./images/cycles/00_exterior_golden_hour.jpg?v=11" alt="360 Tour preview" onclick="openLightbox(this.src)" />
           <h3 style="margin-top:12px;">Photorealistic 360° Tour &amp; 2D Plan</h3>
-          <p>Spin around ray-traced 360° photos inside all 11 interior rooms plus the outdoor decking &amp; boules piste, or open the interactive 2D/3D OpenLandscape3D site plan with every millimeter measurement from your sketch.</p>
+          <p>Spin around sharp 3200×1600 ray-traced 360° panoramas inside all 11 interior rooms plus the outdoor decking &amp; boules piste, or open the interactive 2D/3D OpenLandscape3D site plan with every millimeter measurement from your sketch.</p>
         </div>
         <div class="cta-row">
           <a class="btn btn-dark" href="./tour/tour_360.html?room=11">360° Photo Tour (12 Views)</a>
@@ -575,17 +598,17 @@
 
       <div class="tool-card">
         <div>
-          <img class="tool-thumb" src="./images/cycles/00_exterior_dusk_clock_glow.jpg?v=5" alt="AR Quick Look preview" onclick="openLightbox(this.src)" />
+          <img class="tool-thumb" src="./images/cycles/00_exterior_dusk_clock_glow.jpg?v=11" alt="AR Quick Look preview" onclick="openLightbox(this.src)" />
           <h3 style="margin-top:12px;">1:1 Augmented Reality (iPhone &amp; iPad)</h3>
           <p>Open on iPhone/iPad Safari and tap below to drop the clubhouse at true 1:1 scale directly onto your garden corner. Use the Fast 4G version if signal in the garden is patchy.</p>
         </div>
         <div class="ar-links">
           <a class="ar-thumb-link" rel="ar" href="./ar/marks_clubhouse_ar.usdz">
-            <img src="./images/cycles/00_exterior_golden_hour.jpg?v=5" alt="" />
-            Full Textured AR (9.0 MB)
+            <img src="./images/cycles/00_exterior_golden_hour.jpg?v=11" alt="" />
+            Full Textured AR
           </a>
           <a class="ar-lite" rel="ar" href="./ar/marks_clubhouse_ar_lite.usdz">
-            <img src="./images/cycles/00_exterior_golden_hour.jpg" alt="" style="width:18px;height:18px;border-radius:3px;object-fit:cover;" />
+            <img src="./images/cycles/00_exterior_golden_hour.jpg?v=11" alt="" style="width:18px;height:18px;border-radius:3px;object-fit:cover;" />
             Fast 4G AR (935 KB)
           </a>
           <a class="ar-lite" href="./ar/marks_clubhouse.glb" download>Download .GLB (Android / 3D)</a>
@@ -611,141 +634,143 @@
 <script>
 const CONCEPTS = {
   '01': {
-    badge: 'Classic Provençal Café',
+    badge: 'Classic Provençal Café · 4K Herringbone Oak',
     title: '1. Le Café Ricard',
-    img: './images/cycles/01_cafe_ricard_doorway.jpg?v=10',
-    desc: 'Warm oak and deep Ricard-navy vertical slats turn the 2.40 m back-left wall into an iconic gallery backdrop — placing your 1.32 m drum clock directly on the sightline down the entire boules piste.',
+    img: './images/cycles/01_cafe_ricard_doorway.jpg?v=11',
+    imgAlt: './images/cycles/00_cutaway_cafe_ricard.jpg?v=11',
+    altLabels: ['Inside Doorway', 'Roof-Off Cutaway'],
+    desc: 'Warm 4K French oak herringbone parquet and deep Ricard-navy vertical slats turn the 2.40 m back-left wall into an iconic gallery backdrop — placing your 1.32 m drum clock directly on the sightline down the boules piste.',
     specs: [
-      ['1.32 m Clock', 'Mounted on Back-Left Ricard-navy slat wall (faces 8.6° off dead-centre down the piste).'],
+      ['1.32 m Clock', 'Mounted on Back-Left Ricard-navy slat wall with soft frosted-opal glow & brushed stainless drum.'],
       ['Pastis Bar', '1.65 m oak sideboard with glowing glass-front under-counter drinks chiller & ice bucket.'],
-      ['Seating', 'Built-in navy corner banquette with mustard & cream linen pillows + marble bistro table.'],
-      ['Details', '6-boule oak display rack with chalk scoreboard on the right wall & brass pendant lamp.']
+      ['Seating & Floor', '4K French herringbone oak floor, tactile woven navy linen corner banquette & 4K Carrara marble table.'],
+      ['Details', '6-boule oak display rack with chalk scoreboard on the solid right wall & brass pendant lamp.']
     ]
   },
   '02': {
-    badge: 'Evening Marseille Pastis Bar',
+    badge: 'Evening Marseille Bar · 4K Checkered Bistro Tiles',
     title: '2. L\'Atelier du Boulodrome',
-    img: './images/cycles/02_atelier_bar_doorway.jpg?v=10',
-    desc: 'Moody charred-timber slats transform the clubhouse into an intimate late-afternoon Marseille bar, with the giant 1.32 m clock acting as a glowing "Oculus" filling the back-right wall.',
+    img: './images/cycles/02_atelier_bar_doorway.jpg?v=11',
+    desc: 'Moody charred-timber slats over classic 4K French checkered café floor tiles transform the clubhouse into an intimate late-afternoon Marseille pastis bar with a brushed zinc counter.',
     specs: [
       ['1.32 m Clock', 'Mounted as a dramatic backlit "Oculus" filling the dark slatted 1.85 m back-right wall.'],
-      ['Pastis Bar', 'Full 1.92 m patinated French zinc counter, glossy Provençal diamond-tile apron, brass footrail & floating oak bottle shelves.'],
-      ['Seating', 'Two turned French café bar stools + oak boule-bag & towel storage bench below the clock.'],
+      ['Pastis Bar', 'Full 1.92 m 4K brushed-metal Parisian zinc counter with subtle glass-ring patina, Provençal tile apron & brass footrail.'],
+      ['Seating & Floor', 'Classic 4K cream-and-limestone checkered bistro floor tiles, turned café bar stools & oak storage bench.'],
       ['Lighting', 'Warm Edison festoon string lights tracing the exposed oak ceiling rafters.']
     ]
   },
   '03': {
-    badge: 'Sunlit Provençal Gallery',
+    badge: 'Sunlit Provençal Gallery · 4K Limestone Tiles',
     title: '3. Salon de Provence',
-    img: './images/cycles/03_salon_provence_doorway.jpg?v=10',
-    desc: 'Bright limewashed plaster and pale oak make the 5.99 m² footprint feel airy and calm — treating the Bristol Bus Station clock like a free-standing public-art sculpture in the 95° corner apex.',
+    img: './images/cycles/03_salon_provence_doorway.jpg?v=11',
+    desc: 'Bright 4K hand-troweled chalk plaster and warm French limestone floor tiles make the 5.99 m² footprint feel airy and calm — treating the Bristol Bus Station clock like a free-standing public-art sculpture in the 95° corner apex.',
     specs: [
-      ['1.32 m Clock', 'Free-standing on a bespoke 34 cm French oak & matte-black steel gallery plinth in the apex, facing straight out the French doors.'],
-      ['Pastis Bar', 'Compact wall-mounted fold-down oak pastis cabinet keeping maximum floor space open.'],
-      ['Seating', 'Blue-and-white Provençal ticking-stripe banquette + compact folding marble café table.'],
-      ['Details', 'Three-frame French travel gallery wall & potted indoor botanical beside the doorway.']
+      ['1.32 m Clock', 'Free-standing on a bespoke 34 cm French oak & forged steel gallery plinth in the apex, facing straight out the French doors.'],
+      ['Pastis Bar', 'Compact wall-mounted fold-down oak pastis secretary with anchored brass stays keeping maximum floor space open.'],
+      ['Seating & Floor', '4K warm Provençal limestone floor tiles, ticking-stripe woven linen banquette & 4K Carrara marble café table.'],
+      ['Details', 'Centered three-frame French travel gallery wall & potted indoor botanical beside the doorway.']
     ]
   },
   '04': {
-    badge: 'Hosting & Match-Day Hatch',
+    badge: 'Match-Day Hatch · 4K Bistro Tiles & Matte Leather',
     title: '4. Le Comptoir Ouvert',
-    img: './images/cycles/04_bistrot_terrasse_doorway.jpg?v=10',
-    imgAlt: './images/cycles/04b_bistrot_serving_hatch.jpg?v=5',
+    img: './images/cycles/04_bistrot_terrasse_doorway.jpg?v=11',
+    imgAlt: './images/cycles/04b_bistrot_serving_hatch.jpg?v=11',
     altLabels: ['Inside Lounge', 'Outside Serving Hatch'],
-    desc: 'Warm Provençal terracotta plaster meets practical match-day hosting: the angled front-left picture window swings up as an awning hatch over a continuous indoor-outdoor pastis counter.',
+    desc: 'Warm 4K Provençal terracotta plaster and French checkered bistro tiles meet practical match-day hosting: the angled front-left picture window swings up as an awning hatch over a continuous indoor-outdoor pastis counter.',
     specs: [
-      ['1.32 m Clock', 'Wall-mounted against warm Provençal terracotta plaster with sleek anthracite & oak credenza below.'],
-      ['Serving Hatch', 'Open top-hinged glass awning sash over a pass-through oak bar counter with two outdoor veranda stools.'],
-      ['Seating', 'Two deep cognac pebbled-leather club armchairs facing the French doors & boules piste.'],
-      ['Details', 'Gold-framed Côte d\'Azur coastal print, brass pendant light & indoor-outdoor match flow.']
+      ['1.32 m Clock', 'Wall-mounted against hand-troweled 4K terracotta plaster with sleek anthracite & oak credenza below.'],
+      ['Serving Hatch', 'Open top-hinged glass awning sash on gas-strut stays over a pass-through oak bar counter with two veranda stools.'],
+      ['Seating & Floor', 'Two matte pebbled 4K cognac leather club armchairs on classic checkered French bistro tiles.'],
+      ['Details', 'Gold-framed Côte d\'Azur & Le Cordon Bleu prints, brass pendant light & indoor-outdoor match flow.']
     ]
   },
   '05': {
-    badge: 'Bristol Station Meets French Rail',
+    badge: 'Bristol Station Meets French Rail · 4K Terrazzo',
     title: '5. La Gare de Provence',
-    img: './images/cycles/05_gare_de_provence_doorway.jpg?v=10',
-    desc: 'A playful architectural nod to the clock\'s Bristol Bus Station heritage blended with golden-age French Riviera railway travel — olive wainscoting, steel suspension bracket, and a rolling Ricard drinks trolley.',
+    img: './images/cycles/05_gare_de_provence_doorway.jpg?v=11',
+    desc: 'A playful architectural nod to the clock\'s Bristol Bus Station heritage blended with golden-age French Riviera railway travel — 4K European station terrazzo flooring, olive wainscoting, steel gantry, and a rolling Ricard trolley.',
     specs: [
-      ['1.32 m Clock', 'Suspended from a bold matte-black structural steel station bracket anchored at the apex rafters.'],
+      ['1.32 m Clock', 'Suspended from a bold matte-black forged steel station gantry anchored cleanly below the apex rafters.'],
       ['Pastis Service', 'Rolling brass & oak Ricard drinks trolley that wheels straight out through the open French doors to the piste!'],
-      ['Seating', 'Classic slatted oak & cast-iron waiting-room bench with overhead brass luggage & boules rack.'],
-      ['Details', 'Deep olive plaster walls and twin framed vintage PLM Côte d\'Azur railway posters.']
+      ['Seating & Floor', '4K speckled European station terrazzo floor + classic slatted oak & iron waiting-room bench with brass luggage rack.'],
+      ['Details', 'Two-tone olive dado wainscot, 4K chalk plaster walls & twin framed vintage PLM Côte d\'Azur railway posters.']
     ]
   },
   '06': {
-    badge: 'Provençal Wine & Pastis Cellar',
+    badge: 'Provençal Wine & Pastis Cellar · 4K Terracotta',
     title: '6. La Cave à Pastis & Vin',
-    img: './images/cycles/06_cave_provencale_doorway.jpg?v=10',
-    desc: 'Hand-dressed Provence limestone ashlar walls and warm terracotta floor tiles transform the clubhouse into an atmospheric village wine & pastis cellar — complete with a tall oak bottle library and marble tasting bar.',
+    img: './images/cycles/06_cave_provencale_doorway.jpg?v=11',
+    desc: 'Hand-dressed Provence limestone ashlar walls and authentic 4K kiln-fired terracotta tiles transform the clubhouse into an atmospheric village wine & pastis cellar — complete with a tall oak bottle library and Carrara marble tasting bar.',
     specs: [
-      ['1.32 m Clock', 'Floating proudly against the chiseled pale limestone back-left wall with warm gallery halo lighting.'],
-      ['Bottle Library', 'Floor-to-ceiling oak wine & pastis rack holding 16 horizontal vintages plus top-shelf Ricard bottles & carafe.'],
-      ['Tasting Bar', 'High marble-topped bar table with turned steel-and-oak stools facing the bottles and clock.'],
-      ['Details', 'Low leather tasting bench, wooden Provence wine crates, brass pendant & cool cellar atmosphere.']
+      ['1.32 m Clock', 'Floating proudly against chiseled pale limestone ashlar with warm frosted-opal halo lighting.'],
+      ['Bottle Library', 'Floor-to-ceiling oak wine & pastis rack holding horizontal vintages plus top-shelf Ricard bottles & carafes.'],
+      ['Tasting Bar', 'High 4K Carrara marble bar table with turned café stools over authentic 4K terracotta floor tiles.'],
+      ['Details', 'Matte cognac leather tasting bench, wooden Provence wine crates, brass pendant & cool cellar atmosphere.']
     ]
   },
   '07': {
-    badge: 'Heritage French Boules Club',
+    badge: 'Heritage Boules Club · 4K Dark Herringbone',
     title: '7. Le Club des Boulistes',
-    img: './images/cycles/07_club_boulistes_doorway.jpg?v=10',
-    desc: 'Deep French racing-green paneled timber wainscoting and brass accents channel a classic Southern French boules club — balancing heritage character with club-chair comfort.',
+    img: './images/cycles/07_club_boulistes_doorway.jpg?v=11',
+    desc: 'Deep French racing-green paneled timber wainscoting and 4K dark walnut herringbone parquet channel a classic Southern French boules club — balancing heritage character with matte club-leather comfort.',
     specs: [
       ['1.32 m Clock', 'Mounted dramatically on the dark racing-green paneled back-right wall, catching warm brass floor-lamp light.'],
-      ['Trophy & Map Wall', 'Three floating oak shelves displaying brushed-brass trophy cups, French travel volumes, boules & a gold-framed vintage Carte de Provence road map.'],
+      ['Trophy & Map Wall', 'Three floating oak shelves displaying brushed-brass trophy cups, French travel volumes, boules & vintage Carte de Provence map.'],
       ['Bar Credenza', 'Deep painted-green oak sideboard with brass handles, Ricard pitcher, anise bottle & chilled glasses.'],
-      ['Seating', 'Pair of deep cognac & espresso pebbled-leather club armchairs around a brass-rimmed travertine table.']
+      ['Seating & Floor', '4K dark walnut herringbone oak parquet + pair of matte pebbled cognac & espresso club armchairs.']
     ]
   },
   '08': {
-    badge: 'Light-Filled Coastal Social Lounge',
+    badge: 'Coastal Social Lounge · 4K Oak & Terrazzo',
     title: '8. La Cabane de Cassis',
-    img: './images/cycles/08_cabane_cassis_doorway.jpg?v=10',
-    desc: 'Crisp whitewashed coastal shiplap timber and a wrap-around 6-seater banquette maximize seating for post-match tournaments — bringing the airy Mediterranean feel of Cassis straight into the garden.',
+    img: './images/cycles/08_cabane_cassis_doorway.jpg?v=11',
+    desc: 'Crisp whitewashed coastal shiplap timber, 4K sun-bleached oak planks, and a wrap-around 6-seater woven linen banquette maximize seating for post-match tournaments — bringing the airy Mediterranean feel of Cassis into the garden.',
     specs: [
-      ['1.32 m Clock', 'Centred high on the bright whitewashed shiplap back-left wall, glowing cleanly above the deep lounge seating.'],
-      ['6-Seater Banquette', 'Continuous L-shaped cushioned timber banquette with deep brass-pull storage drawers underneath for boules bags & cushions.'],
-      ['Palette & Art', 'Riviera-blue, Ricard-yellow & coral scatter cushions paired with twin framed Cassis Calanques & PLM Côte d\'Azur prints.'],
-      ['Centre Table', 'White-framed honey-oak coffee table ready for Ricard carafe, chrome ice bucket & four pastis glasses.']
+      ['1.32 m Clock', 'Centred high on bright whitewashed shiplap, glowing softly above the deep woven-linen seating.'],
+      ['6-Seater Banquette', 'Continuous L-shaped banquette in tactile 4K woven cream linen with deep brass-pull storage drawers underneath.'],
+      ['Palette & Art', 'Riviera-blue, Ricard-yellow & coral woven cushions paired with twin Cassis Calanques & PLM Côte d\'Azur prints.'],
+      ['Centre Table & Floor', '4K speckled terrazzo coffee table over wide 4K sun-bleached coastal oak flooring.']
     ]
   },
   '09': {
-    badge: 'Four-Season Wood-Stove Den',
+    badge: 'Four-Season Hearth Den · 4K Cabin Planks',
     title: '9. L\'Atelier d\'Hiver',
-    img: './images/cycles/09_atelier_hiver_doorway.jpg?v=10',
-    desc: 'Designed for crisp autumn and winter boules matches: Roussillon clay-ochre lime plaster meets a real cylindrical cast-iron corner wood-burning stove on a Welsh slate hearth with stacked oak firewood — now framed by a solid insulated right wall.',
+    img: './images/cycles/09_atelier_hiver_doorway.jpg?v=11',
+    desc: 'Designed for crisp autumn and winter boules matches: 4K Roussillon ochre lime plaster and rustic cabin planks meet a real cylindrical cast-iron corner wood stove glowing with charred logs and warm hearth flames.',
     specs: [
-      ['Wood-Burning Stove', 'Matte-black cylindrical cast-iron poêle à bois on a Welsh slate hearth with corner limestone heat-shield walls & vertical twin-wall flue pipe.'],
+      ['Live-Fire Wood Stove', 'Matte forged-iron cylindrical poêle à bois on Welsh slate with visible glowing embers, charred oak logs & limestone heat shield.'],
       ['Firewood Niche', 'Bespoke matte-black steel vertical log store stocked with split oak logs, doubling as a side-bar shelf for Ricard.'],
-      ['1.32 m Clock', 'Backlit Bristol drum clock glowing warmly against sun-baked 4K Luberon ochre plaster (+66 mm clean clearance below oak rafters!).'],
-      ['Seating & Art', 'Cognac leather loveseat, angled fireside club chair, brass-rimmed marble table & framed Provence lavender & Grand Concours de Pétanque prints.']
+      ['1.32 m Clock', 'Frosted-opal Bristol drum clock glowing warmly against sun-baked 4K Luberon ochre plaster (+66 mm below oak rafters).'],
+      ['Seating & Floor', '4K rustic timber cabin planks, matte cognac leather loveseat, fireside club chair & 4K Carrara marble table.']
     ]
   },
   '10': {
-    badge: '★ Option A · Zero-Collision Yacht & Tiny-Home Layout',
+    badge: '★ Option A · Zero-Collision Yacht Smart · 4K Herringbone',
     title: '10. La Maison Ricard · Yacht Smart',
-    img: './images/cycles/10_maison_ricard_doorway.jpg?v=10',
-    imgAlt: './images/cycles/10_cutaway_maison_ricard.jpg?v=10',
+    img: './images/cycles/10_maison_ricard_doorway.jpg?v=11',
+    imgAlt: './images/cycles/10_cutaway_maison_ricard.jpg?v=11',
     altLabels: ['Inside Doorway', 'Roof-Off Smart Layout'],
-    desc: 'Re-engineered from yacht & tiny-home principles with ZERO dead-corner collisions: 100% open oak floor under the floating wall-hung drop-front Ricard bar, upward-opening gas-strut marine corner cooler in the apex, full 2.04 m telescoping oak slat bed, folding window drop-leaf table, elevated Hobbit micro wood burner on a firewood plinth & wall-hung folding French bistro chairs!',
+    desc: 'Re-engineered from yacht & tiny-home principles with verified 100 mm vertical clearance between the raised drop-front wall bar and upward-lifting corner cooler — finished in 4K French herringbone oak, Ricard yellow plaster, woven linen & a glowing Hobbit micro wood stove!',
     specs: [
-      ['Zero-Collision Open Floor & Floating Wall Bar', 'Floor below the back-right wall stays 100% OPEN! Above it floats a slim wall-hung Ricard blue & oak drop-front secretary bar (folds flush when closed, drops flat on brass stays to pour drinks).'],
-      ['Gas-Strut Corner Marine Cooler & 2.04 m Slat Bed', 'Apex corner houses a yacht-style top-loading insulated cooler chest (lifts UPWARD — zero front door clash!) aligned beside a full-length telescoping interlocking oak slat sofa-bed + folding oak window drop-leaf table.'],
-      ['Elevated Hobbit Micro-Stove & Wall-Hung Chairs', 'Compact cast-iron Hobbit wood burner raised on an open steel firewood plinth (eye-level flames, dry logs underneath) + 2 slim folded oak French bistro chairs hanging on a brass Shaker peg rail over a 6-boule oak dock!'],
-      ['Medals, Trophies, Posters & Zero-Clip Clock', '10 competition medals on brass rail, 4 gleaming trophy cups + winner\'s shield, Le Cordon Bleu, Grand Concours de Pétanque & Apéritif du Soleil posters, and the 1.32 m single-hand Bristol clock +66 mm clear of rafters.']
+      ['Zero-Collision Open Floor & Floating Wall Bar', '100% open 4K herringbone oak floor below the back-right wall! Ergonomic waist-high floating Ricard drop-front bar clears the open cooler lid by +100 mm with anchored brass stays.'],
+      ['Gas-Strut Corner Marine Cooler & 2.04 m Slat Bed', 'Apex corner houses a yacht-style lift-top marine cooler aligned beside a full-length telescoping interlocking oak slat sofa-bed + folding oak window drop-leaf table.'],
+      ['Live-Fire Hobbit Micro-Stove & Wall-Hung Chairs', 'Elevated forged-iron Hobbit wood burner showing glowing embers & charred logs on an open firewood plinth + 2 wall-hung folding French bistro chairs over a 6-boule dock.'],
+      ['Medals, Trophies, Posters & Zero-Clip Clock', '10 competition medals, 4 trophies + winner\'s shield, Le Cordon Bleu, Grand Concours & Apéritif du Soleil posters, and the 1.32 m single-hand Bristol clock.']
     ]
   },
   '11': {
-    badge: '★ Option B · 5-Seat L-Lounge + Lagun 360° Swivel Table',
+    badge: '★ Option B · 5-Seat L-Lounge + Bolted Lagun 360°',
     title: '11. Le Salon Lagun · 5-Seat L-Clubhouse',
-    img: './images/cycles/11_lagun_l_clubhouse_doorway.jpg?v=10',
-    imgAlt: './images/cycles/11_cutaway_lagun_l_clubhouse.jpg?v=10',
+    img: './images/cycles/11_lagun_l_clubhouse_doorway.jpg?v=11',
+    imgAlt: './images/cycles/11_cutaway_lagun_l_clubhouse.jpg?v=11',
     altLabels: ['Inside Doorway', 'Roof-Off Lagun Layout'],
-    desc: 'Built for hosting 5+ friends around a genuine Lagun 360° articulating swivel-arm table (zero legs on the floor!) wrapped by a seamless Riviera-blue L-banquette and flush top-loading corner marine ice well — converting smoothly into a giant double guest bed, warmed by the elevated Hobbit micro wood stove against bright 4K Provençal cream plaster.',
+    desc: 'Built for hosting 5+ friends around a 4K brushed-aluminum Lagun 360° articulating swivel-arm table (zero floor legs!) wrapped by a seamless tactile woven Riviera-blue L-banquette, flush corner marine ice well, wide 4K oak floor & live-fire Hobbit stove.',
     specs: [
-      ['Authentic Lagun 360° Swivel-Arm Table (Zero Floor Legs)', 'Anodized marine-aluminum swing arm bolted cleanly to the stationary right bench front — pivots effortlessly in 3D between L-Dining, Doorway Serving Bar, and Stowed Double-Bed mode with zero floor clutter!'],
-      ['Seamless 5-Seat L-Banquette & Corner Ice Well', 'Continuous two-wing Riviera-blue linen L-banquette bridged in the apex by a flush gas-strut lift-top marine cooler chest (zero drawer or door collisions) + full-width telescoping double bed gliding straight out unobstructed!'],
-      ['Hobbit Micro-Stove & Solid-Wall Vertical Stowage', 'Elevated cast-iron Hobbit wood burner on a steel log-store plinth framed by mitered 4K limestone corner shields, paired with 2 wall-hung folding French bistro chairs & 6-boule oak dock on the solid right wall.'],
-      ['Personal Gallery & Iconic Clock', 'Warm 4K Provençal cream lime plaster & Ricard royal-blue wainscot showcasing Mark\'s 10 medals, 4 trophies, winner\'s shield, French posters, and the 1.32 m single-hand Bristol clock +66 mm clear of rafters.']
+      ['Authentic Lagun 360° Swivel-Arm Table (Zero Floor Legs)', 'Brushed marine-aluminum swing arm bolted flush to the stationary right bench — pivots live in 3D between L-Dining, Doorway Bar, and Stowed Double-Bed mode!'],
+      ['Seamless 5-Seat Woven L-Banquette & Ice Well', 'Continuous two-wing 4K woven Riviera-blue linen L-banquette bridged by a flush lift-top corner marine ice well + unobstructed telescoping double guest bed.'],
+      ['Live-Fire Hobbit Micro-Stove & Solid-Wall Stowage', 'Elevated cast-iron Hobbit wood burner with glowing hearth flames & mitered limestone corner shields, paired with 2 wall-hung folding French chairs & 6-boule dock.'],
+      ['Personal Gallery & Iconic Clock', 'Warm 4K hand-troweled Provençal plaster & Ricard royal-blue wainscot showcasing Mark\'s 10 medals, 4 trophies, French posters & frosted-opal 1.32 m Bristol clock.']
     ]
   }
 };

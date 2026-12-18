@@ -54,7 +54,7 @@
   }
   .hint.fade { opacity:0; }
   .picker-dock {
-    width:100%; max-width:560px;
+    width:100%; max-width:680px;
     background:var(--bg); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px);
     border:1px solid var(--border); border-radius:16px;
     padding:6px 7px 7px; pointer-events:auto;
@@ -130,7 +130,7 @@
 <div id="hud-top">
   <a class="pill" href="../">← Hub</a>
   <div style="display:flex;gap:6px;">
-    <a class="pill" href="../walkthrough/?concept=10&view=inside">3D Fly-Through</a>
+    <a class="pill" id="btn-3d-link" href="../walkthrough/?concept=10&view=inside">3D Fly-Through</a>
     <a class="pill ar" rel="ar" href="../ar/marks_clubhouse_ar.usdz">1:1 AR</a>
   </div>
 </div>
@@ -171,18 +171,18 @@
 
 <script>
 const ROOMS = [
-  { id: '01', name: '1. Le Café Ricard',        tag: 'Navy Slats · Glass Fridge',     file: './pano_360_01_cafe_ricard.jpg?v=10',      thumb: '../images/cycles/01_cafe_ricard_doorway.jpg?v=10',      yaw: -0.15, pitch: -0.05 },
-  { id: '02', name: '2. L\'Atelier Bar',        tag: 'Zinc Bar · Cement Tiles',       file: './pano_360_02_atelier_bar.jpg?v=10',      thumb: '../images/cycles/02_atelier_bar_doorway.jpg?v=10',      yaw: 0.05,  pitch: -0.04 },
-  { id: '03', name: '3. Salon de Provence',     tag: 'Apex Gallery Plinth Clock',     file: './pano_360_03_salon_provence.jpg?v=10',   thumb: '../images/cycles/03_salon_provence_doorway.jpg?v=10',   yaw: 0.0,   pitch: -0.05 },
-  { id: '04', name: '4. Le Comptoir Ouvert',    tag: 'Match-Day Serving Hatch',       file: './pano_360_04_bistrot_terrasse.jpg?v=10', thumb: '../images/cycles/04_bistrot_terrasse_doorway.jpg?v=10', yaw: -0.10, pitch: -0.05 },
-  { id: '05', name: '5. La Gare de Provence',   tag: 'Station Clock · Drinks Trolley',file: './pano_360_05_gare_de_provence.jpg?v=10', thumb: '../images/cycles/05_gare_de_provence_doorway.jpg?v=10', yaw: 0.0,   pitch: -0.05 },
-  { id: '06', name: '6. La Cave à Pastis',      tag: 'Limestone · Wine Bottle Rack',  file: './pano_360_06_cave_provencale.jpg?v=10',  thumb: '../images/cycles/06_cave_provencale_doorway.jpg?v=10',  yaw: -0.10, pitch: -0.05 },
-  { id: '07', name: '7. Le Club des Boulistes', tag: 'Racing Green · Trophies & Map', file: './pano_360_07_club_boulistes.jpg?v=10',   thumb: '../images/cycles/07_club_boulistes_doorway.jpg?v=10',   yaw: 0.05,  pitch: -0.05 },
-  { id: '08', name: '8. La Cabane de Cassis',   tag: 'Coastal Shiplap · 6-Seat Lounge',file: './pano_360_08_cabane_cassis.jpg?v=10',   thumb: '../images/cycles/08_cabane_cassis_doorway.jpg?v=10',    yaw: -0.10, pitch: -0.05 },
-  { id: '09', name: '9. L\'Atelier d\'Hiver',   tag: 'Ochre Plaster · Wood Stove',    file: './pano_360_09_atelier_hiver.jpg?v=10',    thumb: '../images/cycles/09_atelier_hiver_doorway.jpg?v=10',    yaw: -0.05, pitch: -0.05 },
-  { id: '10', name: '★ 10. La Maison Ricard',   tag: 'Yacht Smart · Wall Bar · Cooler',file: './pano_360_10_maison_ricard.jpg?v=10',   thumb: '../images/cycles/10_maison_ricard_doorway.jpg?v=10',    yaw: -0.08, pitch: -0.05 },
-  { id: '11', name: '★ 11. Le Salon Lagun',     tag: '5-Seat L-Lounge · Bolted Lagun',file: './pano_360_11_lagun_l_clubhouse.jpg?v=10',thumb: '../images/cycles/11_lagun_l_clubhouse_doorway.jpg?v=10',yaw: -0.08, pitch: -0.05 },
-  { id: 'dk', name: 'Outdoor Decking & Piste',  tag: 'Garden · Stream · Boules Piste',file: './pano_360_decking_piste.jpg?v=6',        thumb: '../images/cycles/00_exterior_golden_hour.jpg?v=5',      yaw: 0.0,   pitch: -0.06 },
+  { id: '01', name: 'Le Café Ricard',        tag: 'Herringbone Oak · Glass Fridge',     file: './pano_360_01_cafe_ricard.jpg?v=11',      thumb: '../images/cycles/01_cafe_ricard_doorway.jpg?v=11',      yaw: -0.15, pitch: -0.05 },
+  { id: '02', name: 'L\'Atelier Bar',        tag: 'Brushed Zinc Bar · Bistro Tiles',    file: './pano_360_02_atelier_bar.jpg?v=11',      thumb: '../images/cycles/02_atelier_bar_doorway.jpg?v=11',      yaw: 0.05,  pitch: -0.04 },
+  { id: '03', name: 'Salon de Provence',     tag: 'Limestone Tiles · Plinth Clock',     file: './pano_360_03_salon_provence.jpg?v=11',   thumb: '../images/cycles/03_salon_provence_doorway.jpg?v=11',   yaw: 0.0,   pitch: -0.05 },
+  { id: '04', name: 'Le Comptoir Ouvert',    tag: 'Serving Hatch · Bistro Tiles',       file: './pano_360_04_bistrot_terrasse.jpg?v=11', thumb: '../images/cycles/04_bistrot_terrasse_doorway.jpg?v=11', yaw: -0.10, pitch: -0.05 },
+  { id: '05', name: 'La Gare de Provence',   tag: 'Terrazzo · Station Gantry Clock',    file: './pano_360_05_gare_de_provence.jpg?v=11', thumb: '../images/cycles/05_gare_de_provence_doorway.jpg?v=11', yaw: 0.0,   pitch: -0.05 },
+  { id: '06', name: 'La Cave à Pastis',      tag: '4K Terracotta · Wine Cellar',        file: './pano_360_06_cave_provencale.jpg?v=11',  thumb: '../images/cycles/06_cave_provencale_doorway.jpg?v=11',  yaw: -0.10, pitch: -0.05 },
+  { id: '07', name: 'Le Club des Boulistes', tag: 'Dark Herringbone · Trophies',        file: './pano_360_07_club_boulistes.jpg?v=11',   thumb: '../images/cycles/07_club_boulistes_doorway.jpg?v=11',   yaw: 0.05,  pitch: -0.05 },
+  { id: '08', name: 'La Cabane de Cassis',   tag: 'Coastal Oak · Terrazzo · L-Lounge',  file: './pano_360_08_cabane_cassis.jpg?v=11',    thumb: '../images/cycles/08_cabane_cassis_doorway.jpg?v=11',    yaw: -0.10, pitch: -0.05 },
+  { id: '09', name: 'L\'Atelier d\'Hiver',   tag: 'Cabin Planks · Live Wood Stove',     file: './pano_360_09_atelier_hiver.jpg?v=11',    thumb: '../images/cycles/09_atelier_hiver_doorway.jpg?v=11',    yaw: -0.05, pitch: -0.05 },
+  { id: '10', name: '★ Ricard Yacht',        tag: 'Herringbone · Wall Bar · Cooler',    file: './pano_360_10_maison_ricard.jpg?v=11',    thumb: '../images/cycles/10_maison_ricard_doorway.jpg?v=11',    yaw: -0.08, pitch: -0.05 },
+  { id: '11', name: '★ Le Salon Lagun',      tag: '5-Seat L-Lounge · Bolted Lagun',     file: './pano_360_11_lagun_l_clubhouse.jpg?v=11',thumb: '../images/cycles/11_lagun_l_clubhouse_doorway.jpg?v=11',yaw: -0.08, pitch: -0.05 },
+  { id: 'dk', name: 'Decking & Piste',       tag: 'Garden · Stream · Boules Piste',     file: './pano_360_decking_piste.jpg?v=11',       thumb: '../images/cycles/00_exterior_golden_hour.jpg?v=11',     yaw: 0.0,   pitch: -0.06 },
 ];
 const ROOM_BY_ID = Object.fromEntries(ROOMS.map((r, i) => [r.id, { ...r, idx: i }]));
 let activeId = '10';
@@ -290,7 +290,7 @@ const uPitch = gl.getUniformLocation(prog, 'uPitch');
 const uFov = gl.getUniformLocation(prog, 'uFov');
 const uAspect = gl.getUniformLocation(prog, 'uAspect');
 
-let yaw = 0.0, pitch = -0.05, fov = 74.0, ready = false;
+let yaw = 0.0, pitch = -0.05, fov = window.innerWidth < window.innerHeight ? 88.0 : 72.0, ready = false;
 const cache = {};
 
 function resize() {
@@ -318,6 +318,12 @@ function loadPano(key) {
   document.getElementById('dot-' + cfg.id)?.classList.add('on');
   document.querySelectorAll('.sheet-card').forEach(c => c.classList.remove('on'));
   document.getElementById('sc-' + cfg.id)?.classList.add('on');
+  const link3d = document.getElementById('btn-3d-link');
+  if (link3d) {
+    link3d.href = cfg.id === 'dk'
+      ? '../walkthrough/?concept=10&view=aerial'
+      : `../walkthrough/?concept=${cfg.id}&view=inside`;
+  }
 
   yaw = cfg.yaw; pitch = cfg.pitch;
   if (cache[cfg.id]) { applyImg(cache[cfg.id]); return; }

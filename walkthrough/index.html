@@ -149,17 +149,17 @@
   }
   .dot-btn.on { width: 18px; background: var(--gold); }
 
-  /* Desktop quick-strip shown above dock only on wider screens */
+  /* Desktop quick-strip shown above dock on wider screens (fits ALL 11 concepts + Gallery cleanly on 1440px!) */
   .desktop-strip {
     display: none;
-    max-width: min(980px, 100%);
-    align-items: center; gap: 5px;
+    max-width: min(1390px, calc(100vw - 24px));
+    align-items: center; gap: 4px;
     overflow-x: auto; scrollbar-width: none;
     background: var(--bg);
     backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
     border: 1px solid var(--border);
     border-radius: 14px;
-    padding: 6px 8px;
+    padding: 5px 7px;
     pointer-events: auto;
   }
   .desktop-strip::-webkit-scrollbar { display: none; }
@@ -168,12 +168,12 @@
     color: #fff;
     border: 1px solid rgba(255,255,255,.16);
     border-radius: 9px;
-    padding: 7px 10px;
-    font-size: 12px; font-weight: 700;
+    padding: 6px 8.5px;
+    font-size: 11.5px; font-weight: 700;
     cursor: pointer; white-space: nowrap; flex-shrink: 0;
   }
   .concept-btn.on { background: var(--gold); color: var(--ink); border-color: var(--gold); }
-  @media (min-width: 820px) {
+  @media (min-width: 1160px) {
     .picker-dock { display: none; }
     .desktop-strip { display: flex; }
   }
@@ -243,19 +243,35 @@
   .sheet-cap small { display: block; font-size: 10.5px; color: #b9c8df; margin-top: 2px; line-height: 1.25; }
   .sheet-card.on .sheet-cap b { color: #ffe07a; }
 
-  .walk-pad {
+  .walk-wrap {
     position: fixed;
-    right: 12px;
+    right: 10px;
     bottom: calc(max(10px, env(safe-area-inset-bottom)) + 78px);
-    display: grid;
-    grid-template-columns: repeat(3, 39px);
-    grid-template-rows: repeat(2, 39px);
+    display: flex; flex-direction: column; align-items: flex-end; gap: 6px;
+    pointer-events: none; z-index: 20;
+  }
+  .walk-toggle {
+    pointer-events: auto;
+    display: inline-flex; align-items: center; gap: 5px;
+    background: var(--bg); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+    border: 1px solid var(--border); border-radius: 11px;
+    padding: 7px 11px; color: #eef4fc; font-size: 11.5px; font-weight: 700; cursor: pointer;
+  }
+  .walk-toggle.open { background: var(--gold); color: var(--ink); border-color: var(--gold); }
+  .walk-pad {
+    display: none;
+    grid-template-columns: repeat(3, 38px);
+    grid-template-rows: repeat(2, 38px);
     gap: 5px;
     pointer-events: auto;
-    z-index: 20;
+  }
+  .walk-pad.open { display: grid; }
+  @media (min-width: 1160px) {
+    .walk-toggle { display: none; }
+    .walk-pad { display: grid; }
   }
   .walk-btn {
-    width: 39px; height: 39px;
+    width: 38px; height: 38px;
     border-radius: 10px;
     background: var(--bg);
     backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
@@ -372,13 +388,16 @@
   <button class="smart-btn" id="btn-smart" onclick="cycleSmartMode()">⚙ Yacht Bar &amp; Cooler ↻</button>
 </div>
 
-<div class="walk-pad" aria-label="Walk inside controls">
-  <div class="empty"></div>
-  <button class="walk-btn" data-move="fwd" title="Move Forward (W)">↑</button>
-  <div class="empty"></div>
-  <button class="walk-btn" data-move="left" title="Strafe Left (A)">←</button>
-  <button class="walk-btn" data-move="back" title="Move Back (S)">↓</button>
-  <button class="walk-btn" data-move="right" title="Strafe Right (D)">→</button>
+<div class="walk-wrap">
+  <div class="walk-pad" id="walk-pad" aria-label="Walk inside controls">
+    <div class="empty"></div>
+    <button class="walk-btn" data-move="fwd" title="Move Forward (W)">↑</button>
+    <div class="empty"></div>
+    <button class="walk-btn" data-move="left" title="Strafe Left (A)">←</button>
+    <button class="walk-btn" data-move="back" title="Move Back (S)">↓</button>
+    <button class="walk-btn" data-move="right" title="Strafe Right (D)">→</button>
+  </div>
+  <button class="walk-toggle" id="btn-walk-toggle" onclick="toggleWalkPad()" aria-label="Toggle walk D-pad">⌖ Walk</button>
 </div>
 
 <div class="bottom-hud">
@@ -450,17 +469,17 @@ function showToast(msg) {
 }
 
 const CONCEPTS = [
-  { id: '01', key: '01_Cafe_Ricard',      name: 'Le Café Ricard',        tag: 'Navy Slats · Glass Drinks Fridge',      thumb: '../images/cycles/01_cafe_ricard_doorway.jpg?v=10' },
-  { id: '02', key: '02_Atelier_Bar',      name: 'L\'Atelier Bar',        tag: 'Zinc Counter · Provençal Tiles',        thumb: '../images/cycles/02_atelier_bar_doorway.jpg?v=10' },
-  { id: '03', key: '03_Salon_Provence',   name: 'Salon de Provence',     tag: 'Apex Gallery Plinth Clock',             thumb: '../images/cycles/03_salon_provence_doorway.jpg?v=10' },
-  { id: '04', key: '04_Bistrot_Terrasse', name: 'Le Comptoir Ouvert',    tag: 'Match-Day Outdoor Serving Hatch',       thumb: '../images/cycles/04_bistrot_terrasse_doorway.jpg?v=10' },
-  { id: '05', key: '05_Gare_de_Provence', name: 'La Gare de Provence',   tag: 'Station Gantry Clock · Rolling Bar',    thumb: '../images/cycles/05_gare_de_provence_doorway.jpg?v=10' },
-  { id: '06', key: '06_Cave_Provencale',  name: 'La Cave à Pastis',      tag: 'Limestone Wall · Wine Bottle Library',  thumb: '../images/cycles/06_cave_provencale_doorway.jpg?v=10' },
-  { id: '07', key: '07_Club_Boulistes',   name: 'Le Club des Boulistes', tag: 'Racing-Green Paneling · Trophies',      thumb: '../images/cycles/07_club_boulistes_doorway.jpg?v=10' },
-  { id: '08', key: '08_Cabane_Cassis',    name: 'La Cabane de Cassis',   tag: 'Coastal Shiplap · 6-Seat L-Lounge',     thumb: '../images/cycles/08_cabane_cassis_doorway.jpg?v=10' },
-  { id: '09', key: '09_Atelier_Hiver',    name: 'L\'Atelier d\'Hiver',   tag: 'Ochre Plaster · Corner Wood Stove',     thumb: '../images/cycles/09_atelier_hiver_doorway.jpg?v=10' },
-  { id: '10', key: '10_Maison_Ricard',     name: '★ 10. Ricard Yacht',     tag: 'Open Floor · Wall Bar · Lift Cooler · Bed', thumb: '../images/cycles/10_maison_ricard_doorway.jpg?v=10' },
-  { id: '11', key: '11_Lagun_L_Clubhouse', name: '★ 11. Le Salon Lagun',   tag: '5-Seat L-Lounge · Bolted Lagun 360° · Bed', thumb: '../images/cycles/11_lagun_l_clubhouse_doorway.jpg?v=10' },
+  { id: '01', key: '01_Cafe_Ricard',      name: 'Le Café Ricard',        tag: 'Herringbone Oak · Glass Fridge',     thumb: '../images/cycles/01_cafe_ricard_doorway.jpg?v=11' },
+  { id: '02', key: '02_Atelier_Bar',      name: 'L\'Atelier Bar',        tag: 'Brushed Zinc Bar · Bistro Tiles',    thumb: '../images/cycles/02_atelier_bar_doorway.jpg?v=11' },
+  { id: '03', key: '03_Salon_Provence',   name: 'Salon de Provence',     tag: 'Limestone Tiles · Plinth Clock',     thumb: '../images/cycles/03_salon_provence_doorway.jpg?v=11' },
+  { id: '04', key: '04_Bistrot_Terrasse', name: 'Le Comptoir Ouvert',    tag: 'Serving Hatch · Bistro Tiles',       thumb: '../images/cycles/04_bistrot_terrasse_doorway.jpg?v=11' },
+  { id: '05', key: '05_Gare_de_Provence', name: 'La Gare de Provence',   tag: 'Terrazzo · Station Gantry Clock',    thumb: '../images/cycles/05_gare_de_provence_doorway.jpg?v=11' },
+  { id: '06', key: '06_Cave_Provencale',  name: 'La Cave à Pastis',      tag: '4K Terracotta · Wine Cellar',        thumb: '../images/cycles/06_cave_provencale_doorway.jpg?v=11' },
+  { id: '07', key: '07_Club_Boulistes',   name: 'Le Club des Boulistes', tag: 'Dark Herringbone · Trophies',        thumb: '../images/cycles/07_club_boulistes_doorway.jpg?v=11' },
+  { id: '08', key: '08_Cabane_Cassis',    name: 'La Cabane de Cassis',   tag: 'Coastal Oak · Terrazzo · L-Lounge',  thumb: '../images/cycles/08_cabane_cassis_doorway.jpg?v=11' },
+  { id: '09', key: '09_Atelier_Hiver',    name: 'L\'Atelier d\'Hiver',   tag: 'Cabin Planks · Live Wood Stove',     thumb: '../images/cycles/09_atelier_hiver_doorway.jpg?v=11' },
+  { id: '10', key: '10_Maison_Ricard',     name: '★ Ricard Yacht',        tag: 'Herringbone · Wall Bar · Lift Cooler', thumb: '../images/cycles/10_maison_ricard_doorway.jpg?v=11' },
+  { id: '11', key: '11_Lagun_L_Clubhouse', name: '★ Le Salon Lagun',      tag: '5-Seat L-Lounge · Bolted Lagun 360°', thumb: '../images/cycles/11_lagun_l_clubhouse_doorway.jpg?v=11' },
 ];
 const CONCEPT_BY_KEY = Object.fromEntries(CONCEPTS.map((c, i) => [c.key, { ...c, idx: i }]));
 
@@ -673,7 +692,7 @@ function isPortraitPhone() {
 function getView(name) {
   const port = isPortraitPhone();
   const base = {
-    aerial:    { pos: [0.35, 5.8, 15.6],  tgt: [4.65, 0.80, 6.2],  fov: port ? 54 : 48, roof: true },
+    aerial:    { pos: port ? [-0.35, 6.25, 16.5] : [0.35, 5.8, 15.6],  tgt: port ? [4.10, 0.80, 5.85] : [4.65, 0.80, 6.2], fov: port ? 56 : 48, roof: true },
     door:      { pos: [5.52, 1.54, 5.30], tgt: [4.72, 1.24, 2.20], fov: port ? 58 : 50, roof: true },
     inside:    { pos: port ? [5.46, 1.42, 3.96] : [5.42, 1.42, 3.82], tgt: [4.60, 1.24, 2.08], fov: port ? 74 : 62, roof: true },
     dollhouse: { pos: [5.55, 5.15, 5.55], tgt: [4.85, 0.90, 2.45], fov: port ? 54 : 48, roof: false },
@@ -681,6 +700,16 @@ function getView(name) {
   };
   return base[name];
 }
+
+window.toggleWalkPad = () => {
+  dismissHint();
+  const pad = document.getElementById('walk-pad');
+  const btn = document.getElementById('btn-walk-toggle');
+  if (!pad || !btn) return;
+  const open = pad.classList.toggle('open');
+  btn.classList.toggle('open', open);
+  btn.textContent = open ? '✕ Walk' : '⌖ Walk';
+};
 
 let roofGroup = null;
 let roofVisible = true;
@@ -695,11 +724,11 @@ let it10BedBaseZ = 0;
 const it10LeafProps = [], it10FlapProps = [];
 let smart10Idx = 0;
 const SMART10_MODES = [
-  { label: '⚙ Yacht Bar & Cooler ↻', toast: 'Yacht Bar Mode · Lift-Top Cooler & Wall Bar Open, Window Table Up', coolerX: 0.92, flapX: 0.0,  leafX: 0.0,   bedOff: 0.0 },
+  { label: '⚙ Yacht Bar & Cooler ↻', toast: 'Yacht Bar Mode · Lift-Top Cooler & Wall Bar Open (+100 mm Clear)', coolerX: 0.78, flapX: 0.0,  leafX: 0.0,   bedOff: 0.0 },
   { label: '🛏️ 2.0m Guest Bed ↻',     toast: 'Guest Bed Mode · Cooler & Bars Folded Flat, Full Slat Bed Extended', coolerX: 0.0,  flapX: 1.52, leafX: -1.50, bedOff: -0.54 },
   { label: '✨ Open Match Floor ↻',   toast: 'Open Match Floor · Wall Bar, Table & Cooler Folded Flush',          coolerX: 0.0,  flapX: 1.52, leafX: -1.50, bedOff: 0.0 },
 ];
-const anim10 = { curCooler: 0.92, tgtCooler: 0.92, curFlap: 0.0, tgtFlap: 0.0, curLeaf: 0.0, tgtLeaf: 0.0, curBed: 0.0, tgtBed: 0.0 };
+const anim10 = { curCooler: 0.78, tgtCooler: 0.78, curFlap: 0.0, tgtFlap: 0.0, curLeaf: 0.0, tgtLeaf: 0.0, curBed: 0.0, tgtBed: 0.0 };
 
 let it11CoolerLid = null, it11Bed = null, it11LagArm = null, it11LagTop = null;
 let it11BedBaseZ = 0;
@@ -800,11 +829,11 @@ addDimSpan([6.437, 2.271], [6.437, 3.961], 2.52, '1600 mm', 0xffffff, 'rgba(20,5
 addDimSpan([6.437, 3.961], [4.637, 3.961], 2.52, '1800 mm', 0xffffff, 'rgba(20,52,110,0.94)', '#ffffff');
 addDimSpan([4.637, 3.961], [3.166, 2.918], 2.52, '1800 mm', 0xffffff, 'rgba(20,52,110,0.94)', '#ffffff');
 
-// Veranda overhang (teal)
-addDimSpan([3.166, 2.918], [2.630, 3.513], 2.52, '800 mm', 0x5be3d0, 'rgba(12,68,66,0.94)', '#a8fff2');
-addDimSpan([6.437, 3.961], [6.437, 4.731], 2.52, '770 mm', 0x5be3d0, 'rgba(12,68,66,0.94)', '#a8fff2');
-addDimSpan([6.437, 4.731], [4.467, 4.731], 2.52, '1970 mm', 0x5be3d0, 'rgba(12,68,66,0.94)', '#a8fff2');
-addDimSpan([4.467, 4.731], [2.630, 3.513], 2.52, '2260 mm', 0x5be3d0, 'rgba(12,68,66,0.94)', '#a8fff2');
+// Veranda overhang (teal — elevated cleanly to y=2.88 so zero overlap with 2.52 inner wall badges!)
+addDimSpan([3.166, 2.918], [2.630, 3.513], 2.88, '800 mm', 0x5be3d0, 'rgba(12,68,66,0.94)', '#a8fff2');
+addDimSpan([6.437, 3.961], [6.437, 4.731], 2.88, '770 mm', 0x5be3d0, 'rgba(12,68,66,0.94)', '#a8fff2');
+addDimSpan([6.437, 4.731], [4.467, 4.731], 2.88, '1970 mm', 0x5be3d0, 'rgba(12,68,66,0.94)', '#a8fff2');
+addDimSpan([4.467, 4.731], [2.630, 3.513], 2.88, '2260 mm', 0x5be3d0, 'rgba(12,68,66,0.94)', '#a8fff2');
 
 // Hero Smith of Derby 1.32 m Clock badge
 const clkBadge = makeDimBadge('Ø 1320 mm Clock', 'rgba(176,72,32,0.94)', '#fff5e0');
@@ -840,6 +869,7 @@ function updateRoofBtn() {
 window.toggleRoof = () => {
   dismissHint();
   roofVisible = !roofVisible;
+  if (roofVisible) document.getElementById('v-dollhouse')?.classList.remove('on');
   updateRoofBtn();
 };
 
@@ -938,10 +968,10 @@ window.addEventListener('keyup', (e) => {
   if (k === 'd' || k === 'arrowright') moveHeld.right = false;
 });
 
-// Load the mobile-optimized 11-interior Blender GLB (cache-busted!)
+// Load the mobile-optimized 11-interior Blender GLB (Pass 8 4K-sourced PBR + live stove flames!)
 const gltfLoader = new GLTFLoader();
 gltfLoader.load(
-  './marks_clubhouse_all11.glb?v=10',
+  './marks_clubhouse_all11.glb?v=11',
   (gltf) => {
     const root = gltf.scene;
     scene.add(root);
@@ -969,8 +999,8 @@ gltfLoader.load(
         obj.receiveShadow = true;
         if (m && m.name) {
           if (m.name.includes('ClockDialGlow')) {
-            m.emissive = new THREE.Color(0xffe7ba);
-            m.emissiveIntensity = 1.15;
+            m.emissive = new THREE.Color(0xf7dfb4);
+            m.emissiveIntensity = 0.72;
           } else if (m.name.includes('BulbGlow')) {
             m.emissive = new THREE.Color(0xffcf6b);
             m.emissiveIntensity = 2.8;
@@ -980,9 +1010,12 @@ gltfLoader.load(
           } else if (m.name.includes('WarmLED')) {
             m.emissive = new THREE.Color(0xffd280);
             m.emissiveIntensity = 1.8;
+          } else if (m.name.includes('FireFlameGlow')) {
+            m.emissive = new THREE.Color(0xffa629);
+            m.emissiveIntensity = 4.2;
           } else if (m.name.includes('FireEmber')) {
-            m.emissive = new THREE.Color(0xff5e14);
-            m.emissiveIntensity = 3.2;
+            m.emissive = new THREE.Color(0xff5210);
+            m.emissiveIntensity = 3.4;
           } else if (m.name.includes('StreamWater')) {
             m.color = new THREE.Color(0x2d6e78);
             m.roughness = 0.06;
