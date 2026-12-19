@@ -268,7 +268,7 @@
 <div class="top-hud">
   <div class="row">
     <a class="pill" href="../">← Hub</a>
-    <button class="pill" id="btn-bifold" onclick="toggleBiFold()">◫ Bi-Folds: Open</button>
+    <button class="pill" id="btn-bifold" onclick="toggleBiFold()"><span class="long-lbl">◫ Bi-Folds: Open</span><span class="short-lbl">◫ Open</span></button>
     <button class="pill" id="btn-roof" onclick="toggleRoof()">Roof: ON</button>
     <button class="pill" id="btn-dusk" onclick="toggleDusk()">☾ Dusk</button>
     <button class="pill" id="btn-dims" onclick="toggleDims()">Dims</button>
@@ -514,21 +514,27 @@ let roofGroup = null, roofVisible = true, dimsVisible = false;
 let activeInterior = '01_Ricard_Yacht';
 const iterGroups = {};
 
-// Live 3-Panel Black Concertina Bi-Fold Door Animation!
+// Live 3-Panel Black Concertina Bi-Fold Door Animation (quaternion slerp -> exact 3-leaf closed flush, zero Euler flip!)
 let bfH1 = null, bfH2 = null, bfH3 = null;
-let bfOpen1 = 0, bfOpen2 = 0, bfOpen3 = 0;
+const qClosed = new THREE.Quaternion();
+const bfQ1 = new THREE.Quaternion(), bfQ2 = new THREE.Quaternion(), bfQ3 = new THREE.Quaternion();
 let biFoldOpen = true;
 const bfAnim = { cur: 1.0, tgt: 1.0 };
+
+function updateBiFoldBtn() {
+  const btn = document.getElementById('btn-bifold');
+  if (!btn) return;
+  btn.innerHTML = biFoldOpen
+    ? '<span class="long-lbl">◫ Bi-Folds: Open</span><span class="short-lbl">◫ Open</span>'
+    : '<span class="long-lbl">◫ Bi-Folds: Closed</span><span class="short-lbl">◫ Shut</span>';
+  btn.classList.toggle('bifold-closed', !biFoldOpen);
+}
 
 window.toggleBiFold = () => {
   dismissHint();
   biFoldOpen = !biFoldOpen;
   bfAnim.tgt = biFoldOpen ? 1.0 : 0.0;
-  const btn = document.getElementById('btn-bifold');
-  if (btn) {
-    btn.textContent = biFoldOpen ? '◫ Bi-Folds: Open' : '◫ Bi-Folds: Closed';
-    btn.classList.toggle('bifold-closed', !biFoldOpen);
-  }
+  updateBiFoldBtn();
   showToast(biFoldOpen ? '3-Panel Black Bi-Folds Folded Open onto Black Decking' : '3-Panel Black Bi-Folds Closed Flush (Weathertight)');
 };
 
@@ -712,9 +718,9 @@ gltfLoader.load(
     root.traverse((obj) => {
       if (obj.name === '00_Clubhouse_Roof') roofGroup = obj;
       if (/^0[1-5]_/.test(obj.name)) iterGroups[obj.name] = obj;
-      if (obj.name === 'BiFold_Hinge1') { bfH1 = obj; bfOpen1 = obj.rotation.y; }
-      if (obj.name === 'BiFold_Hinge2') { bfH2 = obj; bfOpen2 = obj.rotation.y; }
-      if (obj.name === 'BiFold_Hinge3') { bfH3 = obj; bfOpen3 = obj.rotation.y; }
+      if (obj.name === 'BiFold_Hinge1') { bfH1 = obj; bfQ1.copy(obj.quaternion); }
+      if (obj.name === 'BiFold_Hinge2') { bfH2 = obj; bfQ2.copy(obj.quaternion); }
+      if (obj.name === 'BiFold_Hinge3') { bfH3 = obj; bfQ3.copy(obj.quaternion); }
       if (obj.name === 'F01_CoolerLidPivot') f01CoolerLid = obj;
       if (obj.name === 'F01_BarFlapPivot')   f01BarFlap = obj;
       if (/^F01_BarFlapG/.test(obj.name))    f01FlapProps.push(obj);
@@ -753,8 +759,7 @@ gltfLoader.load(
     if (qs.get('mode') === 'dusk') { isDusk = true; applyLightingMode(); }
     if (qs.get('bifold') === 'closed') {
       biFoldOpen = false; bfAnim.cur = 0.0; bfAnim.tgt = 0.0;
-      const btn = document.getElementById('btn-bifold');
-      if (btn) { btn.textContent = '◫ Bi-Folds: Closed'; btn.classList.add('bifold-closed'); }
+      updateBiFoldBtn();
     }
     updateRoofBtn();
 
@@ -790,11 +795,11 @@ function animate(now) {
   }
 
   const k = Math.min(1, dt * 6.0);
-  // Smooth 3-panel concertina bi-fold door animation!
+  // Smooth 3-panel concertina bi-fold door animation (quaternion slerp spans all 3 leaves cleanly edge-to-edge!)
   bfAnim.cur += (bfAnim.tgt - bfAnim.cur) * k;
-  if (bfH1) bfH1.rotation.y = bfOpen1 * bfAnim.cur;
-  if (bfH2) bfH2.rotation.y = bfOpen2 * bfAnim.cur;
-  if (bfH3) bfH3.rotation.y = bfOpen3 * bfAnim.cur;
+  if (bfH1) bfH1.quaternion.slerpQuaternions(qClosed, bfQ1, bfAnim.cur);
+  if (bfH2) bfH2.quaternion.slerpQuaternions(qClosed, bfQ2, bfAnim.cur);
+  if (bfH3) bfH3.quaternion.slerpQuaternions(qClosed, bfQ3, bfAnim.cur);
 
   // Smart furniture animations
   anim01.curCooler += (anim01.tgtCooler - anim01.curCooler) * k;
