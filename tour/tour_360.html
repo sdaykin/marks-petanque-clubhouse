@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="robots" content="noindex, nofollow" />
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover" />
-<title>Mark's Boules Clubhouse — 360° Interactive Tour</title>
+<title>Mark's Cedar &amp; Black Pavilion — 360° Photo Tour</title>
 <style>
   :root {
     --bg: rgba(14, 21, 34, 0.86);
@@ -40,7 +40,6 @@
   }
   #status.show { opacity:1; }
 
-  /* Mobile-first swipeable bottom room dock */
   .bottom-hud {
     position:fixed;
     bottom:max(10px, env(safe-area-inset-bottom)); left:10px; right:10px;
@@ -82,7 +81,6 @@
   .dot-btn { width:6px; height:6px; padding:0; border-radius:999px; border:none; background:rgba(255,255,255,.28); cursor:pointer; transition:width .2s, background .2s; }
   .dot-btn.on { width:18px; background:var(--gold); }
 
-  /* Slide-up 360 room photo gallery sheet */
   #sheet-backdrop {
     position:fixed; inset:0; z-index:40; background:rgba(8,13,24,.56);
     backdrop-filter:blur(4px); -webkit-backdrop-filter:blur(4px);
@@ -130,8 +128,8 @@
 <div id="hud-top">
   <a class="pill" href="../">← Hub</a>
   <div style="display:flex;gap:6px;">
-    <a class="pill" id="btn-3d-link" href="../walkthrough/?concept=10&view=inside">3D Fly-Through</a>
-    <a class="pill ar" rel="ar" href="../ar/marks_clubhouse_ar.usdz">1:1 AR</a>
+    <a class="pill" id="btn-3d-link" href="../walkthrough/?concept=01&view=inside">3D Fly-Through</a>
+    <a class="pill ar" rel="ar" href="../ar/marks_final_plan_ar.usdz">1:1 AR</a>
   </div>
 </div>
 
@@ -139,16 +137,16 @@
 <canvas id="gl"></canvas>
 
 <div class="bottom-hud">
-  <div class="hint" id="hint">Drag to look 360° · Swipe bar below or tap All 12 views</div>
+  <div class="hint" id="hint">Drag to look 360° · Swipe bar below or tap All 6 views</div>
   <div class="picker-dock" id="picker-dock">
     <div class="dock-row">
       <button class="step-btn" onclick="stepRoom(-1)" aria-label="Previous 360 view">‹</button>
-      <button class="picker-trigger" id="picker-trigger" onclick="openSheet()" aria-label="Choose from all 12 360 views">
+      <button class="picker-trigger" id="picker-trigger" onclick="openSheet()" aria-label="Choose from all 6 360 views">
         <span class="picker-main">
-          <span class="picker-count" id="picker-count">1 / 12</span>
-          <span class="picker-name" id="picker-name">Le Café Ricard</span>
+          <span class="picker-count" id="picker-count">1 / 6</span>
+          <span class="picker-name" id="picker-name">Black Decking, Bi-Folds &amp; Clock</span>
         </span>
-        <span class="picker-all">All 12 ▴</span>
+        <span class="picker-all">All 6 ▴</span>
       </button>
       <button class="step-btn" onclick="stepRoom(1)" aria-label="Next 360 view">›</button>
     </div>
@@ -161,8 +159,8 @@
   <div class="sheet-grab"></div>
   <div class="sheet-head">
     <div>
-      <strong>Choose 360° Panorama (12 Views)</strong>
-      <span>Tap any of the 11 clubhouse interiors or the outdoor decking</span>
+      <strong>Mark's Final Pavilion — 360° Panoramas (6 Views)</strong>
+      <span>Black decking exterior + all 5 updated interiors inside the extended black-floor shell</span>
     </div>
     <button class="sheet-close" onclick="closeSheet()" aria-label="Close">✕</button>
   </div>
@@ -171,25 +169,19 @@
 
 <script>
 const ROOMS = [
-  { id: '01', name: 'Le Café Ricard',        tag: 'Herringbone Oak · Glass Fridge',     file: './pano_360_01_cafe_ricard.jpg?v=11',      thumb: '../images/cycles/01_cafe_ricard_doorway.jpg?v=11',      yaw: -0.15, pitch: -0.05 },
-  { id: '02', name: 'L\'Atelier Bar',        tag: 'Brushed Zinc Bar · Bistro Tiles',    file: './pano_360_02_atelier_bar.jpg?v=11',      thumb: '../images/cycles/02_atelier_bar_doorway.jpg?v=11',      yaw: 0.05,  pitch: -0.04 },
-  { id: '03', name: 'Salon de Provence',     tag: 'Limestone Tiles · Plinth Clock',     file: './pano_360_03_salon_provence.jpg?v=11',   thumb: '../images/cycles/03_salon_provence_doorway.jpg?v=11',   yaw: 0.0,   pitch: -0.05 },
-  { id: '04', name: 'Le Comptoir Ouvert',    tag: 'Serving Hatch · Bistro Tiles',       file: './pano_360_04_bistrot_terrasse.jpg?v=11', thumb: '../images/cycles/04_bistrot_terrasse_doorway.jpg?v=11', yaw: -0.10, pitch: -0.05 },
-  { id: '05', name: 'La Gare de Provence',   tag: 'Terrazzo · Station Gantry Clock',    file: './pano_360_05_gare_de_provence.jpg?v=11', thumb: '../images/cycles/05_gare_de_provence_doorway.jpg?v=11', yaw: 0.0,   pitch: -0.05 },
-  { id: '06', name: 'La Cave à Pastis',      tag: '4K Terracotta · Wine Cellar',        file: './pano_360_06_cave_provencale.jpg?v=11',  thumb: '../images/cycles/06_cave_provencale_doorway.jpg?v=11',  yaw: -0.10, pitch: -0.05 },
-  { id: '07', name: 'Le Club des Boulistes', tag: 'Dark Herringbone · Trophies',        file: './pano_360_07_club_boulistes.jpg?v=11',   thumb: '../images/cycles/07_club_boulistes_doorway.jpg?v=11',   yaw: 0.05,  pitch: -0.05 },
-  { id: '08', name: 'La Cabane de Cassis',   tag: 'Coastal Oak · Terrazzo · L-Lounge',  file: './pano_360_08_cabane_cassis.jpg?v=11',    thumb: '../images/cycles/08_cabane_cassis_doorway.jpg?v=11',    yaw: -0.10, pitch: -0.05 },
-  { id: '09', name: 'L\'Atelier d\'Hiver',   tag: 'Cabin Planks · Live Wood Stove',     file: './pano_360_09_atelier_hiver.jpg?v=11',    thumb: '../images/cycles/09_atelier_hiver_doorway.jpg?v=11',    yaw: -0.05, pitch: -0.05 },
-  { id: '10', name: '★ Ricard Yacht',        tag: 'Herringbone · Wall Bar · Cooler',    file: './pano_360_10_maison_ricard.jpg?v=11',    thumb: '../images/cycles/10_maison_ricard_doorway.jpg?v=11',    yaw: -0.08, pitch: -0.05 },
-  { id: '11', name: '★ Le Salon Lagun',      tag: '5-Seat L-Lounge · Bolted Lagun',     file: './pano_360_11_lagun_l_clubhouse.jpg?v=11',thumb: '../images/cycles/11_lagun_l_clubhouse_doorway.jpg?v=11',yaw: -0.08, pitch: -0.05 },
-  { id: 'dk', name: 'Decking & Piste',       tag: 'Garden · Stream · Boules Piste',     file: './pano_360_decking_piste.jpg?v=11',       thumb: '../images/cycles/00_exterior_golden_hour.jpg?v=11',     yaw: 0.0,   pitch: -0.06 },
+  { id: 'dk', name: 'Black Decking & Clock',  tag: '3-Panel Bi-Folds · Cantilever Roof',  file: './pano_360_final_decking.jpg?v=12',         thumb: '../images/final_plan/final_00_front_bifold_clock.jpg?v=12',        yaw: 0.0,   pitch: -0.02 },
+  { id: '01', name: '★ La Maison Ricard',     tag: 'Black Floor · Wall Bar · Hobbit Stove', file: './pano_360_final_01_ricard_yacht.jpg?v=12', thumb: '../images/final_plan/final_01_ricard_yacht_interior.jpg?v=12',     yaw: 0.32,  pitch: -0.06 },
+  { id: '02', name: '★ Le Salon Lagun',       tag: 'Black Floor · 5-Seat L · Lagun 360°',  file: './pano_360_final_02_lagun_lounge.jpg?v=12', thumb: '../images/final_plan/final_02_lagun_lounge_interior.jpg?v=12',     yaw: 0.32,  pitch: -0.06 },
+  { id: '03', name: 'L\'Atelier Zinc Bar',    tag: 'Black Floor · Parisian Zinc · Stools', file: './pano_360_final_03_atelier_bar.jpg?v=12',  thumb: '../images/final_plan/final_03_atelier_bar_interior.jpg?v=12',      yaw: 0.28,  pitch: -0.06 },
+  { id: '04', name: 'Le Club des Boulistes',  tag: 'Black Floor · Heritage Green · Leather', file: './pano_360_final_04_club_boulistes.jpg?v=12', thumb: '../images/final_plan/final_04_club_boulistes_interior.jpg?v=12', yaw: 0.32,  pitch: -0.06 },
+  { id: '05', name: 'L\'Atelier d\'Hiver',    tag: 'Black Floor · Stone Wine Cellar · Fire', file: './pano_360_final_05_atelier_hiver.jpg?v=12',  thumb: '../images/final_plan/final_05_atelier_hiver_interior.jpg?v=12',  yaw: 0.32,  pitch: -0.06 },
 ];
 const ROOM_BY_ID = Object.fromEntries(ROOMS.map((r, i) => [r.id, { ...r, idx: i }]));
-let activeId = '10';
+let activeId = 'dk';
 
 const dotsEl = document.getElementById('dock-dots');
 const gridEl = document.getElementById('sheet-grid');
-ROOMS.forEach((r, idx) => {
+ROOMS.forEach((r) => {
   const d = document.createElement('button');
   d.className = 'dot-btn';
   d.id = 'dot-' + r.id;
@@ -280,7 +272,6 @@ gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
 
 const tex = gl.createTexture();
 gl.bindTexture(gl.TEXTURE_2D, tex);
-// CLAMP_TO_EDGE on BOTH axes is mandatory for non-power-of-two (3200x1600) textures in WebGL 1!
 gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
 gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
 gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
@@ -291,7 +282,7 @@ const uPitch = gl.getUniformLocation(prog, 'uPitch');
 const uFov = gl.getUniformLocation(prog, 'uFov');
 const uAspect = gl.getUniformLocation(prog, 'uAspect');
 
-let yaw = 0.0, pitch = -0.05, fov = window.innerWidth < window.innerHeight ? 88.0 : 72.0, ready = false;
+let yaw = 0.0, pitch = -0.04, fov = window.innerWidth < window.innerHeight ? 88.0 : 72.0, ready = false;
 const cache = {};
 
 function resize() {
@@ -311,7 +302,7 @@ function applyImg(img) {
 }
 
 function loadPano(key) {
-  const cfg = ROOM_BY_ID[key] || ROOM_BY_ID['10'];
+  const cfg = ROOM_BY_ID[key] || ROOM_BY_ID['dk'];
   activeId = cfg.id;
   document.getElementById('picker-count').textContent = `${cfg.idx + 1} / ${ROOMS.length}`;
   document.getElementById('picker-name').textContent = cfg.name;
@@ -322,7 +313,7 @@ function loadPano(key) {
   const link3d = document.getElementById('btn-3d-link');
   if (link3d) {
     link3d.href = cfg.id === 'dk'
-      ? '../walkthrough/?concept=10&view=aerial'
+      ? '../walkthrough/?concept=01&view=front'
       : `../walkthrough/?concept=${cfg.id}&view=inside`;
   }
 
@@ -385,8 +376,8 @@ function draw() {
   gl.drawArrays(gl.TRIANGLES, 0, 6);
 }
 
-const initRoom = new URLSearchParams(location.search).get('room') || '10';
-loadPano(ROOM_BY_ID[initRoom] ? initRoom : '10');
+const initRoom = new URLSearchParams(location.search).get('room') || 'dk';
+loadPano(ROOM_BY_ID[initRoom] ? initRoom : 'dk');
 draw();
 </script>
 </body>

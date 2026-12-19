@@ -4,10 +4,10 @@
 <meta charset="utf-8" />
 <meta name="robots" content="noindex, nofollow" />
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover" />
-<title>Mark's Clubhouse — Interactive 3D Fly-Through (All 11 Interiors)</title>
+<title>Mark's Cedar &amp; Black Pavilion — Interactive 3D Fly-Through</title>
 <style>
   :root {
-    --bg: rgba(14, 21, 34, 0.84);
+    --bg: rgba(14, 21, 34, 0.86);
     --border: rgba(255, 255, 255, 0.16);
     --gold: #f0b408;
     --ink: #0f1724;
@@ -21,7 +21,6 @@
   }
   #stage { position: fixed; inset: 0; width: 100%; height: 100%; touch-action: none; }
 
-  /* Top compact mobile-friendly HUD */
   .top-hud {
     position: fixed;
     top: max(10px, env(safe-area-inset-top));
@@ -53,16 +52,16 @@
   .pill.on { background: var(--gold); color: var(--ink); border-color: var(--gold); }
   .pill.roof-off { background: #c2512c; color: #fff; border-color: #f48c6a; }
   .pill.dusk-on { background: #26376b; color: #ffe17d; border-color: rgba(240,180,8,.65); }
+  .pill.bifold-closed { background: #1e3b5a; color: #9de2ff; border-color: rgba(157,226,255,.55); }
   .pill.ar { background: #193b78; border-color: rgba(240,180,8,.45); }
 
-  /* Brief non-blocking concept toast pill */
   #concept-toast {
     position: fixed;
-    top: calc(max(10px, env(safe-area-inset-top)) + 84px);
+    top: calc(max(10px, env(safe-area-inset-top)) + 86px);
     left: 50%; transform: translateX(-50%);
-    background: rgba(14, 21, 34, 0.86);
+    background: rgba(14, 21, 34, 0.88);
     backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
-    border: 1px solid rgba(240, 180, 8, 0.42);
+    border: 1px solid rgba(240, 180, 8, 0.45);
     color: #ffe388;
     border-radius: 999px;
     padding: 5px 14px;
@@ -74,7 +73,6 @@
   }
   #concept-toast.show { opacity: 1; }
 
-  /* Bottom thumb dock: mobile-first swipeable stepper + 10-dot pager + visual bottom-sheet trigger */
   .bottom-hud {
     position: fixed;
     bottom: max(10px, env(safe-area-inset-bottom));
@@ -93,251 +91,153 @@
     box-shadow: 0 10px 30px rgba(8, 14, 26, 0.42);
     touch-action: pan-y;
   }
-  .dock-row {
-    display: flex; align-items: center; gap: 6px;
-  }
+  .dock-row { display: flex; align-items: center; gap: 6px; }
   .step-btn {
-    width: 38px; height: 38px; flex-shrink: 0;
-    border-radius: 11px;
-    background: rgba(255,255,255,.11);
-    color: #fff;
-    border: 1px solid rgba(255,255,255,.18);
-    font-size: 20px; font-weight: 700; line-height: 1;
-    display: flex; align-items: center; justify-content: center;
-    cursor: pointer;
-    transition: background .12s, transform .1s;
+    width: 38px; height: 38px; flex-shrink: 0; border-radius: 11px;
+    background: rgba(255,255,255,.11); color: #fff; border: 1px solid rgba(255,255,255,.18);
+    font-size: 20px; font-weight: 700; display: flex; align-items: center; justify-content: center; cursor: pointer;
   }
   .step-btn:active { background: var(--gold); color: var(--ink); transform: scale(.94); }
   .picker-trigger {
     flex: 1; min-width: 0; height: 38px;
     display: flex; align-items: center; justify-content: space-between; gap: 8px;
-    background: rgba(255,255,255,.08);
-    border: 1px solid rgba(240,180,8,.38);
-    border-radius: 11px;
-    padding: 0 10px;
-    color: #fff; cursor: pointer;
-    text-align: left;
+    background: rgba(255,255,255,.08); border: 1px solid rgba(240,180,8,.38);
+    border-radius: 11px; padding: 0 10px; color: #fff; cursor: pointer; text-align: left;
   }
-  .picker-trigger:active { background: rgba(240,180,8,.18); }
-  .picker-main {
-    display: flex; align-items: center; gap: 7px; min-width: 0;
-  }
-  .picker-count {
-    background: var(--gold); color: var(--ink);
-    font-size: 11px; font-weight: 800;
-    padding: 2px 7px; border-radius: 999px; flex-shrink: 0;
-  }
-  .picker-name {
-    font-size: 12.5px; font-weight: 800; color: #fff;
-    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-  }
-  .picker-all {
-    font-size: 11px; font-weight: 700; color: #ffe07a;
-    white-space: nowrap; flex-shrink: 0;
-    background: rgba(240,180,8,.14);
-    padding: 3px 7px; border-radius: 7px;
-  }
-  .dock-dots {
-    display: flex; align-items: center; justify-content: center; gap: 5px;
-    margin-top: 6px;
-  }
-  .dot-btn {
-    width: 6px; height: 6px; padding: 0;
-    border-radius: 999px; border: none;
-    background: rgba(255,255,255,.28);
-    cursor: pointer; transition: width .2s, background .2s;
-  }
+  .picker-main { display: flex; align-items: center; gap: 7px; min-width: 0; }
+  .picker-count { background: var(--gold); color: var(--ink); font-size: 11px; font-weight: 800; padding: 2px 7px; border-radius: 999px; flex-shrink: 0; }
+  .picker-name { font-size: 12.5px; font-weight: 800; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .picker-all { font-size: 11px; font-weight: 700; color: #ffe07a; white-space: nowrap; flex-shrink: 0; background: rgba(240,180,8,.14); padding: 3px 7px; border-radius: 7px; }
+  .dock-dots { display: flex; align-items: center; justify-content: center; gap: 6px; margin-top: 6px; }
+  .dot-btn { width: 6px; height: 6px; padding: 0; border-radius: 999px; border: none; background: rgba(255,255,255,.28); cursor: pointer; transition: width .2s, background .2s; }
   .dot-btn.on { width: 18px; background: var(--gold); }
 
-  /* Desktop quick-strip shown above dock on wider screens (fits ALL 11 concepts + Gallery cleanly on 1440px!) */
   .desktop-strip {
     display: none;
-    max-width: min(1390px, calc(100vw - 24px));
-    align-items: center; gap: 4px;
+    max-width: min(1240px, calc(100vw - 24px));
+    align-items: center; gap: 5px;
     overflow-x: auto; scrollbar-width: none;
     background: var(--bg);
     backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
     border: 1px solid var(--border);
     border-radius: 14px;
-    padding: 5px 7px;
+    padding: 5px 8px;
     pointer-events: auto;
   }
   .desktop-strip::-webkit-scrollbar { display: none; }
   .concept-btn {
-    background: rgba(255,255,255,.10);
-    color: #fff;
-    border: 1px solid rgba(255,255,255,.16);
-    border-radius: 9px;
-    padding: 6px 8.5px;
-    font-size: 11.5px; font-weight: 700;
+    background: rgba(255,255,255,.10); color: #fff; border: 1px solid rgba(255,255,255,.16);
+    border-radius: 9px; padding: 7px 11px; font-size: 12px; font-weight: 700;
     cursor: pointer; white-space: nowrap; flex-shrink: 0;
   }
   .concept-btn.on { background: var(--gold); color: var(--ink); border-color: var(--gold); }
-  @media (min-width: 1160px) {
+  @media (min-width: 960px) {
     .picker-dock { display: none; }
     .desktop-strip { display: flex; }
   }
 
-  /* Slide-Up Visual Photo Sheet (All 10 Interiors) */
   #sheet-backdrop {
     position: fixed; inset: 0; z-index: 40;
-    background: rgba(8, 13, 24, 0.56);
-    backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px);
+    background: rgba(8, 13, 24, 0.56); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px);
     opacity: 0; pointer-events: none; transition: opacity .24s;
   }
   #sheet-backdrop.open { opacity: 1; pointer-events: auto; }
   #concept-sheet {
-    position: fixed; left: 0; right: 0; bottom: 0; z-index: 41;
-    max-height: 76vh;
-    background: rgba(13, 22, 39, 0.96);
-    backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
-    border-top: 1px solid rgba(255,255,255,.18);
-    border-radius: 22px 22px 0 0;
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 41; max-height: 78vh;
+    background: rgba(13, 22, 39, 0.96); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+    border-top: 1px solid rgba(255,255,255,.18); border-radius: 22px 22px 0 0;
     padding: 10px 14px max(18px, env(safe-area-inset-bottom));
     display: flex; flex-direction: column; gap: 10px;
-    transform: translateY(105%);
-    transition: transform .28s cubic-bezier(.22,1,.36,1);
+    transform: translateY(105%); transition: transform .28s cubic-bezier(.22,1,.36,1);
     box-shadow: 0 -16px 48px rgba(0,0,0,.55);
   }
   #concept-sheet.open { transform: translateY(0); }
-  .sheet-grab {
-    width: 40px; height: 4px; border-radius: 99px;
-    background: rgba(255,255,255,.28); margin: 0 auto;
-  }
-  .sheet-head {
-    display: flex; align-items: center; justify-content: space-between;
-  }
+  .sheet-grab { width: 40px; height: 4px; border-radius: 99px; background: rgba(255,255,255,.28); margin: 0 auto; }
+  .sheet-head { display: flex; align-items: center; justify-content: space-between; }
   .sheet-head strong { font-size: 15px; color: #fff; }
   .sheet-head span { font-size: 12px; color: #b7c6dd; display: block; }
-  .sheet-close {
-    width: 32px; height: 32px; border-radius: 99px;
-    background: rgba(255,255,255,.12); color: #fff; border: none;
-    font-size: 16px; font-weight: 700; cursor: pointer;
-  }
-  .sheet-grid {
-    overflow-y: auto; -webkit-overflow-scrolling: touch;
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 10px; padding-bottom: 8px;
-  }
+  .sheet-close { width: 32px; height: 32px; border-radius: 99px; background: rgba(255,255,255,.12); color: #fff; border: none; font-size: 16px; font-weight: 700; cursor: pointer; }
+  .sheet-grid { overflow-y: auto; -webkit-overflow-scrolling: touch; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; padding-bottom: 8px; }
   @media (min-width: 680px) {
     #concept-sheet { max-width: 780px; margin: 0 auto; }
     .sheet-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   }
   .sheet-card {
-    background: rgba(255,255,255,.06);
-    border: 1.5px solid rgba(255,255,255,.14);
-    border-radius: 13px; overflow: hidden;
-    padding: 0; text-align: left; color: #fff; cursor: pointer;
+    background: rgba(255,255,255,.06); border: 1.5px solid rgba(255,255,255,.14);
+    border-radius: 13px; overflow: hidden; padding: 0; text-align: left; color: #fff; cursor: pointer;
     display: flex; flex-direction: column;
-    transition: transform .12s, border-color .15s;
   }
-  .sheet-card:active { transform: scale(.97); }
   .sheet-card.on { border-color: var(--gold); box-shadow: 0 0 0 2px rgba(240,180,8,.30); }
-  .sheet-card img {
-    width: 100%; aspect-ratio: 16 / 10; object-fit: cover; display: block;
-    background: #10192b;
-  }
+  .sheet-card img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; display: block; background: #10192b; }
   .sheet-cap { padding: 7px 8px 8px; }
   .sheet-cap b { display: block; font-size: 12px; color: #fff; line-height: 1.25; }
   .sheet-cap small { display: block; font-size: 10.5px; color: #b9c8df; margin-top: 2px; line-height: 1.25; }
   .sheet-card.on .sheet-cap b { color: #ffe07a; }
 
   .walk-wrap {
-    position: fixed;
-    right: 10px;
+    position: fixed; right: 10px;
     bottom: calc(max(10px, env(safe-area-inset-bottom)) + 78px);
     display: flex; flex-direction: column; align-items: flex-end; gap: 6px;
     pointer-events: none; z-index: 20;
   }
   .walk-toggle {
-    pointer-events: auto;
-    display: inline-flex; align-items: center; gap: 5px;
+    pointer-events: auto; display: inline-flex; align-items: center; gap: 5px;
     background: var(--bg); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
     border: 1px solid var(--border); border-radius: 11px;
     padding: 7px 11px; color: #eef4fc; font-size: 11.5px; font-weight: 700; cursor: pointer;
   }
   .walk-toggle.open { background: var(--gold); color: var(--ink); border-color: var(--gold); }
-  .walk-pad {
-    display: none;
-    grid-template-columns: repeat(3, 38px);
-    grid-template-rows: repeat(2, 38px);
-    gap: 5px;
-    pointer-events: auto;
-  }
+  .walk-pad { display: none; grid-template-columns: repeat(3, 38px); grid-template-rows: repeat(2, 38px); gap: 5px; pointer-events: auto; }
   .walk-pad.open { display: grid; }
-  @media (min-width: 1160px) {
+  @media (min-width: 960px) {
     .walk-toggle { display: none; }
     .walk-pad { display: grid; }
   }
   .walk-btn {
-    width: 38px; height: 38px;
-    border-radius: 10px;
-    background: var(--bg);
+    width: 38px; height: 38px; border-radius: 10px; background: var(--bg);
     backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
-    border: 1px solid var(--border);
-    color: #fff; font-size: 15px; font-weight: 800;
-    display: flex; align-items: center; justify-content: center;
-    cursor: pointer; touch-action: none;
+    border: 1px solid var(--border); color: #fff; font-size: 15px; font-weight: 800;
+    display: flex; align-items: center; justify-content: center; cursor: pointer; touch-action: none;
   }
   .walk-btn:active, .walk-btn.held { background: var(--gold); color: var(--ink); border-color: var(--gold); }
   .walk-pad .empty { visibility: hidden; pointer-events: none; }
 
   .hint-chip {
-    position: fixed;
-    left: 10px;
+    position: fixed; left: 10px;
     bottom: calc(max(10px, env(safe-area-inset-bottom)) + 78px);
     max-width: calc(100vw - 160px);
-    background: rgba(14,21,34,.78);
-    border: 1px solid rgba(255,255,255,.14);
-    border-radius: 11px;
-    padding: 6px 9px;
-    font-size: 11px; line-height: 1.3; color: #dbe5f2;
-    pointer-events: none; z-index: 18;
-    transition: opacity .35s;
+    background: rgba(14,21,34,.78); border: 1px solid rgba(255,255,255,.14);
+    border-radius: 11px; padding: 6px 9px; font-size: 11px; line-height: 1.3; color: #dbe5f2;
+    pointer-events: none; z-index: 18; transition: opacity .35s;
   }
   .hint-chip.fade { opacity: 0; }
-  /* Concept 10 live Smart-Furniture Transform control (bottom-left, zero overlap with walk-pad or dock!) */
   #smart-bar {
-    position: fixed;
-    left: 10px;
+    position: fixed; left: 10px;
     bottom: calc(max(10px, env(safe-area-inset-bottom)) + 78px);
     max-width: calc(100vw - 156px);
-    display: none;
-    pointer-events: auto;
-    z-index: 21;
+    display: none; pointer-events: auto; z-index: 21;
   }
   #smart-bar.show { display: flex; }
   .smart-btn {
     background: linear-gradient(135deg, #153e8c 0%, #1d4fb0 100%);
-    color: #ffe37a;
-    border: 1.5px solid rgba(242, 193, 46, 0.85);
-    border-radius: 11px;
-    padding: 8px 11px;
-    font-size: 11.5px; font-weight: 800;
-    cursor: pointer;
-    box-shadow: 0 6px 18px rgba(10, 22, 48, 0.45);
-    white-space: nowrap;
-    overflow: hidden; text-overflow: ellipsis;
+    color: #ffe37a; border: 1.5px solid rgba(242, 193, 46, 0.85);
+    border-radius: 11px; padding: 8px 11px; font-size: 11.5px; font-weight: 800;
+    cursor: pointer; box-shadow: 0 6px 18px rgba(10, 22, 48, 0.45);
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
   }
-  .smart-btn:active { transform: scale(.96); }
   @media (max-width: 520px) {
     .pill { padding: 6px 8px; font-size: 11.2px; border-radius: 9px; }
-    .concept-btn { padding: 7px 9px; font-size: 11.5px; }
-    .concept-strip { gap: 4px; padding: 5px 6px; }
     .long-lbl { display: none; }
   }
   @media (min-width: 521px) {
     .short-lbl { display: none; }
   }
 
-  /* Loading overlay */
   #loader {
     position: fixed; inset: 0; z-index: 50;
-    background: linear-gradient(155deg, #0d1d3a 0%, #193566 100%);
+    background: linear-gradient(155deg, #0d1626 0%, #16233a 100%);
     display: flex; flex-direction: column; align-items: center; justify-content: center;
-    gap: 14px; padding: 24px; text-align: center;
-    transition: opacity .35s;
+    gap: 14px; padding: 24px; text-align: center; transition: opacity .35s;
   }
   #loader.done { opacity: 0; pointer-events: none; }
   .bar-wrap { width: min(280px, 76vw); height: 8px; background: rgba(255,255,255,.16); border-radius: 999px; overflow: hidden; }
@@ -357,9 +257,9 @@
 <body>
 
 <div id="loader">
-  <div class="loader-title">Loading Mark's 3D Clubhouse…</div>
+  <div class="loader-title">Loading Mark's Cedar &amp; Black Pavilion…</div>
   <div class="bar-wrap"><div class="bar-fill" id="bar"></div></div>
-  <div class="loader-sub" id="loader-sub">Preparing all 11 interiors, stream &amp; garden</div>
+  <div class="loader-sub" id="loader-sub">Preparing cantilevered EPDM roof, 3-panel bi-folds, recessed clock &amp; 5 interiors</div>
 </div>
 
 <div id="stage"></div>
@@ -368,21 +268,22 @@
 <div class="top-hud">
   <div class="row">
     <a class="pill" href="../">← Hub</a>
+    <button class="pill" id="btn-bifold" onclick="toggleBiFold()">◫ Bi-Folds: Open</button>
     <button class="pill" id="btn-roof" onclick="toggleRoof()">Roof: ON</button>
     <button class="pill" id="btn-dusk" onclick="toggleDusk()">☾ Dusk</button>
     <button class="pill" id="btn-dims" onclick="toggleDims()">Dims</button>
-    <a class="pill ar" rel="ar" href="../ar/marks_clubhouse_ar.usdz">1:1 AR</a>
+    <a class="pill ar" rel="ar" href="../ar/marks_final_plan_ar.usdz">1:1 AR</a>
   </div>
   <div class="row">
     <button class="pill" id="v-aerial" onclick="flyTo('aerial')"><span class="long-lbl">Garden &amp; Stream</span><span class="short-lbl">Garden</span></button>
-    <button class="pill on" id="v-door" onclick="flyTo('door')"><span class="long-lbl">Doorway</span><span class="short-lbl">Door</span></button>
-    <button class="pill" id="v-inside" onclick="flyTo('inside')"><span class="long-lbl">Fly Inside Hut</span><span class="short-lbl">Inside</span></button>
+    <button class="pill on" id="v-front" onclick="flyTo('front')"><span class="long-lbl">Bi-Folds &amp; Clock</span><span class="short-lbl">Front</span></button>
+    <button class="pill" id="v-inside" onclick="flyTo('inside')"><span class="long-lbl">Fly Inside</span><span class="short-lbl">Inside</span></button>
+    <button class="pill" id="v-slope" onclick="flyTo('slope')"><span class="long-lbl">Roof Slope</span><span class="short-lbl">Slope</span></button>
     <button class="pill" id="v-dollhouse" onclick="flyTo('dollhouse')"><span class="long-lbl">Dollhouse (Roof Off)</span><span class="short-lbl">Roof Off</span></button>
-    <button class="pill" id="v-hatch" onclick="flyTo('hatch')"><span class="long-lbl">Serving Hatch</span><span class="short-lbl">Hatch</span></button>
   </div>
 </div>
 
-<div class="hint-chip" id="hint">1 finger: orbit · Swipe bar below or tap All 11 to switch interiors</div>
+<div class="hint-chip" id="hint">1 finger: orbit · Tap Bi-Folds to open/close · Switch 5 black-floor interiors below</div>
 
 <div id="smart-bar">
   <button class="smart-btn" id="btn-smart" onclick="cycleSmartMode()">⚙ Yacht Bar &amp; Cooler ↻</button>
@@ -403,30 +304,24 @@
 <div class="bottom-hud">
   <div class="picker-dock" id="picker-dock">
     <div class="dock-row">
-      <button class="step-btn" id="btn-prev" onclick="stepInterior(-1)" aria-label="Previous interior">‹</button>
-      <button class="picker-trigger" id="picker-trigger" onclick="openConceptSheet()" aria-label="Choose from all 11 interiors">
+      <button class="step-btn" onclick="stepInterior(-1)" aria-label="Previous interior">‹</button>
+      <button class="picker-trigger" onclick="openConceptSheet()" aria-label="Choose from all 5 interiors">
         <span class="picker-main">
-          <span class="picker-count" id="picker-count">1 / 11</span>
-          <span class="picker-name" id="picker-name">Le Café Ricard</span>
+          <span class="picker-count" id="picker-count">1 / 5</span>
+          <span class="picker-name" id="picker-name">★ La Maison Ricard</span>
         </span>
-        <span class="picker-all">All 11 ▴</span>
+        <span class="picker-all">All 5 ▴</span>
       </button>
-      <button class="step-btn" id="btn-next" onclick="stepInterior(1)" aria-label="Next interior">›</button>
+      <button class="step-btn" onclick="stepInterior(1)" aria-label="Next interior">›</button>
     </div>
     <div class="dock-dots" id="dock-dots"></div>
   </div>
   <div class="desktop-strip" id="concept-strip">
-    <button class="concept-btn on" id="c-01" onclick="setInterior('01_Cafe_Ricard', this)">1. Café Ricard</button>
-    <button class="concept-btn" id="c-02" onclick="setInterior('02_Atelier_Bar', this)">2. Atelier Bar</button>
-    <button class="concept-btn" id="c-03" onclick="setInterior('03_Salon_Provence', this)">3. Salon Plinth</button>
-    <button class="concept-btn" id="c-04" onclick="setInterior('04_Bistrot_Terrasse', this)">4. Serving Hatch</button>
-    <button class="concept-btn" id="c-05" onclick="setInterior('05_Gare_de_Provence', this)">5. Gare</button>
-    <button class="concept-btn" id="c-06" onclick="setInterior('06_Cave_Provencale', this)">6. La Cave</button>
-    <button class="concept-btn" id="c-07" onclick="setInterior('07_Club_Boulistes', this)">7. Boulistes</button>
-    <button class="concept-btn" id="c-08" onclick="setInterior('08_Cabane_Cassis', this)">8. Cassis</button>
-    <button class="concept-btn" id="c-09" onclick="setInterior('09_Atelier_Hiver', this)">9. Stove Den</button>
-    <button class="concept-btn" id="c-10" onclick="setInterior('10_Maison_Ricard', this)">★ 10. Ricard Yacht</button>
-    <button class="concept-btn" id="c-11" onclick="setInterior('11_Lagun_L_Clubhouse', this)">★ 11. Lagun L-Lounge</button>
+    <button class="concept-btn on" id="c-01" onclick="setInterior('01_Ricard_Yacht', this)">1. ★ Ricard Yacht</button>
+    <button class="concept-btn" id="c-02" onclick="setInterior('02_Lagun_Lounge', this)">2. ★ Lagun L-Lounge</button>
+    <button class="concept-btn" id="c-03" onclick="setInterior('03_Atelier_Bar', this)">3. Atelier Zinc Bar</button>
+    <button class="concept-btn" id="c-04" onclick="setInterior('04_Club_Boulistes', this)">4. Club Boulistes</button>
+    <button class="concept-btn" id="c-05" onclick="setInterior('05_Atelier_Hiver', this)">5. Atelier d'Hiver</button>
     <button class="concept-btn" onclick="openConceptSheet()" style="border-color:var(--gold);color:#ffe07a;">Gallery ⊞</button>
   </div>
 </div>
@@ -436,8 +331,8 @@
   <div class="sheet-grab"></div>
   <div class="sheet-head">
     <div>
-      <strong>Choose Interior Design (11)</strong>
-      <span>Tap any clubhouse concept to switch live in 3D</span>
+      <strong>Mark's Pavilion — 5 Updated Interiors</strong>
+      <span>All built on the 4K matte-black oak floor inside the extended windowless cedar shell</span>
     </div>
     <button class="sheet-close" onclick="closeConceptSheet()" aria-label="Close">✕</button>
   </div>
@@ -457,33 +352,23 @@ const loaderSub = document.getElementById('loader-sub');
 const toastEl = document.getElementById('concept-toast');
 let toastTimer = null;
 
-function dismissHint() {
-  document.getElementById('hint')?.classList.add('fade');
-}
-
+function dismissHint() { document.getElementById('hint')?.classList.add('fade'); }
 function showToast(msg) {
   toastEl.textContent = msg;
   toastEl.classList.add('show');
   clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2400);
+  toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2600);
 }
 
 const CONCEPTS = [
-  { id: '01', key: '01_Cafe_Ricard',      name: 'Le Café Ricard',        tag: 'Herringbone Oak · Glass Fridge',     thumb: '../images/cycles/01_cafe_ricard_doorway.jpg?v=11' },
-  { id: '02', key: '02_Atelier_Bar',      name: 'L\'Atelier Bar',        tag: 'Brushed Zinc Bar · Bistro Tiles',    thumb: '../images/cycles/02_atelier_bar_doorway.jpg?v=11' },
-  { id: '03', key: '03_Salon_Provence',   name: 'Salon de Provence',     tag: 'Limestone Tiles · Plinth Clock',     thumb: '../images/cycles/03_salon_provence_doorway.jpg?v=11' },
-  { id: '04', key: '04_Bistrot_Terrasse', name: 'Le Comptoir Ouvert',    tag: 'Serving Hatch · Bistro Tiles',       thumb: '../images/cycles/04_bistrot_terrasse_doorway.jpg?v=11' },
-  { id: '05', key: '05_Gare_de_Provence', name: 'La Gare de Provence',   tag: 'Terrazzo · Station Gantry Clock',    thumb: '../images/cycles/05_gare_de_provence_doorway.jpg?v=11' },
-  { id: '06', key: '06_Cave_Provencale',  name: 'La Cave à Pastis',      tag: '4K Terracotta · Wine Cellar',        thumb: '../images/cycles/06_cave_provencale_doorway.jpg?v=11' },
-  { id: '07', key: '07_Club_Boulistes',   name: 'Le Club des Boulistes', tag: 'Dark Herringbone · Trophies',        thumb: '../images/cycles/07_club_boulistes_doorway.jpg?v=11' },
-  { id: '08', key: '08_Cabane_Cassis',    name: 'La Cabane de Cassis',   tag: 'Coastal Oak · Terrazzo · L-Lounge',  thumb: '../images/cycles/08_cabane_cassis_doorway.jpg?v=11' },
-  { id: '09', key: '09_Atelier_Hiver',    name: 'L\'Atelier d\'Hiver',   tag: 'Cabin Planks · Live Wood Stove',     thumb: '../images/cycles/09_atelier_hiver_doorway.jpg?v=11' },
-  { id: '10', key: '10_Maison_Ricard',     name: '★ Ricard Yacht',        tag: 'Herringbone · Wall Bar · Lift Cooler', thumb: '../images/cycles/10_maison_ricard_doorway.jpg?v=11' },
-  { id: '11', key: '11_Lagun_L_Clubhouse', name: '★ Le Salon Lagun',      tag: '5-Seat L-Lounge · Bolted Lagun 360°', thumb: '../images/cycles/11_lagun_l_clubhouse_doorway.jpg?v=11' },
+  { id: '01', key: '01_Ricard_Yacht',   name: '★ La Maison Ricard',    tag: 'Black Oak Floor · Wall Bar · Hobbit Stove',  thumb: '../images/final_plan/final_01_ricard_yacht_interior.jpg?v=12' },
+  { id: '02', key: '02_Lagun_Lounge',   name: '★ Le Salon Lagun',      tag: 'Black Oak Floor · 5-Seat L · Lagun 360°',    thumb: '../images/final_plan/final_02_lagun_lounge_interior.jpg?v=12' },
+  { id: '03', key: '03_Atelier_Bar',    name: 'L\'Atelier Zinc Bar',   tag: 'Black Oak Floor · Parisian Zinc · Stools',   thumb: '../images/final_plan/final_03_atelier_bar_interior.jpg?v=12' },
+  { id: '04', key: '04_Club_Boulistes', name: 'Le Club des Boulistes', tag: 'Black Oak Floor · Heritage Green · Leather', thumb: '../images/final_plan/final_04_club_boulistes_interior.jpg?v=12' },
+  { id: '05', key: '05_Atelier_Hiver',  name: 'L\'Atelier d\'Hiver',   tag: 'Black Oak Floor · Stone Wine Cellar · Fire', thumb: '../images/final_plan/final_05_atelier_hiver_interior.jpg?v=12' },
 ];
 const CONCEPT_BY_KEY = Object.fromEntries(CONCEPTS.map((c, i) => [c.key, { ...c, idx: i }]));
 
-// Populate mobile 10-dot pager & visual thumbnail bottom-sheet grid
 const dotsEl = document.getElementById('dock-dots');
 const sheetGridEl = document.getElementById('sheet-grid');
 CONCEPTS.forEach((c, idx) => {
@@ -498,30 +383,18 @@ CONCEPTS.forEach((c, idx) => {
   card.className = 'sheet-card' + (idx === 0 ? ' on' : '');
   card.id = 'sc-' + c.id;
   card.innerHTML = `<img src="${c.thumb}" loading="lazy" alt="${c.name}" /><div class="sheet-cap"><b>${idx + 1}. ${c.name}</b><small>${c.tag}</small></div>`;
-  card.onclick = () => {
-    window.setInterior(c.key, document.getElementById('c-' + c.id));
-    window.closeConceptSheet();
-  };
+  card.onclick = () => { window.setInterior(c.key, document.getElementById('c-' + c.id)); window.closeConceptSheet(); };
   sheetGridEl.appendChild(card);
 });
 
-window.openConceptSheet = () => {
-  dismissHint();
-  document.getElementById('sheet-backdrop').classList.add('open');
-  document.getElementById('concept-sheet').classList.add('open');
-};
-window.closeConceptSheet = () => {
-  document.getElementById('sheet-backdrop').classList.remove('open');
-  document.getElementById('concept-sheet').classList.remove('open');
-};
+window.openConceptSheet = () => { dismissHint(); document.getElementById('sheet-backdrop').classList.add('open'); document.getElementById('concept-sheet').classList.add('open'); };
+window.closeConceptSheet = () => { document.getElementById('sheet-backdrop').classList.remove('open'); document.getElementById('concept-sheet').classList.remove('open'); };
 window.stepInterior = (delta) => {
   const cur = CONCEPT_BY_KEY[activeInterior]?.idx ?? 0;
-  const nextIdx = (cur + delta + CONCEPTS.length) % CONCEPTS.length;
-  const c = CONCEPTS[nextIdx];
+  const c = CONCEPTS[(cur + delta + CONCEPTS.length) % CONCEPTS.length];
   window.setInterior(c.key, document.getElementById('c-' + c.id));
 };
 
-// Natural left/right swipe on the bottom dock to flip interiors (and swipe up to open the photo gallery!)
 (() => {
   const dock = document.getElementById('picker-dock');
   let sx = 0, sy = 0, swiping = false;
@@ -530,25 +403,16 @@ window.stepInterior = (delta) => {
     if (!swiping) return;
     swiping = false;
     const dx = e.clientX - sx, dy = e.clientY - sy;
-    if (Math.abs(dx) > 36 && Math.abs(dx) > Math.abs(dy)) {
-      window.stepInterior(dx < 0 ? 1 : -1);
-    } else if (dy < -36 && Math.abs(dy) > Math.abs(dx)) {
-      window.openConceptSheet();
-    }
+    if (Math.abs(dx) > 36 && Math.abs(dx) > Math.abs(dy)) window.stepInterior(dx < 0 ? 1 : -1);
+    else if (dy < -36 && Math.abs(dy) > Math.abs(dx)) window.openConceptSheet();
   });
-  const sheet = document.getElementById('concept-sheet');
-  let shY = 0;
-  sheet.addEventListener('touchstart', (e) => { shY = e.touches[0].clientY; }, { passive: true });
-  sheet.addEventListener('touchend', (e) => {
-    if (e.changedTouches[0].clientY - shY > 70 && sheetGridEl.scrollTop <= 0) window.closeConceptSheet();
-  }, { passive: true });
 })();
 
 const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
 renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
 renderer.setSize(window.innerWidth, window.innerHeight);
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
-renderer.toneMappingExposure = 1.06;
+renderer.toneMappingExposure = 1.08;
 renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 stage.appendChild(renderer.domElement);
@@ -558,147 +422,82 @@ scene.background = new THREE.Color(0xc2d8ea);
 scene.fog = new THREE.Fog(0xd4e2ec, 24, 68);
 
 const pmrem = new THREE.PMREMGenerator(renderer);
-const fallbackEnv = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
-scene.environment = fallbackEnv;
-scene.environmentIntensity = 0.62;
+scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+scene.environmentIntensity = 0.65;
 
-let daySkyTex = null, dayEnvTex = null;
-let duskSkyTex = null, duskEnvTex = null;
-let isDusk = false;
-
+let daySkyTex = null, dayEnvTex = null, duskSkyTex = null, duskEnvTex = null, isDusk = false;
 const texLoader = new THREE.TextureLoader();
-texLoader.load('./sunny_garden_sky.jpg?v=5', (skyTex) => {
-  skyTex.mapping = THREE.EquirectangularReflectionMapping;
-  skyTex.colorSpace = THREE.SRGBColorSpace;
-  daySkyTex = skyTex;
-  dayEnvTex = pmrem.fromEquirectangular(skyTex).texture;
-  if (!isDusk) applyLightingMode();
-});
-texLoader.load('./dusk_garden_sky.jpg?v=5', (skyTex) => {
-  skyTex.mapping = THREE.EquirectangularReflectionMapping;
-  skyTex.colorSpace = THREE.SRGBColorSpace;
-  duskSkyTex = skyTex;
-  duskEnvTex = pmrem.fromEquirectangular(skyTex).texture;
-  if (isDusk) applyLightingMode();
-});
+texLoader.load('./sunny_garden_sky.jpg?v=5', (t) => { t.mapping = THREE.EquirectangularReflectionMapping; t.colorSpace = THREE.SRGBColorSpace; daySkyTex = t; dayEnvTex = pmrem.fromEquirectangular(t).texture; if (!isDusk) applyLightingMode(); });
+texLoader.load('./dusk_garden_sky.jpg?v=5', (t) => { t.mapping = THREE.EquirectangularReflectionMapping; t.colorSpace = THREE.SRGBColorSpace; duskSkyTex = t; duskEnvTex = pmrem.fromEquirectangular(t).texture; if (isDusk) applyLightingMode(); });
 
 const camera = new THREE.PerspectiveCamera(52, window.innerWidth / window.innerHeight, 0.08, 120);
-
 const controls = new OrbitControls(camera, renderer.domElement);
-controls.enableDamping = true;
-controls.dampingFactor = 0.08;
-controls.enablePan = true;
-controls.screenSpacePanning = true;
-controls.rotateSpeed = 0.72;
-controls.zoomSpeed = 1.05;
-controls.panSpeed = 0.85;
-controls.minDistance = 0.22;
-controls.maxDistance = 26.0;
-controls.maxPolarAngle = Math.PI * 0.495;
+controls.enableDamping = true; controls.dampingFactor = 0.08;
+controls.enablePan = true; controls.screenSpacePanning = true;
+controls.rotateSpeed = 0.72; controls.zoomSpeed = 1.05; controls.panSpeed = 0.85;
+controls.minDistance = 0.22; controls.maxDistance = 26.0; controls.maxPolarAngle = Math.PI * 0.495;
 
-// Lights (dynamically tuned for Day vs Dusk!)
-const hemi = new THREE.HemisphereLight(0xf2f7ff, 0x7b6b52, 0.85);
+const hemi = new THREE.HemisphereLight(0xf2f7ff, 0x7b6b52, 0.88);
 scene.add(hemi);
-
-const sun = new THREE.DirectionalLight(0xfff1d6, 2.3);
+const sun = new THREE.DirectionalLight(0xfff1d6, 2.35);
 sun.position.set(14, 15, 11);
-sun.castShadow = true;
-sun.shadow.mapSize.set(2048, 2048);
-sun.shadow.camera.near = 2;
-sun.shadow.camera.far = 42;
-sun.shadow.camera.left = -12;
-sun.shadow.camera.right = 12;
-sun.shadow.camera.top = 12;
-sun.shadow.camera.bottom = -12;
+sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048);
+sun.shadow.camera.near = 2; sun.shadow.camera.far = 42;
+sun.shadow.camera.left = -12; sun.shadow.camera.right = 12; sun.shadow.camera.top = 12; sun.shadow.camera.bottom = -12;
 sun.shadow.bias = -0.0004;
 scene.add(sun);
 
-const hutLight = new THREE.PointLight(0xffdca6, 2.5, 7.5, 1.4);
-hutLight.position.set(4.85, 2.15, 2.55);
+const hutLight = new THREE.PointLight(0xffdca6, 3.0, 8.0, 1.4);
+hutLight.position.set(4.72, 2.22, 2.84);
 scene.add(hutLight);
-
-const clockGlow = new THREE.PointLight(0xffe7ba, 1.4, 5.5, 1.5);
-clockGlow.position.set(4.65, 1.65, 2.25);
+// Exterior warm glow cast forward from Mark's recessed 1.32 m front-right clock onto the black decking!
+const clockGlow = new THREE.PointLight(0xffe7ba, 1.5, 6.5, 1.5);
+clockGlow.position.set(5.54, 1.56, 4.42);
 scene.add(clockGlow);
-
-const festoonLight = new THREE.PointLight(0xffbe5e, 0.4, 11.0, 1.5);
-festoonLight.position.set(4.60, 2.45, 5.20);
+const festoonLight = new THREE.PointLight(0xffbe5e, 0.5, 11.0, 1.5);
+festoonLight.position.set(4.60, 2.60, 5.20);
 scene.add(festoonLight);
-
-const stoveLight = new THREE.PointLight(0xff6b24, 0.0, 4.5, 1.6);
-stoveLight.position.set(5.78, 0.78, 2.52);
+const stoveLight = new THREE.PointLight(0xff6b24, 3.0, 4.5, 1.6);
+stoveLight.position.set(5.76, 0.78, 2.62);
 scene.add(stoveLight);
 
 function applyLightingMode() {
   if (isDusk) {
-    if (duskSkyTex) {
-      scene.background = duskSkyTex;
-      scene.backgroundBlurriness = 0.04;
-      scene.backgroundIntensity = 0.58;
-      scene.environment = duskEnvTex;
-    } else {
-      scene.background = new THREE.Color(0x162238);
-    }
+    if (duskSkyTex) { scene.background = duskSkyTex; scene.backgroundBlurriness = 0.04; scene.backgroundIntensity = 0.58; scene.environment = duskEnvTex; }
+    else scene.background = new THREE.Color(0x162238);
     scene.fog.color.setHex(0x1a263b);
     scene.environmentIntensity = 0.36;
-    hemi.color.setHex(0x526b9c);
-    hemi.groundColor.setHex(0x28211b);
-    hemi.intensity = 0.42;
-    sun.intensity = 0.25;
-    sun.color.setHex(0x9fb8e8);
-    hutLight.intensity = 4.6;
-    clockGlow.intensity = 2.6;
-    festoonLight.intensity = 3.8;
-    renderer.toneMappingExposure = 1.12;
+    hemi.color.setHex(0x526b9c); hemi.groundColor.setHex(0x28211b); hemi.intensity = 0.44;
+    sun.intensity = 0.24; sun.color.setHex(0x9fb8e8);
+    hutLight.intensity = 5.2; clockGlow.intensity = 4.2; festoonLight.intensity = 4.2;
+    renderer.toneMappingExposure = 1.15;
   } else {
-    if (daySkyTex) {
-      scene.background = daySkyTex;
-      scene.backgroundBlurriness = 0.03;
-      scene.backgroundIntensity = 0.92;
-      scene.environment = dayEnvTex;
-    } else {
-      scene.background = new THREE.Color(0xc2d8ea);
-    }
+    if (daySkyTex) { scene.background = daySkyTex; scene.backgroundBlurriness = 0.03; scene.backgroundIntensity = 0.92; scene.environment = dayEnvTex; }
+    else scene.background = new THREE.Color(0xc2d8ea);
     scene.fog.color.setHex(0xd4e2ec);
-    scene.environmentIntensity = 0.76;
-    hemi.color.setHex(0xf2f7ff);
-    hemi.groundColor.setHex(0x7b6b52);
-    hemi.intensity = 0.85;
-    sun.intensity = 2.3;
-    sun.color.setHex(0xfff1d6);
-    hutLight.intensity = 2.5;
-    clockGlow.intensity = 1.4;
-    festoonLight.intensity = 0.4;
-    renderer.toneMappingExposure = 1.06;
+    scene.environmentIntensity = 0.78;
+    hemi.color.setHex(0xf2f7ff); hemi.groundColor.setHex(0x7b6b52); hemi.intensity = 0.88;
+    sun.intensity = 2.35; sun.color.setHex(0xfff1d6);
+    hutLight.intensity = 3.0; clockGlow.intensity = 1.5; festoonLight.intensity = 0.5;
+    renderer.toneMappingExposure = 1.08;
   }
   const btn = document.getElementById('btn-dusk');
-  if (btn) {
-    btn.textContent = isDusk ? '☀ Day' : '☾ Dusk';
-    btn.classList.toggle('dusk-on', isDusk);
-  }
+  if (btn) { btn.textContent = isDusk ? '☀ Day' : '☾ Dusk'; btn.classList.toggle('dusk-on', isDusk); }
 }
+window.toggleDusk = () => { dismissHint(); isDusk = !isDusk; applyLightingMode(); };
 
-window.toggleDusk = () => {
-  dismissHint();
-  isDusk = !isDusk;
-  applyLightingMode();
-};
+function isPortraitPhone() { return window.innerWidth / Math.max(1, window.innerHeight) < 0.78; }
 
-function isPortraitPhone() {
-  return window.innerWidth / Math.max(1, window.innerHeight) < 0.78;
-}
-
-// Camera Presets (Three.js Y-up: X = plan x, Y = height, Z = plan y)
 function getView(name) {
   const port = isPortraitPhone();
   const base = {
-    aerial:    { pos: port ? [-0.35, 6.25, 16.5] : [0.35, 5.8, 15.6],  tgt: port ? [4.10, 0.80, 5.85] : [4.65, 0.80, 6.2], fov: port ? 56 : 48, roof: true },
-    door:      { pos: [5.52, 1.54, 5.30], tgt: [4.72, 1.24, 2.20], fov: port ? 58 : 50, roof: true },
-    inside:    { pos: port ? [5.46, 1.42, 3.96] : [5.42, 1.42, 3.82], tgt: [4.60, 1.24, 2.08], fov: port ? 74 : 62, roof: true },
-    dollhouse: { pos: [5.55, 5.15, 5.55], tgt: [4.85, 0.90, 2.45], fov: port ? 54 : 48, roof: false },
-    hatch:     { pos: [2.78, 1.46, 5.35], tgt: [4.38, 1.15, 2.75], fov: port ? 54 : 48, roof: true },
+    aerial:    { pos: port ? [-0.35, 6.20, 16.5] : [0.40, 5.50, 15.8], tgt: port ? [4.20, 0.85, 5.80] : [4.65, 0.90, 6.20], fov: port ? 56 : 48, roof: true },
+    front:     { pos: port ? [4.15, 1.56, 8.85]  : [3.95, 1.52, 7.65], tgt: [4.60, 1.44, 3.68], fov: port ? 56 : 48, roof: true },
+    inside:    { pos: port ? [3.62, 1.44, 3.92]  : [3.60, 1.44, 3.80], tgt: [5.05, 1.24, 2.24], fov: port ? 74 : 62, roof: true },
+    slope:     { pos: port ? [1.00, 2.65, 8.85]  : [1.30, 2.45, 7.95], tgt: [4.65, 1.72, 3.20], fov: port ? 56 : 48, roof: true },
+    dollhouse: { pos: [4.35, 5.10, 6.05], tgt: [4.65, 0.92, 2.75], fov: port ? 56 : 48, roof: false },
   };
-  return base[name];
+  return base[name] || base.front;
 }
 
 window.toggleWalkPad = () => {
@@ -711,153 +510,126 @@ window.toggleWalkPad = () => {
   btn.textContent = open ? '✕ Walk' : '⌖ Walk';
 };
 
-let roofGroup = null;
-let roofVisible = true;
-let dimsVisible = false;
-let activeInterior = '01_Cafe_Ricard';
+let roofGroup = null, roofVisible = true, dimsVisible = false;
+let activeInterior = '01_Ricard_Yacht';
 const iterGroups = {};
-const hatchWindowObjs = [];
 
-// Live Tiny-Home & Yacht Smart-Furniture Animation state for BOTH Concept 10 & Concept 11!
-let it10CoolerLid = null, it10Bed = null, it10Leaf = null, it10BarFlap = null;
-let it10BedBaseZ = 0;
-const it10LeafProps = [], it10FlapProps = [];
-let smart10Idx = 0;
-const SMART10_MODES = [
-  { label: '⚙ Yacht Bar & Cooler ↻', toast: 'Yacht Bar Mode · Lift-Top Cooler & Wall Bar Open (+100 mm Clear)', coolerX: 0.78, flapX: 0.0,  leafX: 0.0,   bedOff: 0.0 },
-  { label: '🛏️ 2.0m Guest Bed ↻',     toast: 'Guest Bed Mode · Cooler & Bars Folded Flat, Full Slat Bed Extended', coolerX: 0.0,  flapX: 1.52, leafX: -1.50, bedOff: -0.54 },
-  { label: '✨ Open Match Floor ↻',   toast: 'Open Match Floor · Wall Bar, Table & Cooler Folded Flush',          coolerX: 0.0,  flapX: 1.52, leafX: -1.50, bedOff: 0.0 },
-];
-const anim10 = { curCooler: 0.78, tgtCooler: 0.78, curFlap: 0.0, tgtFlap: 0.0, curLeaf: 0.0, tgtLeaf: 0.0, curBed: 0.0, tgtBed: 0.0 };
+// Live 3-Panel Black Concertina Bi-Fold Door Animation!
+let bfH1 = null, bfH2 = null, bfH3 = null;
+let bfOpen1 = 0, bfOpen2 = 0, bfOpen3 = 0;
+let biFoldOpen = true;
+const bfAnim = { cur: 1.0, tgt: 1.0 };
 
-let it11CoolerLid = null, it11Bed = null, it11LagArm = null, it11LagTop = null;
-let it11BedBaseZ = 0;
-let smart11Idx = 0;
-const SMART11_MODES = [
-  { label: '🍽️ Lagun: L-Dining ↻',   toast: 'Lagun L-Dining · Bolted Swivel Arm Centered in L-Lounge, Ice Well Open',      armY: 0.26,  topY: -0.26, coolerX: 0.88, bedOff: 0.0 },
-  { label: '🥂 Lagun: Doorway Bar ↻', toast: 'Lagun Doorway Bar · Arm Swiveled Toward Open French Doors for Serving',       armY: 0.78,  topY: -0.35, coolerX: 0.88, bedOff: 0.0 },
-  { label: '🛏️ Stow Table & Bed ↻',   toast: 'Double Bed Mode · Lagun Parked Flush Over Corner Console, Double Bed Open!', armY: -1.65, topY: 1.65,  coolerX: 0.0,  bedOff: -0.54 },
+window.toggleBiFold = () => {
+  dismissHint();
+  biFoldOpen = !biFoldOpen;
+  bfAnim.tgt = biFoldOpen ? 1.0 : 0.0;
+  const btn = document.getElementById('btn-bifold');
+  if (btn) {
+    btn.textContent = biFoldOpen ? '◫ Bi-Folds: Open' : '◫ Bi-Folds: Closed';
+    btn.classList.toggle('bifold-closed', !biFoldOpen);
+  }
+  showToast(biFoldOpen ? '3-Panel Black Bi-Folds Folded Open onto Black Decking' : '3-Panel Black Bi-Folds Closed Flush (Weathertight)');
+};
+
+// Smart furniture animations for Concept 1 (Yacht Bar & Cooler) & Concept 2 (Lagun 360° Table)
+let f01CoolerLid = null, f01BarFlap = null;
+const f01FlapProps = [];
+let smart01Idx = 0;
+const SMART01_MODES = [
+  { label: '⚙ Yacht Bar & Cooler ↻', toast: 'Bar Open · Lift-Top Cooler & Wall Bar Open (+100 mm Clear)', coolerX: 0.78, flapX: 0.0 },
+  { label: '✨ Fold Bar & Cooler ↻',  toast: 'Compact Mode · Wall Bar & Corner Cooler Closed Flush',       coolerX: 0.0,  flapX: 1.52 },
 ];
-const anim11 = { curArm: 0.26, tgtArm: 0.26, curTop: -0.26, tgtTop: -0.26, curCooler: 0.88, tgtCooler: 0.88, curBed: 0.0, tgtBed: 0.0 };
+const anim01 = { curCooler: 0.78, tgtCooler: 0.78, curFlap: 0.0, tgtFlap: 0.0 };
+
+let f02CoolerLid = null, f02LagArm = null, f02LagTop = null;
+let smart02Idx = 0;
+const SMART02_MODES = [
+  { label: '🍽️ Lagun: L-Dining ↻',   toast: 'Lagun L-Dining · Bolted 360° Table Centered in L-Lounge', armY: 0.26,  topY: -0.26, coolerX: 0.88 },
+  { label: '🥂 Lagun: Bi-Fold Bar ↻', toast: 'Lagun Bi-Fold Bar · Swiveled Toward Open Black Bi-Folds', armY: 0.88,  topY: -0.42, coolerX: 0.88 },
+  { label: '✨ Stow Lagun Flush ↻',   toast: 'Stowed Flush · Clear Open Matte-Black Oak Floor',         armY: -1.45, topY: 1.45,  coolerX: 0.0 },
+];
+const anim02 = { curArm: 0.26, tgtArm: 0.26, curTop: -0.26, tgtTop: -0.26, curCooler: 0.88, tgtCooler: 0.88 };
 
 function syncSmartButtonLabel() {
   const b = document.getElementById('btn-smart');
   if (!b) return;
-  if (activeInterior === '10_Maison_Ricard') b.textContent = SMART10_MODES[smart10Idx].label;
-  else if (activeInterior === '11_Lagun_L_Clubhouse') b.textContent = SMART11_MODES[smart11Idx].label;
+  if (activeInterior === '01_Ricard_Yacht') b.textContent = SMART01_MODES[smart01Idx].label;
+  else if (activeInterior === '02_Lagun_Lounge') b.textContent = SMART02_MODES[smart02Idx].label;
 }
-
 window.cycleSmartMode = () => {
   dismissHint();
-  if (activeInterior === '10_Maison_Ricard') {
-    smart10Idx = (smart10Idx + 1) % SMART10_MODES.length;
-    const m = SMART10_MODES[smart10Idx];
-    anim10.tgtCooler = m.coolerX;
-    anim10.tgtFlap = m.flapX;
-    anim10.tgtLeaf = m.leafX;
-    anim10.tgtBed = m.bedOff;
-    syncSmartButtonLabel();
-    showToast(m.toast);
-  } else if (activeInterior === '11_Lagun_L_Clubhouse') {
-    smart11Idx = (smart11Idx + 1) % SMART11_MODES.length;
-    const m = SMART11_MODES[smart11Idx];
-    anim11.tgtArm = m.armY;
-    anim11.tgtTop = m.topY;
-    anim11.tgtCooler = m.coolerX;
-    anim11.tgtBed = m.bedOff;
-    syncSmartButtonLabel();
-    showToast(m.toast);
+  if (activeInterior === '01_Ricard_Yacht') {
+    smart01Idx = (smart01Idx + 1) % SMART01_MODES.length;
+    const m = SMART01_MODES[smart01Idx];
+    anim01.tgtCooler = m.coolerX; anim01.tgtFlap = m.flapX;
+    syncSmartButtonLabel(); showToast(m.toast);
+  } else if (activeInterior === '02_Lagun_Lounge') {
+    smart02Idx = (smart02Idx + 1) % SMART02_MODES.length;
+    const m = SMART02_MODES[smart02Idx];
+    anim02.tgtArm = m.armY; anim02.tgtTop = m.topY; anim02.tgtCooler = m.coolerX;
+    syncSmartButtonLabel(); showToast(m.toast);
   }
 };
 
-// Toggleable 3D Millimeter Dimension Overlay (exact 15 measurements from Mark's compass drawing!)
+// Updated 3D Millimeter Dimensions for Mark's Amended Build Plan!
 const dimsGroup = new THREE.Group();
 dimsGroup.visible = false;
 scene.add(dimsGroup);
 
 function makeDimBadge(text, bgColor, textColor) {
   const c = document.createElement('canvas');
-  c.width = 320; c.height = 84;
+  c.width = 360; c.height = 84;
   const ctx = c.getContext('2d');
   ctx.fillStyle = bgColor;
-  ctx.beginPath();
-  ctx.roundRect(8, 8, 304, 68, 22);
-  ctx.fill();
-  ctx.strokeStyle = 'rgba(255,255,255,0.72)';
-  ctx.lineWidth = 4;
-  ctx.stroke();
-  ctx.fillStyle = textColor;
-  ctx.font = 'bold 30px -apple-system, BlinkMacSystemFont, sans-serif';
-  ctx.textAlign = 'center';
-  ctx.textBaseline = 'middle';
-  ctx.fillText(text, 160, 43);
-  const tex = new THREE.CanvasTexture(c);
-  tex.colorSpace = THREE.SRGBColorSpace;
-  const mat = new THREE.SpriteMaterial({ map: tex, depthTest: false, transparent: true });
-  const sp = new THREE.Sprite(mat);
-  sp.scale.set(0.46, 0.12, 1);
-  sp.renderOrder = 999;
+  ctx.beginPath(); ctx.roundRect(8, 8, 344, 68, 22); ctx.fill();
+  ctx.strokeStyle = 'rgba(255,255,255,0.72)'; ctx.lineWidth = 4; ctx.stroke();
+  ctx.fillStyle = textColor; ctx.font = 'bold 28px -apple-system, BlinkMacSystemFont, sans-serif';
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(text, 180, 43);
+  const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace;
+  const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, depthTest: false, transparent: true }));
+  sp.scale.set(0.54, 0.125, 1); sp.renderOrder = 999;
   return sp;
 }
-
 function addDimSpan(p1, p2, y, label, lineHex, bgHex, txtHex) {
-  const v1 = new THREE.Vector3(p1[0], y, p1[1]);
-  const v2 = new THREE.Vector3(p2[0], y, p2[1]);
-  const geo = new THREE.BufferGeometry().setFromPoints([v1, v2]);
-  const line = new THREE.Line(geo, new THREE.LineBasicMaterial({ color: lineHex, depthTest: false, transparent: true, opacity: 0.92 }));
-  line.renderOrder = 998;
-  dimsGroup.add(line);
-  const mid = v1.clone().add(v2).multiplyScalar(0.5);
-  mid.y += 0.12;
+  const v1 = new THREE.Vector3(p1[0], y, p1[1]), v2 = new THREE.Vector3(p2[0], y, p2[1]);
+  const line = new THREE.Line(new THREE.BufferGeometry().setFromPoints([v1, v2]), new THREE.LineBasicMaterial({ color: lineHex, depthTest: false, transparent: true, opacity: 0.92 }));
+  line.renderOrder = 998; dimsGroup.add(line);
   const badge = makeDimBadge(label, bgHex, txtHex);
-  badge.position.copy(mid);
+  badge.position.copy(v1.clone().add(v2).multiplyScalar(0.5)); badge.position.y += 0.13;
   dimsGroup.add(badge);
 }
 
-// Outer 6-vertex decking/boundary (gold)
-addDimSpan([3.600, 6.200], [6.700, 6.200], 0.28, '3100 mm', 0xf2b705, 'rgba(18,28,46,0.92)', '#ffd24a');
+// Black decking outer boundary (gold)
+addDimSpan([3.600, 6.200], [6.700, 6.200], 0.28, '3100 mm Black Deck', 0xf2b705, 'rgba(18,28,46,0.92)', '#ffd24a');
 addDimSpan([6.700, 6.200], [6.700, 2.350], 0.72, '3850 mm', 0xf2b705, 'rgba(18,28,46,0.92)', '#ffd24a');
-addDimSpan([6.700, 2.350], [4.823, 0.936], 2.02, '2350 mm', 0xf2b705, 'rgba(18,28,46,0.92)', '#ffd24a');
-addDimSpan([4.823, 0.936], [1.745, 4.354], 2.02, '4600 mm', 0xf2b705, 'rgba(18,28,46,0.92)', '#ffd24a');
 addDimSpan([1.745, 4.354], [3.903, 4.782], 0.28, '2200 mm', 0xf2b705, 'rgba(18,28,46,0.92)', '#ffd24a');
 addDimSpan([3.903, 4.782], [3.600, 6.200], 0.28, '1450 mm', 0xf2b705, 'rgba(18,28,46,0.92)', '#ffd24a');
 
-// Inner clubhouse walls (sky white)
-addDimSpan([4.835, 1.064], [3.166, 2.918], 2.52, '2400 mm', 0xffffff, 'rgba(20,52,110,0.94)', '#ffffff');
-addDimSpan([4.835, 1.064], [6.437, 2.271], 2.52, '1850 mm', 0xffffff, 'rgba(20,52,110,0.94)', '#ffffff');
-addDimSpan([6.437, 2.271], [6.437, 3.961], 2.52, '1600 mm', 0xffffff, 'rgba(20,52,110,0.94)', '#ffffff');
-addDimSpan([6.437, 3.961], [4.637, 3.961], 2.52, '1800 mm', 0xffffff, 'rgba(20,52,110,0.94)', '#ffffff');
-addDimSpan([4.637, 3.961], [3.166, 2.918], 2.52, '1800 mm', 0xffffff, 'rgba(20,52,110,0.94)', '#ffffff');
+// Amended Pavilion walls (sky blue-white)
+addDimSpan([4.835, 1.064], [2.630, 3.513], 2.55, '3295 mm Ext. Left', 0xffffff, 'rgba(20,52,110,0.94)', '#ffffff');
+addDimSpan([2.630, 3.513], [4.637, 3.961], 2.68, '2056 mm 3-Bi-Fold', 0xffffff, 'rgba(20,52,110,0.94)', '#ffffff');
+addDimSpan([4.637, 3.961], [6.437, 3.961], 2.68, '1800 mm Clock Wall', 0xffffff, 'rgba(20,52,110,0.94)', '#ffffff');
+addDimSpan([6.437, 2.271], [6.437, 3.961], 2.58, '1690 mm', 0xffffff, 'rgba(20,52,110,0.94)', '#ffffff');
 
-// Veranda overhang (teal — elevated cleanly to y=2.88 so zero overlap with 2.52 inner wall badges!)
-addDimSpan([3.166, 2.918], [2.630, 3.513], 2.88, '800 mm', 0x5be3d0, 'rgba(12,68,66,0.94)', '#a8fff2');
-addDimSpan([6.437, 3.961], [6.437, 4.731], 2.88, '770 mm', 0x5be3d0, 'rgba(12,68,66,0.94)', '#a8fff2');
-addDimSpan([6.437, 4.731], [4.467, 4.731], 2.88, '1970 mm', 0x5be3d0, 'rgba(12,68,66,0.94)', '#a8fff2');
-addDimSpan([4.467, 4.731], [2.630, 3.513], 2.88, '2260 mm', 0x5be3d0, 'rgba(12,68,66,0.94)', '#a8fff2');
+// Cantilevered sloping black EPDM roof (teal — ZERO posts!)
+addDimSpan([6.437, 3.961], [6.437, 4.731], 3.02, '770 mm Cantilever', 0x5be3d0, 'rgba(12,68,66,0.94)', '#a8fff2');
+addDimSpan([6.437, 4.731], [4.467, 4.731], 3.02, 'EPDM +2.74m -> 2.40m', 0x5be3d0, 'rgba(12,68,66,0.94)', '#a8fff2');
 
-// Hero Smith of Derby 1.32 m Clock badge
-const clkBadge = makeDimBadge('Ø 1320 mm Clock', 'rgba(176,72,32,0.94)', '#fff5e0');
-clkBadge.position.set(4.35, 2.48, 2.15);
-clkBadge.scale.set(0.56, 0.145, 1);
+// Front-Right Recessed Clock badge
+const clkBadge = makeDimBadge('Ø 1320 mm Recessed Clock', 'rgba(176,72,32,0.94)', '#fff5e0');
+clkBadge.position.set(5.54, 1.58, 4.24);
+clkBadge.scale.set(0.62, 0.14, 1);
 dimsGroup.add(clkBadge);
 
-window.toggleDims = () => {
-  dismissHint();
-  dimsVisible = !dimsVisible;
-  dimsGroup.visible = dimsVisible;
-  document.getElementById('btn-dims').classList.toggle('on', dimsVisible);
-};
+window.toggleDims = () => { dismissHint(); dimsVisible = !dimsVisible; dimsGroup.visible = dimsVisible; document.getElementById('btn-dims').classList.toggle('on', dimsVisible); };
 
-// Smooth camera glide state
 let flyAnim = null;
 function setCameraImmediate(v) {
-  camera.position.set(...v.pos);
-  controls.target.set(...v.tgt);
-  camera.fov = v.fov;
-  camera.updateProjectionMatrix();
-  controls.update();
+  camera.position.set(...v.pos); controls.target.set(...v.tgt);
+  camera.fov = v.fov; camera.updateProjectionMatrix(); controls.update();
 }
-setCameraImmediate(getView('door'));
+setCameraImmediate(getView('front'));
 
 function updateRoofBtn() {
   const b = document.getElementById('btn-roof');
@@ -865,10 +637,8 @@ function updateRoofBtn() {
   b.classList.toggle('roof-off', !roofVisible);
   if (roofGroup) roofGroup.visible = roofVisible;
 }
-
 window.toggleRoof = () => {
-  dismissHint();
-  roofVisible = !roofVisible;
+  dismissHint(); roofVisible = !roofVisible;
   if (roofVisible) document.getElementById('v-dollhouse')?.classList.remove('on');
   updateRoofBtn();
 };
@@ -878,25 +648,9 @@ window.flyTo = (name) => {
   const v = getView(name);
   if (!v) return;
   document.querySelectorAll('[id^="v-"]').forEach(b => b.classList.remove('on'));
-  const btn = document.getElementById('v-' + name);
-  if (btn) btn.classList.add('on');
-  if (typeof v.roof === 'boolean') {
-    roofVisible = v.roof;
-    updateRoofBtn();
-  }
-  if (name === 'hatch' && activeInterior !== '04_Bistrot_Terrasse') {
-    window.setInterior('04_Bistrot_Terrasse', document.getElementById('c-04'));
-  }
-  flyAnim = {
-    t0: performance.now(),
-    dur: 760,
-    p0: camera.position.clone(),
-    tStart: controls.target.clone(),
-    f0: camera.fov,
-    p1: new THREE.Vector3(...v.pos),
-    tEnd: new THREE.Vector3(...v.tgt),
-    f1: v.fov,
-  };
+  document.getElementById('v-' + name)?.classList.add('on');
+  if (typeof v.roof === 'boolean') { roofVisible = v.roof; updateRoofBtn(); }
+  flyAnim = { t0: performance.now(), dur: 760, p0: camera.position.clone(), tStart: controls.target.clone(), f0: camera.fov, p1: new THREE.Vector3(...v.pos), tEnd: new THREE.Vector3(...v.tgt), f1: v.fov };
 };
 
 window.setInterior = (key, btn, silent = false) => {
@@ -905,13 +659,8 @@ window.setInterior = (key, btn, silent = false) => {
   const meta = CONCEPT_BY_KEY[key] || CONCEPTS[0];
   document.querySelectorAll('.concept-btn').forEach(b => b.classList.remove('on'));
   const targetBtn = btn || document.getElementById('c-' + meta.id);
-  if (targetBtn) {
-    targetBtn.classList.add('on');
-    targetBtn.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
-  }
-  // Sync mobile swipe dock counter, label, 10-dot pager & visual photo sheet active state
-  const cntEl = document.getElementById('picker-count');
-  const nmEl = document.getElementById('picker-name');
+  if (targetBtn) { targetBtn.classList.add('on'); targetBtn.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' }); }
+  const cntEl = document.getElementById('picker-count'), nmEl = document.getElementById('picker-name');
   if (cntEl) cntEl.textContent = `${meta.idx + 1} / ${CONCEPTS.length}`;
   if (nmEl) nmEl.textContent = meta.name;
   document.querySelectorAll('.dot-btn').forEach(d => d.classList.remove('on'));
@@ -919,39 +668,24 @@ window.setInterior = (key, btn, silent = false) => {
   document.querySelectorAll('.sheet-card').forEach(c => c.classList.remove('on'));
   document.getElementById('sc-' + meta.id)?.classList.add('on');
 
-  Object.entries(iterGroups).forEach(([k, grp]) => {
-    grp.visible = (k === key);
-  });
-  const isHatch = (key === '04_Bistrot_Terrasse');
-  hatchWindowObjs.forEach(o => { o.visible = !isHatch; });
-  // Turn on cozy hearth firelight for Concepts 9, 10 & 11 (wood-burning stove / Hobbit micro-stove)!
-  const hasStove = (key === '09_Atelier_Hiver' || key === '10_Maison_Ricard' || key === '11_Lagun_L_Clubhouse');
+  Object.entries(iterGroups).forEach(([k, grp]) => { grp.visible = (k === key); });
+  const hasStove = (key !== '03_Atelier_Bar');
   stoveLight.intensity = hasStove ? 3.2 : 0.0;
-  const isSmart = (key === '10_Maison_Ricard' || key === '11_Lagun_L_Clubhouse');
+  const isSmart = (key === '01_Ricard_Yacht' || key === '02_Lagun_Lounge');
   const sb = document.getElementById('smart-bar');
   if (sb) sb.classList.toggle('show', isSmart);
-  if (isSmart) {
-    syncSmartButtonLabel();
-    dismissHint();
-  }
+  if (isSmart) { syncSmartButtonLabel(); dismissHint(); }
   if (!silent) showToast(`${meta.idx + 1}. ${meta.name} · ${meta.tag}`);
 };
 
-controls.addEventListener('start', () => {
-  flyAnim = null;
-  dismissHint();
-});
+controls.addEventListener('start', () => { flyAnim = null; dismissHint(); });
 
-// Continuous walk / fly D-pad & WASD movement
 const moveHeld = { fwd: false, back: false, left: false, right: false };
 document.querySelectorAll('.walk-btn').forEach(btn => {
   const dir = btn.dataset.move;
   const down = (e) => { e.preventDefault(); flyAnim = null; dismissHint(); moveHeld[dir] = true; btn.classList.add('held'); };
   const up = () => { moveHeld[dir] = false; btn.classList.remove('held'); };
-  btn.addEventListener('pointerdown', down);
-  btn.addEventListener('pointerup', up);
-  btn.addEventListener('pointerleave', up);
-  btn.addEventListener('pointercancel', up);
+  btn.addEventListener('pointerdown', down); btn.addEventListener('pointerup', up); btn.addEventListener('pointerleave', up); btn.addEventListener('pointercancel', up);
 });
 window.addEventListener('keydown', (e) => {
   const k = e.key.toLowerCase();
@@ -968,93 +702,59 @@ window.addEventListener('keyup', (e) => {
   if (k === 'd' || k === 'arrowright') moveHeld.right = false;
 });
 
-// Load the mobile-optimized 11-interior Blender GLB (Pass 8 4K-sourced PBR + live stove flames!)
 const gltfLoader = new GLTFLoader();
 gltfLoader.load(
-  './marks_clubhouse_all11.glb?v=11',
+  './marks_final_plan.glb?v=12',
   (gltf) => {
     const root = gltf.scene;
     scene.add(root);
 
     root.traverse((obj) => {
       if (obj.name === '00_Clubhouse_Roof') roofGroup = obj;
-      if (/^(0[1-9]|1[0-9])_/.test(obj.name)) iterGroups[obj.name] = obj;
-      if (obj.name === 'WinGlass_3' || obj.name === 'WinMullion_3') hatchWindowObjs.push(obj);
-      // Concept 10 Yacht Smart pivots
-      if (obj.name === 'It10_CoolerLidPivot') it10CoolerLid = obj;
-      if (obj.name === 'It10_PullOutBed')     { it10Bed = obj; it10BedBaseZ = obj.position.z; }
-      if (obj.name === 'It10_DropLeafPivot')  it10Leaf = obj;
-      if (obj.name === 'It10_BarFlapPivot')   it10BarFlap = obj;
-      if (/^It10_(TableJug|TableBot|TableG|TableOlive|Olive_)/.test(obj.name)) it10LeafProps.push(obj);
-      if (/^It10_BarFlapG/.test(obj.name))    it10FlapProps.push(obj);
-      // Concept 11 Lagun L-Lounge pivots
-      if (obj.name === 'It11_CoolerLidPivot') it11CoolerLid = obj;
-      if (obj.name === 'It11_LBedSlats')      { it11Bed = obj; it11BedBaseZ = obj.position.z; }
-      if (obj.name === 'It11_LagunArmPivot')  it11LagArm = obj;
-      if (obj.name === 'It11_LagunTopPivot')  it11LagTop = obj;
+      if (/^0[1-5]_/.test(obj.name)) iterGroups[obj.name] = obj;
+      if (obj.name === 'BiFold_Hinge1') { bfH1 = obj; bfOpen1 = obj.rotation.y; }
+      if (obj.name === 'BiFold_Hinge2') { bfH2 = obj; bfOpen2 = obj.rotation.y; }
+      if (obj.name === 'BiFold_Hinge3') { bfH3 = obj; bfOpen3 = obj.rotation.y; }
+      if (obj.name === 'F01_CoolerLidPivot') f01CoolerLid = obj;
+      if (obj.name === 'F01_BarFlapPivot')   f01BarFlap = obj;
+      if (/^F01_BarFlapG/.test(obj.name))    f01FlapProps.push(obj);
+      if (obj.name === 'F02_CoolerLidPivot') f02CoolerLid = obj;
+      if (obj.name === 'F02_LagunArmPivot')  f02LagArm = obj;
+      if (obj.name === 'F02_LagunTopPivot')  f02LagTop = obj;
+
       if (obj.isMesh) {
         const m = obj.material;
-        const isGlass = m && (m.transparent || (m.name && m.name.includes('StreamWater')));
+        const isGlass = m && (m.transparent || (m.name && (m.name.includes('StreamWater') || m.name.includes('ClearGlass'))));
         obj.castShadow = !isGlass;
         obj.receiveShadow = true;
         if (m && m.name) {
-          if (m.name.includes('ClockDialGlow')) {
-            m.emissive = new THREE.Color(0xf7dfb4);
-            m.emissiveIntensity = 0.72;
-          } else if (m.name.includes('BulbGlow')) {
-            m.emissive = new THREE.Color(0xffcf6b);
-            m.emissiveIntensity = 2.8;
-          } else if (m.name.includes('FridgeLED')) {
-            m.emissive = new THREE.Color(0xc4ecff);
-            m.emissiveIntensity = 2.2;
-          } else if (m.name.includes('WarmLED')) {
-            m.emissive = new THREE.Color(0xffd280);
-            m.emissiveIntensity = 1.8;
-          } else if (m.name.includes('FireFlameGlow')) {
-            m.emissive = new THREE.Color(0xffa629);
-            m.emissiveIntensity = 4.2;
-          } else if (m.name.includes('FireEmber')) {
-            m.emissive = new THREE.Color(0xff5210);
-            m.emissiveIntensity = 3.4;
-          } else if (m.name.includes('StreamWater')) {
-            m.color = new THREE.Color(0x2d6e78);
-            m.roughness = 0.06;
-            m.metalness = 0.12;
-            m.transparent = true;
-            m.opacity = 0.78;
-          }
+          if (m.name.includes('ClockDialGlow')) { m.emissive = new THREE.Color(0xf7dfb4); m.emissiveIntensity = 0.78; }
+          else if (m.name.includes('BulbGlow')) { m.emissive = new THREE.Color(0xffcf6b); m.emissiveIntensity = 2.8; }
+          else if (m.name.includes('WarmLED'))  { m.emissive = new THREE.Color(0xffd280); m.emissiveIntensity = 1.9; }
+          else if (m.name.includes('FireFlameGlow')) { m.emissive = new THREE.Color(0xff7e18); m.emissiveIntensity = 3.8; }
+          else if (m.name.includes('FireEmber'))     { m.emissive = new THREE.Color(0xff3e08); m.emissiveIntensity = 3.2; }
+          else if (m.name.includes('StreamWater')) { m.color = new THREE.Color(0x2d6e78); m.roughness = 0.06; m.metalness = 0.12; m.transparent = true; m.opacity = 0.78; }
         }
       }
     });
 
-    // Honor ?concept=01..11, ?view=aerial|door|inside|dollhouse|hatch, and ?mode=dusk URL params!
     const qs = new URLSearchParams(location.search);
-    const mapC = {
-      '01': '01_Cafe_Ricard', '02': '02_Atelier_Bar', '03': '03_Salon_Provence',
-      '04': '04_Bistrot_Terrasse', '05': '05_Gare_de_Provence',
-      '06': '06_Cave_Provencale', '07': '07_Club_Boulistes',
-      '08': '08_Cabane_Cassis', '09': '09_Atelier_Hiver',
-      '10': '10_Maison_Ricard', '11': '11_Lagun_L_Clubhouse'
-    };
+    const mapC = { '01': '01_Ricard_Yacht', '02': '02_Lagun_Lounge', '03': '03_Atelier_Bar', '04': '04_Club_Boulistes', '05': '05_Atelier_Hiver' };
     const initC = qs.get('concept');
-    if (initC && mapC[initC]) {
-      window.setInterior(mapC[initC], document.getElementById('c-' + initC), true);
-    } else {
-      window.setInterior('01_Cafe_Ricard', document.getElementById('c-01'), true);
-    }
+    window.setInterior((initC && mapC[initC]) ? mapC[initC] : '01_Ricard_Yacht', document.getElementById('c-' + ((initC && mapC[initC]) ? initC : '01')), true);
 
-    const initV = qs.get('view');
-    if (initV && getView(initV)) {
-      const v = getView(initV);
-      if (typeof v.roof === 'boolean') roofVisible = v.roof;
-      setCameraImmediate(v);
-      document.querySelectorAll('[id^="v-"]').forEach(b => b.classList.remove('on'));
-      const vb = document.getElementById('v-' + initV);
-      if (vb) vb.classList.add('on');
-    }
-    if (qs.get('mode') === 'dusk') {
-      isDusk = true;
-      applyLightingMode();
+    const initV = qs.get('view') || 'front';
+    const v = getView(initV);
+    if (typeof v.roof === 'boolean') roofVisible = v.roof;
+    setCameraImmediate(v);
+    document.querySelectorAll('[id^="v-"]').forEach(b => b.classList.remove('on'));
+    document.getElementById('v-' + (getView(initV) ? initV : 'front'))?.classList.add('on');
+
+    if (qs.get('mode') === 'dusk') { isDusk = true; applyLightingMode(); }
+    if (qs.get('bifold') === 'closed') {
+      biFoldOpen = false; bfAnim.cur = 0.0; bfAnim.tgt = 0.0;
+      const btn = document.getElementById('btn-bifold');
+      if (btn) { btn.textContent = '◫ Bi-Folds: Closed'; btn.classList.add('bifold-closed'); }
     }
     updateRoofBtn();
 
@@ -1065,13 +765,10 @@ gltfLoader.load(
     if (xhr.total) {
       const pct = Math.min(95, Math.round((xhr.loaded / xhr.total) * 100));
       bar.style.width = pct + '%';
-      loaderSub.textContent = `Downloading 11-interior 3D scene (${(xhr.loaded / 1e6).toFixed(1)} / ${(xhr.total / 1e6).toFixed(1)} MB)`;
+      loaderSub.textContent = `Downloading Mark's Pavilion 3D (${(xhr.loaded / 1e6).toFixed(1)} / ${(xhr.total / 1e6).toFixed(1)} MB)`;
     }
   },
-  (err) => {
-    console.error(err);
-    loaderSub.textContent = 'Error loading 3D scene. Please refresh.';
-  }
+  (err) => { console.error(err); loaderSub.textContent = 'Error loading 3D scene. Please refresh.'; }
 );
 
 window.addEventListener('resize', () => {
@@ -1080,9 +777,7 @@ window.addEventListener('resize', () => {
   renderer.setSize(window.innerWidth, window.innerHeight);
 });
 
-const fwdVec = new THREE.Vector3();
-const rightVec = new THREE.Vector3();
-const upVec = new THREE.Vector3(0, 1, 0);
+const fwdVec = new THREE.Vector3(), rightVec = new THREE.Vector3(), upVec = new THREE.Vector3(0, 1, 0);
 let lastT = performance.now();
 
 function animate(now) {
@@ -1090,38 +785,32 @@ function animate(now) {
   const dt = Math.min(0.05, (now - lastT) / 1000);
   lastT = now;
 
-  // Subtle organic flicker on wood-burning stove firelight in Concepts 9, 10 & 11!
-  if (activeInterior === '09_Atelier_Hiver' || activeInterior === '10_Maison_Ricard' || activeInterior === '11_Lagun_L_Clubhouse') {
+  if (activeInterior !== '03_Atelier_Bar') {
     stoveLight.intensity = 2.9 + Math.sin(now * 0.009) * 0.35 + Math.sin(now * 0.023) * 0.20;
   }
 
-  // Smooth spring animation for BOTH Concept 10 (Yacht Smart) AND Concept 11 (Lagun 360° Swivel & Double Bed)!
-  const k = Math.min(1, dt * 6.5);
-  anim10.curCooler += (anim10.tgtCooler - anim10.curCooler) * k;
-  anim10.curFlap   += (anim10.tgtFlap   - anim10.curFlap)   * k;
-  anim10.curLeaf   += (anim10.tgtLeaf   - anim10.curLeaf)   * k;
-  anim10.curBed    += (anim10.tgtBed    - anim10.curBed)    * k;
-  if (it10CoolerLid) it10CoolerLid.rotation.x = anim10.curCooler;
-  if (it10Bed)       it10Bed.position.z       = it10BedBaseZ + anim10.curBed;
-  if (it10BarFlap) {
-    it10BarFlap.rotation.x = anim10.curFlap;
-    const showFlapGlasses = Math.abs(anim10.curFlap) < 0.22;
-    for (let i = 0; i < it10FlapProps.length; i++) it10FlapProps[i].visible = showFlapGlasses;
-  }
-  if (it10Leaf) {
-    it10Leaf.rotation.x = anim10.curLeaf;
-    const showLeafDrinks = Math.abs(anim10.curLeaf) < 0.22;
-    for (let i = 0; i < it10LeafProps.length; i++) it10LeafProps[i].visible = showLeafDrinks;
-  }
+  const k = Math.min(1, dt * 6.0);
+  // Smooth 3-panel concertina bi-fold door animation!
+  bfAnim.cur += (bfAnim.tgt - bfAnim.cur) * k;
+  if (bfH1) bfH1.rotation.y = bfOpen1 * bfAnim.cur;
+  if (bfH2) bfH2.rotation.y = bfOpen2 * bfAnim.cur;
+  if (bfH3) bfH3.rotation.y = bfOpen3 * bfAnim.cur;
 
-  anim11.curArm    += (anim11.tgtArm    - anim11.curArm)    * k;
-  anim11.curTop    += (anim11.tgtTop    - anim11.curTop)    * k;
-  anim11.curCooler += (anim11.tgtCooler - anim11.curCooler) * k;
-  anim11.curBed    += (anim11.tgtBed    - anim11.curBed)    * k;
-  if (it11LagArm)    it11LagArm.rotation.y    = anim11.curArm;
-  if (it11LagTop)    it11LagTop.rotation.y    = anim11.curTop;
-  if (it11CoolerLid) it11CoolerLid.rotation.x = anim11.curCooler;
-  if (it11Bed)       it11Bed.position.z       = it11BedBaseZ + anim11.curBed;
+  // Smart furniture animations
+  anim01.curCooler += (anim01.tgtCooler - anim01.curCooler) * k;
+  anim01.curFlap   += (anim01.tgtFlap   - anim01.curFlap)   * k;
+  if (f01CoolerLid) f01CoolerLid.rotation.x = anim01.curCooler;
+  if (f01BarFlap) {
+    f01BarFlap.rotation.x = anim01.curFlap;
+    const showG = Math.abs(anim01.curFlap) < 0.22;
+    for (let i = 0; i < f01FlapProps.length; i++) f01FlapProps[i].visible = showG;
+  }
+  anim02.curArm    += (anim02.tgtArm    - anim02.curArm)    * k;
+  anim02.curTop    += (anim02.tgtTop    - anim02.curTop)    * k;
+  anim02.curCooler += (anim02.tgtCooler - anim02.curCooler) * k;
+  if (f02LagArm)    f02LagArm.rotation.y    = anim02.curArm;
+  if (f02LagTop)    f02LagTop.rotation.y    = anim02.curTop;
+  if (f02CoolerLid) f02CoolerLid.rotation.x = anim02.curCooler;
 
   if (flyAnim) {
     const raw = Math.min(1, (now - flyAnim.t0) / flyAnim.dur);
@@ -1135,17 +824,15 @@ function animate(now) {
 
   if (moveHeld.fwd || moveHeld.back || moveHeld.left || moveHeld.right) {
     const speed = 2.6 * dt;
-    camera.getWorldDirection(fwdVec);
-    fwdVec.y = 0;
+    camera.getWorldDirection(fwdVec); fwdVec.y = 0;
     if (fwdVec.lengthSq() > 1e-5) fwdVec.normalize();
     rightVec.crossVectors(fwdVec, upVec).normalize();
     const delta = new THREE.Vector3();
-    if (moveHeld.fwd) delta.addScaledVector(fwdVec, speed);
-    if (moveHeld.back) delta.addScaledVector(fwdVec, -speed);
+    if (moveHeld.fwd)   delta.addScaledVector(fwdVec, speed);
+    if (moveHeld.back)  delta.addScaledVector(fwdVec, -speed);
     if (moveHeld.right) delta.addScaledVector(rightVec, speed);
-    if (moveHeld.left) delta.addScaledVector(rightVec, -speed);
-    camera.position.add(delta);
-    controls.target.add(delta);
+    if (moveHeld.left)  delta.addScaledVector(rightVec, -speed);
+    camera.position.add(delta); controls.target.add(delta);
   }
 
   controls.update();

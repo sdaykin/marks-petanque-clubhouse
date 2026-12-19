@@ -4,11 +4,11 @@
 <meta charset="utf-8" />
 <meta name="robots" content="noindex, nofollow" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
-<title>Mark's Pétanque Clubhouse — Design &amp; 3D Concept Hub</title>
+<title>Mark's Cedar &amp; Black Boules Pavilion — Final Build Plan</title>
 <style>
   :root {
     --navy: #142c57;
-    --navy-deep: #0d1d3a;
+    --navy-deep: #0c1422;
     --gold: #f0b408;
     --gold-soft: #fdf3d0;
     --stone: #f6f2ea;
@@ -30,7 +30,7 @@
   }
   .hero {
     position: relative;
-    min-height: 70vh;
+    min-height: 72vh;
     display: flex;
     align-items: flex-end;
     background: var(--navy-deep);
@@ -43,16 +43,16 @@
     width: 100%;
     height: 100%;
     object-fit: cover;
-    object-position: center 42%;
-    filter: brightness(.82);
+    object-position: center 45%;
+    filter: brightness(.84);
   }
   .hero::after {
     content: "";
     position: absolute;
     inset: 0;
     background:
-      linear-gradient(180deg, rgba(11,22,44,.16) 0%, rgba(11,22,44,.48) 42%, rgba(11,22,44,.94) 100%),
-      linear-gradient(90deg, rgba(11,22,44,.62) 0%, rgba(11,22,44,.22) 55%, rgba(11,22,44,.06) 100%);
+      linear-gradient(180deg, rgba(10,16,28,.14) 0%, rgba(10,16,28,.44) 44%, rgba(10,16,28,.95) 100%),
+      linear-gradient(90deg, rgba(10,16,28,.64) 0%, rgba(10,16,28,.22) 56%, rgba(10,16,28,.06) 100%);
   }
   .hero-inner {
     position: relative;
@@ -64,10 +64,10 @@
   }
   .eyebrow {
     display: inline-block;
-    background: rgba(13,29,58,.68);
+    background: rgba(12,20,34,.74);
     backdrop-filter: blur(8px);
     -webkit-backdrop-filter: blur(8px);
-    border: 1px solid rgba(240,180,8,.58);
+    border: 1px solid rgba(240,180,8,.62);
     color: #ffe282;
     font-size: 11.5px;
     font-weight: 700;
@@ -83,35 +83,28 @@
     font-size: clamp(1.95rem, 5vw, 3.25rem);
     line-height: 1.08;
     letter-spacing: -.02em;
-    text-shadow: 0 2px 16px rgba(8,16,32,.45);
+    text-shadow: 0 2px 16px rgba(8,16,32,.48);
   }
   .hero-sub {
-    max-width: 620px;
-    font-size: clamp(.96rem, 2.1vw, 1.12rem);
-    color: #e9eff8;
+    max-width: 660px;
+    font-size: clamp(.95rem, 2.05vw, 1.10rem);
+    color: #eaf0f8;
     margin: 0 0 22px;
     text-shadow: 0 1px 10px rgba(8,16,32,.55);
   }
-  .cta-row {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-  }
+  .cta-row { display: flex; flex-wrap: wrap; gap: 10px; }
   .hero-ctas {
     display: grid;
     grid-template-columns: repeat(4, max-content);
     gap: 10px;
   }
-  @media (max-width: 720px) {
+  @media (max-width: 760px) {
     .hero { min-height: 64vh; }
     .hero-inner { padding: 48px 18px 28px; }
-    .eyebrow { font-size: 10.5px; letter-spacing: .06em; padding: 4px 10px; }
-    .hero-ctas {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 8px;
-    }
+    .eyebrow { font-size: 10.2px; letter-spacing: .05em; padding: 4px 10px; }
+    .hero-ctas { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
     .hero-ctas .btn-primary-wide { grid-column: 1 / -1; }
-    .hero-ctas .btn { justify-content: center; padding: 11px 12px; font-size: 13.5px; text-align: center; }
+    .hero-ctas .btn { justify-content: center; padding: 11px 12px; font-size: 13.2px; text-align: center; }
   }
   .btn {
     display: inline-flex;
@@ -136,16 +129,12 @@
   .btn-dark { background: var(--navy); color: #fff; }
   .btn-dark:hover { background: #1c3d78; }
 
-  main {
-    max-width: 1120px;
-    margin: 0 auto;
-    padding: 36px 20px 80px;
-  }
+  main { max-width: 1120px; margin: 0 auto; padding: 34px 20px 80px; }
   .stats {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
     gap: 12px;
-    margin-bottom: 42px;
+    margin-bottom: 40px;
   }
   .stat {
     background: var(--card);
@@ -153,23 +142,34 @@
     border-radius: 14px;
     padding: 16px 18px;
   }
-  .stat-val { font-size: 1.45rem; font-weight: 800; color: var(--navy); line-height: 1.15; }
+  .stat-val { font-size: 1.32rem; font-weight: 800; color: var(--navy); line-height: 1.18; }
   .stat-lbl { font-size: 12.5px; color: var(--muted); margin-top: 4px; }
 
-  section { margin-bottom: 54px; }
+  section { margin-bottom: 52px; }
   .sec-head { margin-bottom: 18px; }
-  .sec-head h2 { margin: 0 0 6px; font-size: clamp(1.45rem, 3.2vw, 2rem); color: var(--navy); letter-spacing: -.015em; }
-  .sec-head p { margin: 0; color: var(--muted); max-width: 720px; }
+  .sec-head h2 { margin: 0 0 6px; font-size: clamp(1.42rem, 3.2vw, 1.98rem); color: var(--navy); letter-spacing: -.015em; }
+  .sec-head p { margin: 0; color: var(--muted); max-width: 760px; }
 
-  /* Editorial Hero Gallery: clean symmetrical 2-column grid (2 exterior heroes + 4 interior heroes) */
+  /* Mark's Specification Checklist Pill Bar */
+  .spec-pills {
+    display: flex; flex-wrap: wrap; gap: 8px;
+    margin-bottom: 24px;
+  }
+  .spec-pill {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: #161b24; color: #f5efe2;
+    border: 1px solid rgba(240,180,8,.38);
+    padding: 6px 12px; border-radius: 999px;
+    font-size: 12.5px; font-weight: 600;
+  }
+  .spec-pill b { color: #ffd452; }
+
   .hero-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 16px;
   }
-  @media (max-width: 720px) {
-    .hero-grid { grid-template-columns: 1fr; }
-  }
+  @media (max-width: 720px) { .hero-grid { grid-template-columns: 1fr; } }
   .photo-card {
     background: var(--card);
     border: 1px solid var(--border);
@@ -178,6 +178,7 @@
     display: flex;
     flex-direction: column;
     box-shadow: 0 4px 16px rgba(20,44,87,.05);
+    margin: 0;
   }
   .photo-card img {
     width: 100%;
@@ -192,251 +193,155 @@
   .photo-cap strong { display: block; color: var(--navy); font-size: 15px; margin-bottom: 4px; }
   .photo-cap span { font-size: 13.5px; color: var(--muted); }
 
-  /* Interactive 10-Interior Switcher (desktop grid -> clean mobile single-row horizontal snap-swipe bar + prev/next!) */
-  .tabs-shell {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    margin-bottom: 14px;
-  }
+  /* Tabs & Concept Panel */
+  .tabs-shell { display: flex; align-items: center; gap: 8px; margin-bottom: 14px; }
   .tab-nav {
-    display: none;
-    width: 34px; height: 34px; flex-shrink: 0;
-    border-radius: 10px;
-    background: var(--navy); color: #fff;
-    border: none; font-size: 18px; font-weight: 800;
-    align-items: center; justify-content: center;
-    cursor: pointer;
+    display: none; width: 34px; height: 34px; flex-shrink: 0; border-radius: 10px;
+    background: var(--navy); color: #fff; border: none; font-size: 18px; font-weight: 800;
+    align-items: center; justify-content: center; cursor: pointer;
   }
-  .tabs {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 7px;
-    flex: 1;
-    min-width: 0;
-  }
+  .tabs { display: flex; flex-wrap: wrap; gap: 7px; flex: 1; min-width: 0; }
   .tab {
-    background: var(--card);
-    border: 1px solid var(--border);
-    color: var(--navy);
-    padding: 8px 12px;
-    border-radius: 10px;
-    font-weight: 700;
-    font-size: 13px;
-    cursor: pointer;
-    transition: all .15s;
-    white-space: nowrap;
-    flex-shrink: 0;
+    background: var(--card); border: 1px solid var(--border); color: var(--navy);
+    padding: 8px 13px; border-radius: 10px; font-weight: 700; font-size: 13px;
+    cursor: pointer; transition: all .15s; white-space: nowrap; flex-shrink: 0;
   }
-  .swipe-hint-mobile {
-    display: none;
-    font-size: 12px;
-    color: var(--muted);
-    margin: -6px 0 12px;
-  }
+  .tab:hover { border-color: var(--navy); }
+  .tab.active { background: var(--navy); color: #fff; border-color: var(--navy); box-shadow: 0 4px 14px rgba(20,44,87,.20); }
+  .swipe-hint-mobile { display: none; font-size: 12px; color: var(--muted); margin: -6px 0 12px; }
   @media (max-width: 680px) {
     .tab-nav { display: inline-flex; }
     .tabs {
-      flex-wrap: nowrap;
-      overflow-x: auto;
-      scrollbar-width: none;
-      scroll-snap-type: x proximity;
-      -webkit-overflow-scrolling: touch;
-      padding: 2px 0 4px;
-      mask-image: linear-gradient(90deg, transparent 0, #000 8px, #000 calc(100% - 18px), transparent 100%);
-      -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 8px, #000 calc(100% - 18px), transparent 100%);
+      flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none;
+      scroll-snap-type: x proximity; -webkit-overflow-scrolling: touch; padding: 2px 0 4px;
     }
     .tabs::-webkit-scrollbar { display: none; }
     .tab { scroll-snap-align: center; }
     .swipe-hint-mobile { display: flex; align-items: center; justify-content: space-between; }
   }
-  .tab:hover { border-color: var(--navy); }
-  .tab.active {
-    background: var(--navy);
-    color: #fff;
-    border-color: var(--navy);
-    box-shadow: 0 4px 14px rgba(20,44,87,.20);
-  }
+
   .concept-panel {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 18px;
-    overflow: hidden;
-    display: grid;
-    grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+    background: var(--card); border: 1px solid var(--border); border-radius: 18px;
+    overflow: hidden; display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
     box-shadow: 0 8px 28px rgba(20,44,87,.07);
   }
-  @media (max-width: 860px) {
-    .concept-panel { grid-template-columns: 1fr; }
-  }
-  .concept-media {
-    position: relative;
-    background: #101620;
-    display: flex;
-    flex-direction: column;
-  }
-  .concept-media img {
-    width: 100%;
-    height: 100%;
-    min-height: 280px;
-    object-fit: cover;
-    cursor: zoom-in;
-    display: block;
-  }
+  @media (max-width: 860px) { .concept-panel { grid-template-columns: 1fr; } }
+  .concept-media { position: relative; background: #101620; display: flex; flex-direction: column; }
+  .concept-media img { width: 100%; height: 100%; min-height: 280px; object-fit: cover; cursor: zoom-in; display: block; }
   .sub-toggle {
-    position: absolute;
-    bottom: 12px;
-    left: 12px;
-    display: flex;
-    gap: 6px;
-    background: rgba(16,22,32,.80);
-    backdrop-filter: blur(8px);
-    padding: 5px;
-    border-radius: 10px;
+    position: absolute; bottom: 12px; left: 12px; display: flex; gap: 6px;
+    background: rgba(16,22,32,.84); backdrop-filter: blur(8px); padding: 5px; border-radius: 10px;
   }
   .sub-toggle button {
-    border: none;
-    background: transparent;
-    color: #dce4f0;
-    font-size: 12px;
-    font-weight: 700;
-    padding: 5px 10px;
-    border-radius: 7px;
-    cursor: pointer;
+    border: none; background: transparent; color: #dce4f0;
+    font-size: 12px; font-weight: 700; padding: 5px 10px; border-radius: 7px; cursor: pointer;
   }
   .sub-toggle button.on { background: var(--gold); color: var(--navy-deep); }
-  .concept-body {
-    padding: 24px 24px 26px;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    gap: 16px;
-  }
+  .concept-body { padding: 24px 24px 26px; display: flex; flex-direction: column; justify-content: space-between; gap: 16px; }
   .badge {
-    display: inline-block;
-    font-size: 11.5px;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: .06em;
-    color: var(--terracotta);
-    background: #fbebe5;
-    padding: 4px 10px;
-    border-radius: 999px;
-    margin-bottom: 8px;
+    display: inline-block; font-size: 11.5px; font-weight: 700; text-transform: uppercase;
+    letter-spacing: .06em; color: var(--terracotta); background: #fbebe5;
+    padding: 4px 10px; border-radius: 999px; margin-bottom: 8px;
   }
-  .concept-body h3 { margin: 0 0 8px; font-size: 1.45rem; color: var(--navy); }
+  .concept-body h3 { margin: 0 0 8px; font-size: 1.42rem; color: var(--navy); }
   .concept-desc { margin: 0 0 14px; color: var(--muted); font-size: 14.5px; }
   .spec-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 9px; }
-  .spec-list li {
-    font-size: 13.8px;
-    padding-left: 12px;
-    border-left: 3px solid var(--gold);
-  }
+  .spec-list li { font-size: 13.8px; padding-left: 12px; border-left: 3px solid var(--gold); }
   .spec-list strong { color: var(--navy); }
 
   /* Interactive Tools Split */
-  .tools-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
-    gap: 16px;
-  }
+  .tools-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 16px; }
   .tool-card {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 16px;
-    padding: 20px;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    gap: 14px;
+    background: var(--card); border: 1px solid var(--border); border-radius: 16px;
+    padding: 20px; display: flex; flex-direction: column; justify-content: space-between; gap: 14px;
   }
   .tool-card h3 { margin: 0 0 6px; color: var(--navy); font-size: 1.15rem; }
   .tool-card p { margin: 0; color: var(--muted); font-size: 14px; }
-  .tool-thumb {
-    width: 100%;
-    aspect-ratio: 16 / 9;
-    object-fit: cover;
-    border-radius: 10px;
-    cursor: zoom-in;
-  }
+  .tool-thumb { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 10px; cursor: zoom-in; }
   .ar-links { display: flex; flex-wrap: wrap; gap: 8px; }
   .ar-thumb-link {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    background: var(--navy);
-    color: #fff;
-    padding: 10px 15px;
-    border-radius: 11px;
-    font-weight: 700;
-    font-size: 13.5px;
-    text-decoration: none;
+    display: inline-flex; align-items: center; gap: 8px; background: var(--navy); color: #fff;
+    padding: 10px 15px; border-radius: 11px; font-weight: 700; font-size: 13.5px; text-decoration: none;
   }
   .ar-thumb-link img { width: 22px; height: 22px; border-radius: 4px; object-fit: cover; }
   .ar-lite {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    background: var(--gold-soft);
-    color: var(--navy-deep);
-    border: 1px solid #e9cf7c;
-    padding: 10px 14px;
-    border-radius: 11px;
-    font-weight: 700;
-    font-size: 13px;
-    text-decoration: none;
+    display: inline-flex; align-items: center; gap: 6px; background: var(--gold-soft); color: var(--navy-deep);
+    border: 1px solid #e9cf7c; padding: 10px 14px; border-radius: 11px; font-weight: 700; font-size: 13px; text-decoration: none;
   }
 
-  .mix-box {
-    background: linear-gradient(135deg, var(--navy) 0%, #1d3f7a 100%);
-    color: #fff;
+  /* Collapsible Previous Explorations Archive */
+  details.archive-box {
+    background: #efe9de;
+    border: 1.5px solid #d9cfbe;
     border-radius: 18px;
-    padding: 26px 26px;
+    padding: 0;
+    overflow: hidden;
   }
-  .mix-box h2 { margin: 0 0 8px; color: #ffe07a; font-size: 1.4rem; }
-  .mix-box p { margin: 0; color: #e2eaf6; max-width: 780px; }
-
-  /* Lightbox */
-  #lightbox {
-    position: fixed;
-    inset: 0;
-    background: rgba(10,14,22,.92);
-    display: none;
+  details.archive-box > summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 22px 24px;
+    display: flex;
     align-items: center;
-    justify-content: center;
-    padding: 18px;
-    z-index: 100;
-    cursor: zoom-out;
+    justify-content: space-between;
+    gap: 16px;
+    user-select: none;
+    transition: background .15s;
+  }
+  details.archive-box > summary::-webkit-details-marker { display: none; }
+  details.archive-box > summary:hover { background: #e8e0d1; }
+  .archive-sum-text strong { display: block; font-size: 1.15rem; color: var(--navy); }
+  .archive-sum-text span { display: block; font-size: 13.5px; color: var(--muted); margin-top: 3px; }
+  .archive-pill {
+    flex-shrink: 0;
+    background: var(--navy);
+    color: #ffe282;
+    padding: 8px 14px;
+    border-radius: 999px;
+    font-size: 12.5px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  details.archive-box[open] .archive-pill::after { content: " ▴"; }
+  details.archive-box:not([open]) .archive-pill::after { content: " ▾"; }
+  .archive-body {
+    padding: 6px 24px 28px;
+    border-top: 1px solid #d9cfbe;
+    background: var(--stone);
+  }
+  .archive-bar {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+    margin: 18px 0 24px;
+    padding: 14px 16px;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+  }
+  .archive-bar p { margin: 0; font-size: 13.5px; color: var(--muted); max-width: 560px; }
+
+  #lightbox {
+    position: fixed; inset: 0; background: rgba(10,14,22,.92); display: none;
+    align-items: center; justify-content: center; padding: 18px; z-index: 100; cursor: zoom-out;
   }
   #lightbox.open { display: flex; }
-  #lightbox img {
-    max-width: 96vw;
-    max-height: 92vh;
-    border-radius: 10px;
-    box-shadow: 0 20px 60px rgba(0,0,0,.6);
-  }
-  footer {
-    text-align: center;
-    color: var(--muted);
-    font-size: 12.5px;
-    padding: 24px 16px 36px;
-  }
+  #lightbox img { max-width: 96vw; max-height: 92vh; border-radius: 10px; box-shadow: 0 20px 60px rgba(0,0,0,.6); }
+  footer { text-align: center; color: var(--muted); font-size: 12.5px; padding: 24px 16px 36px; }
 </style>
 </head>
 <body>
 
 <header class="hero">
-  <img class="hero-bg" src="./images/cycles/00_exterior_dusk_clock_glow.jpg?v=11" alt="Mark's Pétanque Clubhouse at dusk" />
+  <img class="hero-bg" src="./images/final_plan/final_00_hero_dusk_editorial.jpg?v=12" alt="Mark's Cedar and Black Boules Pavilion at dusk" />
   <div class="hero-inner">
-    <span class="eyebrow">Pétanque · Provence · 1.32 m Bristol Clock</span>
-    <h1>Mark's Boules Clubhouse</h1>
-    <p class="hero-sub">Built to your millimeter sketch with <strong>4K architectural tiles, French parquet &amp; woven linens</strong>, the garden stream behind the railings, and <strong>11 interactive interiors</strong> — including zero-collision <strong>Concept 10 (Ricard Yacht)</strong> &amp; <strong>Concept 11 (Lagun 360° L-Lounge)</strong>.</p>
+    <span class="eyebrow">Mark's Final Build Plan · Cedar · Black EPDM · 1.32 m Clock</span>
+    <h1>Mark's Cedar &amp; Black Pavilion</h1>
+    <p class="hero-sub">Built strictly to Mark's updated brief: <strong>3-panel black bi-fold doors</strong> on the front-left, the <strong>1.32 m Bristol clock set into the front-right cedar wall</strong>, a <strong>cantilevered front-to-back sloping black EPDM roof (zero posts)</strong>, extended left wall, <strong>no windows</strong>, black decking front &amp; black floor inside.</p>
     <div class="hero-ctas">
-      <a class="btn btn-gold btn-primary-wide" href="./walkthrough/?concept=10&view=inside">Fly Through in 3D (All 11 Interiors)</a>
-      <a class="btn btn-navy" href="./walkthrough/?concept=11&view=inside">Lagun 360° in 3D</a>
-      <a class="btn btn-outline" href="./tour/tour_360.html?room=10">360° Photo Tour</a>
-      <a class="btn btn-outline btn-primary-wide" rel="ar" href="./ar/marks_clubhouse_ar.usdz">
-        <img src="./images/cycles/00_exterior_golden_hour.jpg?v=11" alt="" style="width:19px;height:19px;border-radius:4px;object-fit:cover;" />
+      <a class="btn btn-gold btn-primary-wide" href="./walkthrough/?concept=01&view=front">Fly Through in 3D (Live Bi-Folds)</a>
+      <a class="btn btn-navy" href="./tour/tour_360.html?room=dk">360° Photo Tour</a>
+      <a class="btn btn-outline" href="./planner/#/mark-view">2D / 3D Plan</a>
+      <a class="btn btn-outline btn-primary-wide" rel="ar" href="./ar/marks_final_plan_ar.usdz">
+        <img src="./images/final_plan/final_00_exterior_golden.jpg?v=12" alt="" style="width:19px;height:19px;border-radius:4px;object-fit:cover;" />
         1:1 Garden AR (iPhone)
       </a>
     </div>
@@ -446,185 +351,254 @@
 <main>
   <div class="stats">
     <div class="stat">
-      <div class="stat-val">5.99 m²</div>
-      <div class="stat-lbl">5-sided interior (2400 · 1850 · 1600 · 1800 · 1800 mm)</div>
+      <div class="stat-val">6.91 m²</div>
+      <div class="stat-lbl">Extended footprint (+800 mm left wall meets roofline · zero windows)</div>
     </div>
     <div class="stat">
-      <div class="stat-val">8.95 m²</div>
-      <div class="stat-lbl">Roofed footprint (+800 left · +770 right · 1970 · 2260 mm eave)</div>
+      <div class="stat-val">3-Panel Black Bi-Folds</div>
+      <div class="stat-lbl">Front-left 1.82 m slimline aluminium doors folding onto black decking</div>
     </div>
     <div class="stat">
-      <div class="stat-val">16.2 m²</div>
-      <div class="stat-lbl">6-vertex decking (3100 · 3850 · 2350 · 4600 · 2200 · 1450 mm)</div>
+      <div class="stat-val">1.32 m Ø Front Clock</div>
+      <div class="stat-lbl">Single-hand Bristol Bus Station clock flush-recessed in front-right cedar</div>
     </div>
     <div class="stat">
-      <div class="stat-val">1.32 m Ø</div>
-      <div class="stat-lbl">Smith of Derby Bristol Bus Station single-hand drum clock</div>
+      <div class="stat-val">Black EPDM Cantilever</div>
+      <div class="stat-lbl">Zero posts · 340 mm front-to-back sloping rubber roof · black floor &amp; deck</div>
     </div>
   </div>
 
-  <section id="editorial">
+  <!-- 1. Every Way to Explore Mark's Final Build Plan -->
+  <section id="explore-final">
     <div class="sec-head">
-      <h2>Photorealistic Garden, Stream &amp; Interior Visuals</h2>
-      <p>Geometry-locked directly to your measured 3D Blender model — exact four raised beds (including the right-angled triangular sleeper bed &amp; lower brick bed), sunken garden stream behind the black iron railings rising up the far bank to the cedar fence, spectator bench facing the boules piste, dry-stone wall, and glowing blank clock. Tap any image to expand.</p>
-    </div>
-    <div class="hero-grid">
-      <figure class="photo-card">
-        <img src="./images/hero/00_hero_golden_hour_editorial.jpg?v=5" alt="Golden hour garden overview with stream" onclick="openLightbox(this.src)" />
-        <figcaption class="photo-cap">
-          <strong>Golden-Hour Full Garden &amp; Stream Overview</strong>
-          <span>Shows the sunken rippling garden stream over mossy cobbles directly behind the black iron railings, sloping green fern bank rising up to the upper golden cedar fence, all four polygonal raised beds, buff flagstones, spectator bench facing the boules piste, café lamp post with festoons, and 9-course dry-stone wall.</span>
-        </figcaption>
-      </figure>
-      <figure class="photo-card">
-        <img src="./images/hero/00_hero_dusk_clock_glow_editorial.jpg" alt="Dusk clubhouse with glowing clock" onclick="openLightbox(this.src)" />
-        <figcaption class="photo-cap">
-          <strong>Blue-Hour Dusk &amp; Glowing 1.32 m Clock</strong>
-          <span>Board-varied Western Red Cedar, warm Edison festoon lights, open anthracite French doors, Café Ricard interior, and the backlit Bristol Bus Station drum clock glowing like a lantern.</span>
-        </figcaption>
-      </figure>
-      <figure class="photo-card">
-        <img src="./images/hero/10_hero_maison_ricard_editorial.jpg?v=11" alt="La Maison Ricard Yacht Smart clubhouse interior" onclick="openLightbox(this.src)" />
-        <figcaption class="photo-cap">
-          <strong>Option A · La Maison Ricard · Yacht Smart (Concept 10)</strong>
-          <span>Zero-collision tiny-home &amp; yacht redesign: 100% open oak floor under the floating wall-hung drop-front Ricard bar, upward-lifting gas-strut corner marine cooler in the apex, full-length telescoping oak slat bed, folding window drop-leaf table, elevated Hobbit micro-stove on firewood plinth, wall-hung folding bistro chairs, medals, trophies &amp; French posters.</span>
-        </figcaption>
-      </figure>
-      <figure class="photo-card">
-        <img src="./images/hero/11_hero_lagun_l_clubhouse_editorial.jpg?v=10" alt="Le Salon Lagun 5-seat L-banquette and bolted Lagun swivel table" onclick="openLightbox(this.src)" />
-        <figcaption class="photo-cap">
-          <strong>Option B · Le Salon Lagun · 5-Seat L-Lounge (Concept 11)</strong>
-          <span>Authentic brushed-aluminum Lagun 360° articulating swivel-arm table bolted to the right banquette (zero floor legs!), seamless 5-seat Riviera-blue L-banquette wrapping a flush lift-top corner marine ice well, full-width pull-out double bed, Hobbit micro wood stove, wall-hung folding chairs, medals &amp; trophies on warm 4K Provençal plaster.</span>
-        </figcaption>
-      </figure>
-      <figure class="photo-card">
-        <img src="./images/hero/07_hero_club_boulistes_editorial.jpg?v=5" alt="Le Club des Boulistes heritage interior" onclick="openLightbox(this.src)" />
-        <figcaption class="photo-cap">
-          <strong>Le Club des Boulistes (Concept 7)</strong>
-          <span>French racing-green paneled oak walls, brushed brass trophy cups, travel books, vintage Carte de Provence map, pebbled cognac leather club chairs, and the riveted 1.32 m blank single-hand clock.</span>
-        </figcaption>
-      </figure>
-      <figure class="photo-card">
-        <img src="./images/hero/04b_hero_serving_hatch_editorial.jpg" alt="Outdoor serving hatch bar" onclick="openLightbox(this.src)" />
-        <figcaption class="photo-cap">
-          <strong>Match-Day Serving Hatch (Concept 4)</strong>
-          <span>Top-hinged glass awning sash on gas-strut stays over a ribbed honey-oak pastis counter with café stools, sage fence, and the glowing blank single-hand clock inside.</span>
-        </figcaption>
-      </figure>
-    </div>
-  </section>
-
-  <section id="interiors">
-    <div class="sec-head">
-      <h2>Eleven Modular Interior Concepts</h2>
-      <p>Every concept fits inside your exact 5.99 m² footprint, with a <strong>solid fence-facing right wall</strong> unlocking full 3-wall storage, <strong>4K scanned CC0 textures</strong>, and clean rafter headroom above the 1.32 m Smith of Derby clock. Compare both new zero-collision tiny-home layouts (<strong>Concept 10 Yacht Smart</strong> &amp; <strong>Concept 11 Le Salon Lagun</strong>) below or animate them live in 3D!</p>
+      <h2>Explore Mark's Final Build Plan Every Way</h2>
+      <p>Orbit around the cantilevered pavilion, fold the 3-panel black bi-fold doors open &amp; closed live in 3D, switch between 5 updated black-floor interiors, spin through 3200×1600 360° panoramas, inspect the 2D/3D measured plan, or drop it into the garden in 1:1 iPhone AR.</p>
     </div>
 
-    <div class="tabs-shell">
-      <button class="tab-nav" onclick="stepTab(-1)" aria-label="Previous concept">‹</button>
-      <div class="tabs" id="concept-tabs" role="tablist">
-        <button class="tab active" data-key="10" onclick="selectConcept('10', this)" style="border-color:var(--gold);">★ 10. Ricard Yacht</button>
-        <button class="tab" data-key="11" onclick="selectConcept('11', this)" style="border-color:var(--gold);">★ 11. Lagun L-Lounge</button>
-        <button class="tab" data-key="01" onclick="selectConcept('01', this)">1. Le Café Ricard</button>
-        <button class="tab" data-key="02" onclick="selectConcept('02', this)">2. L'Atelier Bar</button>
-        <button class="tab" data-key="03" onclick="selectConcept('03', this)">3. Salon Plinth</button>
-        <button class="tab" data-key="04" onclick="selectConcept('04', this)">4. Serving Hatch</button>
-        <button class="tab" data-key="05" onclick="selectConcept('05', this)">5. Gare de Provence</button>
-        <button class="tab" data-key="06" onclick="selectConcept('06', this)">6. La Cave à Vin</button>
-        <button class="tab" data-key="07" onclick="selectConcept('07', this)">7. Club Boulistes</button>
-        <button class="tab" data-key="08" onclick="selectConcept('08', this)">8. Cabane Cassis</button>
-        <button class="tab" data-key="09" onclick="selectConcept('09', this)">9. Atelier d'Hiver</button>
-      </div>
-      <button class="tab-nav" onclick="stepTab(1)" aria-label="Next concept">›</button>
-    </div>
-    <div class="swipe-hint-mobile">
-      <span>← Swipe strip or tap arrows for all 11 interiors →</span>
-      <strong id="mob-counter" style="color:var(--navy);">1 / 11</strong>
-    </div>
-
-    <div class="concept-panel" id="concept-panel">
-      <div class="concept-media">
-        <img id="c-img" src="./images/cycles/10_maison_ricard_doorway.jpg?v=11" alt="Interior concept render" onclick="openLightbox(this.src)" />
-        <div class="sub-toggle" id="c-subtoggle" style="display:none;">
-          <button id="sub-in" class="on" onclick="setHatchView('in')">Inside Lounge</button>
-          <button id="sub-out" onclick="setHatchView('out')">Outside Serving Hatch</button>
-        </div>
-      </div>
-      <div class="concept-body">
-        <div>
-          <span class="badge" id="c-badge">Classic Provençal Café</span>
-          <h3 id="c-title">1. Le Café Ricard</h3>
-          <p class="concept-desc" id="c-desc"></p>
-          <ul class="spec-list" id="c-specs"></ul>
-        </div>
-        <div class="cta-row">
-          <a class="btn btn-gold" id="c-fly" href="./walkthrough/?concept=01&view=inside">Fly Inside in 3D →</a>
-          <a class="btn btn-dark" id="c-doll" href="./walkthrough/?concept=01&view=dollhouse">Roof-Off Cutaway</a>
-          <a class="btn btn-dark" id="c-360" href="./tour/tour_360.html?room=01" style="background:#3a4a63;">360° Photo</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="explore">
-    <div class="sec-head">
-      <h2>Interactive Explorers &amp; 1:1 Garden AR</h2>
-      <p>Walk around in 360°, check exact millimeter clearances in 2D/3D, or stand on your actual decking and place the clubhouse at true 1:1 scale through your phone camera.</p>
+    <div class="spec-pills">
+      <span class="spec-pill"><b>✓</b> Black 3-Panel Bi-Folds (Front-Left)</span>
+      <span class="spec-pill"><b>✓</b> 1.32 m Clock Set Into Wall (Front-Right)</span>
+      <span class="spec-pill"><b>✓</b> Cantilevered Roof · Zero Posts</span>
+      <span class="spec-pill"><b>✓</b> Extended Left Wall Meets Roofline</span>
+      <span class="spec-pill"><b>✓</b> Black Decking &amp; Black Interior Floor</span>
+      <span class="spec-pill"><b>✓</b> Vertical Cedar Cladding All Around</span>
+      <span class="spec-pill"><b>✓</b> Sloping Black EPDM Roof (Front → Back)</span>
+      <span class="spec-pill"><b>✓</b> Zero Windows</span>
     </div>
 
     <div class="tools-grid">
       <div class="tool-card">
         <div>
-          <img class="tool-thumb" src="./images/cycles/11_cutaway_lagun_l_clubhouse.jpg?v=11" alt="3D Fly-through preview" onclick="openLightbox(this.src)" />
-          <h3 style="margin-top:12px;">Interactive 3D Fly-Through (Best on Phone)</h3>
-          <p>Now with all <strong>11 toggleable interiors</strong>, live <strong>Smart Furniture &amp; Lagun 360° Swivel Table animation</strong> in Concepts 10 &amp; 11 (lift-top corner cooler, floating drop-front wall bar, folding drop-leaf table, Lagun swing-arm &amp; pull-out beds), <strong>Day / Dusk switcher</strong>, real garden stream &amp; <strong>Dims (mm)</strong> overlay at 60 FPS.</p>
+          <img class="tool-thumb" src="./images/final_plan/final_00_front_bifold_clock.jpg?v=12" alt="Interactive 3D Fly-Through preview" onclick="openLightbox(this.src)" />
+          <h3 style="margin-top:12px;">Interactive 3D Fly-Through (Live Bi-Folds)</h3>
+          <p>Tap <strong>◫ Bi-Folds: Open / Closed</strong> to animate the 3-panel black concertina doors in real time, toggle <strong>Day / Dusk</strong>, lift off the sloping black EPDM roof, inspect 3D millimeter <strong>Dims</strong>, and compare all 5 updated black-floor interiors.</p>
         </div>
         <div class="cta-row">
-          <a class="btn btn-gold" href="./walkthrough/?concept=10&view=inside">Launch 3D Fly-Through →</a>
+          <a class="btn btn-gold" href="./walkthrough/?concept=01&view=front">Launch 3D Fly-Through →</a>
+          <a class="btn btn-dark" href="./walkthrough/?concept=01&view=front&mode=dusk" style="background:#1c2d50;">Dusk Glow</a>
         </div>
       </div>
 
       <div class="tool-card">
         <div>
-          <img class="tool-thumb" src="./images/cycles/00_exterior_golden_hour.jpg?v=11" alt="360 Tour preview" onclick="openLightbox(this.src)" />
-          <h3 style="margin-top:12px;">Photorealistic 360° Tour &amp; 2D Plan</h3>
-          <p>Spin around sharp 3200×1600 ray-traced 360° panoramas inside all 11 interior rooms plus the outdoor decking &amp; boules piste, or open the interactive 2D/3D OpenLandscape3D site plan with every millimeter measurement from your sketch.</p>
+          <img class="tool-thumb" src="./images/final_plan/final_00_exterior_golden.jpg?v=12" alt="360 Tour and 2D/3D Measured Plan preview" onclick="openLightbox(this.src)" />
+          <h3 style="margin-top:12px;">360° Photo Tour &amp; 2D/3D Measured Plan</h3>
+          <p>Stand right on the <strong>black decking</strong> in front of the open bi-folds &amp; recessed clock, or step inside all 5 updated interiors in razor-sharp 3200×1600 ray-traced 360° panoramas — plus the updated OpenLandscape3D millimeter site plan.</p>
         </div>
         <div class="cta-row">
-          <a class="btn btn-dark" href="./tour/tour_360.html?room=11">360° Photo Tour (12 Views)</a>
+          <a class="btn btn-dark" href="./tour/tour_360.html?room=dk">360° Photo Tour (6 Views)</a>
           <a class="btn btn-dark" href="./planner/#/mark-view" style="background:#3a4a63;">2D / 3D Measured Plan</a>
         </div>
       </div>
 
       <div class="tool-card">
         <div>
-          <img class="tool-thumb" src="./images/cycles/00_exterior_dusk_clock_glow.jpg?v=11" alt="AR Quick Look preview" onclick="openLightbox(this.src)" />
-          <h3 style="margin-top:12px;">1:1 Augmented Reality (iPhone &amp; iPad)</h3>
-          <p>Open on iPhone/iPad Safari and tap below to drop the clubhouse at true 1:1 scale directly onto your garden corner. Use the Fast 4G version if signal in the garden is patchy.</p>
+          <img class="tool-thumb" src="./images/final_plan/final_00_dusk_clock_glow.jpg?v=12" alt="1:1 Garden AR Quick Look preview" onclick="openLightbox(this.src)" />
+          <h3 style="margin-top:12px;">1:1 Augmented Reality (iPhone &amp; Android)</h3>
+          <p>Open on iPhone/iPad Safari and tap below to place Mark's exact Cedar &amp; Black Pavilion at true 1:1 scale right onto the garden corner — complete with the cantilevered roof, black decking, open bi-folds, and front-right clock.</p>
         </div>
         <div class="ar-links">
-          <a class="ar-thumb-link" rel="ar" href="./ar/marks_clubhouse_ar.usdz">
-            <img src="./images/cycles/00_exterior_golden_hour.jpg?v=11" alt="" />
-            Full Textured AR
+          <a class="ar-thumb-link" rel="ar" href="./ar/marks_final_plan_ar.usdz">
+            <img src="./images/final_plan/final_00_exterior_golden.jpg?v=12" alt="" />
+            Place in Garden (iPhone AR)
           </a>
-          <a class="ar-lite" rel="ar" href="./ar/marks_clubhouse_ar_lite.usdz">
-            <img src="./images/cycles/00_exterior_golden_hour.jpg?v=11" alt="" style="width:18px;height:18px;border-radius:3px;object-fit:cover;" />
-            Fast 4G AR (935 KB)
-          </a>
-          <a class="ar-lite" href="./ar/marks_clubhouse.glb" download>Download .GLB (Android / 3D)</a>
+          <a class="ar-lite" href="./ar/marks_final_plan.glb" download>Download .GLB (Android / 3D)</a>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="mix-box">
-    <h2>Mix &amp; Match Any Ideas You Like</h2>
-    <p>Every concept lives in its own toggleable layer in our master 3D file, so nothing is locked in — for example, you could pair <strong>Concept 7's racing-green trophy paneling</strong> or <strong>Concept 9's corner wood-burning stove</strong> with <strong>Concept 4's open match-day serving hatch</strong>, or bring <strong>Concept 8's 6-seater banquette</strong> together with <strong>Concept 6's Provençal bottle cellar rack</strong>. Tell Stephen which elements feel most like your dream clubhouse!</p>
+  <!-- 2. Multi-Angle Exterior & Architectural Views of Mark's Final Build Plan -->
+  <section id="final-views">
+    <div class="sec-head">
+      <h2>Architectural Visuals — Mark's Final Build Plan</h2>
+      <p>Every elevation rendered in Blender 5.3 Cycles with 4K CC0 PBR materials, showing the zero-post cantilevered sloping black EPDM roof, extended left wall, vertical cedar cladding, 3-panel black bi-folds, recessed front-right clock, black decking, Cotswold patio, boules piste &amp; stream. Tap any image to expand.</p>
+    </div>
+    <div class="hero-grid">
+      <figure class="photo-card">
+        <img src="./images/final_plan/final_00_hero_dusk_editorial.jpg?v=12" alt="Editorial Dusk Glow of Mark's Cedar and Black Pavilion" onclick="openLightbox(this.src)" />
+        <figcaption class="photo-cap">
+          <strong>Blue-Hour Dusk · Recessed 1.32 m Clock &amp; Cantilever Glow</strong>
+          <span>Editorial architectural pass locked to Mark's exact 3D model: glowing blank single-hand Bristol clock flush-recessed in vertical cedar, floating cantilevered overhang with recessed downlights, open 3-panel black bi-folds, festoons &amp; matte-black decking.</span>
+        </figcaption>
+      </figure>
+      <figure class="photo-card">
+        <img src="./images/final_plan/final_00_hero_golden_editorial.jpg?v=12" alt="Editorial Golden-Hour Front Elevation of Mark's Cedar and Black Pavilion" onclick="openLightbox(this.src)" />
+        <figcaption class="photo-cap">
+          <strong>Golden-Hour Front Elevation · 3-Panel Black Bi-Folds &amp; Clock</strong>
+          <span>Close-up elevation showing the 3-panel matte-black concertina bi-folds folded neatly back on the front-left, circular matte-black surround framing the flush clock on the front-right, vertical cedar boards, black decking &amp; black oak floor inside.</span>
+        </figcaption>
+      </figure>
+      <figure class="photo-card">
+        <img src="./images/final_plan/final_00_exterior_golden.jpg?v=12" alt="Full Garden Golden-Hour Overview with Black Decking and Stream" onclick="openLightbox(this.src)" />
+        <figcaption class="photo-cap">
+          <strong>Full Garden, Stream &amp; Boules Piste Overview (Cycles 4K)</strong>
+          <span>Shows how the cantilevered sloping black EPDM roof &amp; extended left wall sit cleanly alongside the sunken garden stream, sloping fern bank, 4 polygonal raised beds, 4K square Cotswold patio slabs, spectator bench &amp; honey gravel boules piste.</span>
+        </figcaption>
+      </figure>
+      <figure class="photo-card">
+        <img src="./images/final_plan/final_00_cantilever_slope_profile.jpg?v=12" alt="Cantilevered Sloping Black EPDM Roof and Extended Left Wall Profile" onclick="openLightbox(this.src)" />
+        <figcaption class="photo-cap">
+          <strong>Cantilevered Sloping Black EPDM Roof &amp; Extended Left Wall</strong>
+          <span>3/4 elevation highlighting the zero-post floating front cantilever, unmistakable 340 mm front-to-back mono-pitch fall, extended left wall meeting the roofline cleanly, and open sightline straight through the bi-folds into the Ricard bar &amp; trophies.</span>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 3. All 5 Updated Interiors Inside Mark's Exact Amended Pavilion -->
+  <section id="final-interiors">
+    <div class="sec-head">
+      <h2>Five Updated Interiors Inside Mark's Black-Floor Pavilion</h2>
+      <p>Every interior has been re-engineered for Mark's exact new shell: <strong>4K matte-black stained oak floor</strong>, <strong>zero windows</strong>, extended <strong>3.30 m left wall</strong>, sloping front-to-back rafters, and the wide <strong>front-left 3-panel black bi-fold entrance</strong> (with the 1.32 m clock now flush-set into the front-right exterior cedar wall).</p>
+    </div>
+
+    <div class="tabs-shell">
+      <button class="tab-nav" onclick="stepFinalTab(-1)" aria-label="Previous interior">‹</button>
+      <div class="tabs" id="final-tabs" role="tablist">
+        <button class="tab active" data-key="01" onclick="selectFinal('01', this)" style="border-color:var(--gold);">★ 1. La Maison Ricard</button>
+        <button class="tab" data-key="02" onclick="selectFinal('02', this)" style="border-color:var(--gold);">★ 2. Le Salon Lagun</button>
+        <button class="tab" data-key="03" onclick="selectFinal('03', this)">3. L'Atelier Zinc Bar</button>
+        <button class="tab" data-key="04" onclick="selectFinal('04', this)">4. Club Boulistes</button>
+        <button class="tab" data-key="05" onclick="selectFinal('05', this)">5. Atelier d'Hiver</button>
+      </div>
+      <button class="tab-nav" onclick="stepFinalTab(1)" aria-label="Next interior">›</button>
+    </div>
+    <div class="swipe-hint-mobile">
+      <span>← Swipe or tap arrows for all 5 updated interiors →</span>
+      <strong id="final-mob-counter" style="color:var(--navy);">1 / 5</strong>
+    </div>
+
+    <div class="concept-panel">
+      <div class="concept-media">
+        <img id="f-img" src="./images/final_plan/final_01_ricard_yacht_interior.jpg?v=12" alt="Updated interior inside Mark's black-floor pavilion" onclick="openLightbox(this.src)" />
+        <div class="sub-toggle" id="f-subtoggle">
+          <button id="fsub-in" class="on" onclick="setFinalView('in')">Inside View</button>
+          <button id="fsub-cut" onclick="setFinalView('cut')">Roof-Off Cutaway</button>
+        </div>
+      </div>
+      <div class="concept-body">
+        <div>
+          <span class="badge" id="f-badge">★ Flagship · Matte-Black Oak Floor</span>
+          <h3 id="f-title">1. La Maison Ricard</h3>
+          <p class="concept-desc" id="f-desc"></p>
+          <ul class="spec-list" id="f-specs"></ul>
+        </div>
+        <div class="cta-row">
+          <a class="btn btn-gold" id="f-fly" href="./walkthrough/?concept=01&view=inside">Fly Inside in 3D →</a>
+          <a class="btn btn-dark" id="f-doll" href="./walkthrough/?concept=01&view=dollhouse">Roof-Off 3D</a>
+          <a class="btn btn-dark" id="f-360" href="./tour/tour_360.html?room=01" style="background:#3a4a63;">360° Inside</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Collapsed Archive of ALL Earlier Design Work (11 Concepts, Pre-Amendment) -->
+  <section id="archive">
+    <details class="archive-box" id="archive-previous">
+      <summary>
+        <div class="archive-sum-text">
+          <strong>Previous Design Explorations — Earlier Shell Archive (11 Concepts)</strong>
+          <span>Kept intact for reference (earlier posted veranda, interior clock, serving-hatch window &amp; warm timber deck). Click to expand.</span>
+        </div>
+        <span class="archive-pill">Open Archive</span>
+      </summary>
+
+      <div class="archive-body">
+        <div class="archive-bar">
+          <p>Everything from the earlier 11-concept exploration pass (Pass 8B) remains fully interactive below, including the original 11-room 3D Fly-Through and 12-view 360° Photo Tour.</p>
+          <div class="cta-row">
+            <a class="btn btn-dark" href="./walkthrough/archive.html?concept=10&view=inside">Archived 3D (All 11)</a>
+            <a class="btn btn-dark" href="./tour/archive_360.html?room=10" style="background:#3a4a63;">Archived 360° (12 Views)</a>
+          </div>
+        </div>
+
+        <div class="sec-head">
+          <h2 style="font-size:1.35rem;">Archived Editorial Visuals (Earlier Veranda &amp; Interior Clock Shell)</h2>
+        </div>
+        <div class="hero-grid" style="margin-bottom:32px;">
+          <figure class="photo-card">
+            <img src="./images/hero/00_hero_golden_hour_editorial.jpg?v=5" loading="lazy" alt="Archived golden hour overview" onclick="openLightbox(this.src)" />
+            <figcaption class="photo-cap"><strong>Earlier Golden-Hour Overview (With Posts &amp; Warm Deck)</strong><span>Pre-amendment reference showing the original posted veranda and warm timber decking.</span></figcaption>
+          </figure>
+          <figure class="photo-card">
+            <img src="./images/hero/00_hero_dusk_clock_glow_editorial.jpg" loading="lazy" alt="Archived dusk clubhouse" onclick="openLightbox(this.src)" />
+            <figcaption class="photo-cap"><strong>Earlier Blue-Hour Dusk (French Doors &amp; Interior Clock)</strong><span>Pre-amendment dusk elevation prior to moving the clock to the front-right exterior wall.</span></figcaption>
+          </figure>
+          <figure class="photo-card">
+            <img src="./images/hero/10_hero_maison_ricard_editorial.jpg?v=11" loading="lazy" alt="Archived Concept 10 La Maison Ricard" onclick="openLightbox(this.src)" />
+            <figcaption class="photo-cap"><strong>Earlier Concept 10 · La Maison Ricard (Interior Clock)</strong><span>Original Yacht Smart layout with herringbone parquet and interior back-left clock.</span></figcaption>
+          </figure>
+          <figure class="photo-card">
+            <img src="./images/hero/11_hero_lagun_l_clubhouse_editorial.jpg?v=10" loading="lazy" alt="Archived Concept 11 Le Salon Lagun" onclick="openLightbox(this.src)" />
+            <figcaption class="photo-cap"><strong>Earlier Concept 11 · Le Salon Lagun (Interior Clock)</strong><span>Original 5-seat L-lounge and bolted Lagun swivel table before the black-floor pavilion update.</span></figcaption>
+          </figure>
+        </div>
+
+        <div class="sec-head">
+          <h2 style="font-size:1.35rem;">All 11 Earlier Interior Concepts (Archive Switcher)</h2>
+        </div>
+        <div class="tabs-shell">
+          <button class="tab-nav" onclick="stepArchiveTab(-1)" aria-label="Previous archived concept">‹</button>
+          <div class="tabs" id="archive-tabs" role="tablist">
+            <button class="tab active" data-key="10" onclick="selectArchive('10', this)">★ 10. Ricard Yacht</button>
+            <button class="tab" data-key="11" onclick="selectArchive('11', this)">★ 11. Lagun L-Lounge</button>
+            <button class="tab" data-key="01" onclick="selectArchive('01', this)">1. Café Ricard</button>
+            <button class="tab" data-key="02" onclick="selectArchive('02', this)">2. Atelier Bar</button>
+            <button class="tab" data-key="03" onclick="selectArchive('03', this)">3. Salon Plinth</button>
+            <button class="tab" data-key="04" onclick="selectArchive('04', this)">4. Serving Hatch</button>
+            <button class="tab" data-key="05" onclick="selectArchive('05', this)">5. Gare</button>
+            <button class="tab" data-key="06" onclick="selectArchive('06', this)">6. La Cave</button>
+            <button class="tab" data-key="07" onclick="selectArchive('07', this)">7. Boulistes</button>
+            <button class="tab" data-key="08" onclick="selectArchive('08', this)">8. Cassis</button>
+            <button class="tab" data-key="09" onclick="selectArchive('09', this)">9. Stove Den</button>
+          </div>
+          <button class="tab-nav" onclick="stepArchiveTab(1)" aria-label="Next archived concept">›</button>
+        </div>
+
+        <div class="concept-panel">
+          <div class="concept-media">
+            <img id="a-img" src="./images/cycles/10_maison_ricard_doorway.jpg?v=11" loading="lazy" alt="Archived interior concept" onclick="openLightbox(this.src)" />
+          </div>
+          <div class="concept-body">
+            <div>
+              <span class="badge" id="a-badge">Archive · Earlier Shell</span>
+              <h3 id="a-title">10. La Maison Ricard · Yacht Smart</h3>
+              <p class="concept-desc" id="a-desc"></p>
+            </div>
+            <div class="cta-row">
+              <a class="btn btn-gold" id="a-fly" href="./walkthrough/archive.html?concept=10&view=inside">Open in Archived 3D →</a>
+              <a class="btn btn-dark" id="a-360" href="./tour/archive_360.html?room=10" style="background:#3a4a63;">Archived 360°</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </details>
   </section>
 </main>
 
 <footer>
-  Prepared for Mark · Millimeter-accurate 3D &amp; Blender 5.3 Cycles showcase
+  Prepared for Mark · Exact millimeter Blender 5.3 Cycles &amp; interactive 3D showcase
 </footer>
 
 <div id="lightbox" onclick="closeLightbox()">
@@ -632,194 +606,140 @@
 </div>
 
 <script>
-const CONCEPTS = {
+const FINAL_CONCEPTS = {
   '01': {
-    badge: 'Classic Provençal Café · 4K Herringbone Oak',
-    title: '1. Le Café Ricard',
-    img: './images/cycles/01_cafe_ricard_doorway.jpg?v=11',
-    imgAlt: './images/cycles/00_cutaway_cafe_ricard.jpg?v=11',
-    altLabels: ['Inside Doorway', 'Roof-Off Cutaway'],
-    desc: 'Warm 4K French oak herringbone parquet and deep Ricard-navy vertical slats turn the 2.40 m back-left wall into an iconic gallery backdrop — placing your 1.32 m drum clock directly on the sightline down the boules piste.',
+    badge: '★ Flagship Default · 4K Matte-Black Oak Floor',
+    title: '1. La Maison Ricard',
+    img: './images/final_plan/final_01_ricard_yacht_interior.jpg?v=12',
+    imgCut: './images/final_plan/final_01_cutaway_ricard_yacht.jpg?v=12',
+    desc: 'Re-engineered around Mark’s extended 3.30 m left wall, matte-black stained oak floor, and wide 3-panel black bi-fold doors: warm 4K Ricard ochre plaster & royal navy wainscot frame the drop-front wall bar, trophies & medals dead-center from the garden.',
     specs: [
-      ['1.32 m Clock', 'Mounted on Back-Left Ricard-navy slat wall with soft frosted-opal glow & brushed stainless drum.'],
-      ['Pastis Bar', '1.65 m oak sideboard with glowing glass-front under-counter drinks chiller & ice bucket.'],
-      ['Seating & Floor', '4K French herringbone oak floor, tactile woven navy linen corner banquette & 4K Carrara marble table.'],
-      ['Details', '6-boule oak display rack with chalk scoreboard on the solid right wall & brass pendant lamp.']
+      ['Extended Left Lounge & Corner Cooler', 'Generous 1.88 m pull-out Ricard navy daybed with brass-pull storage drawer along the extended 3.30 m left wall + flush lift-top corner marine cooler (+100 mm clear of wall bar).'],
+      ['Centerpiece Ricard Bar & Trophy Gallery', 'Raised drop-front oak wall bar with anchored brass stays, 10 competition medals, 4 trophies + winner’s shield, and framed Le Cordon Bleu & Grand Concours posters straight ahead of the open bi-folds.'],
+      ['Live-Fire Hobbit Stove & Boules Wall', 'Matte-black Salamander Hobbit micro wood stove with glowing fire over charred logs, limestone corner heat shields, oak 6-boule rack & hand-chalked Mark 11 | Visiteurs 9 slate scoreboard.'],
+      ['Windowless Black-Floor Atmosphere', '4K matte-black wide-plank oak floor, sloping exposed oak ceiling rafters, wall-hung folding French bistro chairs on the inside back of the front-right clock wall, and warm brass pendant lighting.']
     ]
   },
   '02': {
-    badge: 'Evening Marseille Bar · 4K Checkered Bistro Tiles',
-    title: '2. L\'Atelier du Boulodrome',
-    img: './images/cycles/02_atelier_bar_doorway.jpg?v=11',
-    desc: 'Moody charred-timber slats over classic 4K French checkered café floor tiles transform the clubhouse into an intimate late-afternoon Marseille pastis bar with a brushed zinc counter.',
+    badge: '★ 5-Seat Social L-Lounge · Bolted Lagun 360°',
+    title: '2. Le Salon Lagun',
+    img: './images/final_plan/final_02_lagun_lounge_interior.jpg?v=12',
+    imgCut: './images/final_plan/final_02_cutaway_lagun_lounge.jpg?v=12',
+    desc: 'Designed for hosting 5+ players after a match: a sweeping Riviera-blue woven linen L-banquette wraps the newly expanded left and back-right walls over Mark’s 4K matte-black oak floor, anchored by a zero-leg bolted Lagun 360° swivel oak table.',
     specs: [
-      ['1.32 m Clock', 'Mounted as a dramatic backlit "Oculus" filling the dark slatted 1.85 m back-right wall.'],
-      ['Pastis Bar', 'Full 1.92 m 4K brushed-metal Parisian zinc counter with subtle glass-ring patina, Provençal tile apron & brass footrail.'],
-      ['Seating & Floor', 'Classic 4K cream-and-limestone checkered bistro floor tiles, turned café bar stools & oak storage bench.'],
-      ['Lighting', 'Warm Edison festoon string lights tracing the exposed oak ceiling rafters.']
+      ['Bolted Lagun 360° Swivel Table', 'Brushed marine-aluminium swing arm bolted flush to the right banquette — pivots live in 3D between L-Dining, Bi-Fold Serving Bar & Stowed Open Floor!'],
+      ['Seamless 5-Seat L-Banquette & Ice Well', '1.88 m left wing + 0.76 m back-right wing in 4K plain-woven Riviera-blue linen bridged seamlessly by the flush lift-top corner ice cooler.'],
+      ['Medals, Trophies & Cassis Gallery', 'Bright 4K Provençal lime plaster upper walls & navy dado showcasing Mark’s medals, trophies, and vintage Cassis & Côte d’Azur prints.'],
+      ['Live Hobbit Hearth & Scoreboard', 'Elevated matte-black Hobbit wood stove on Welsh slate with stacked firewood plinth, limestone shield & oak pétanque boules rack.']
     ]
   },
   '03': {
-    badge: 'Sunlit Provençal Gallery · 4K Limestone Tiles',
-    title: '3. Salon de Provence',
-    img: './images/cycles/03_salon_provence_doorway.jpg?v=11',
-    desc: 'Bright 4K hand-troweled chalk plaster and warm French limestone floor tiles make the 5.99 m² footprint feel airy and calm — treating the Bristol Bus Station clock like a free-standing public-art sculpture in the 95° corner apex.',
+    badge: 'Parisian Aperitif Bar · 4K Brushed Zinc',
+    title: '3. L\'Atelier Zinc Bar',
+    img: './images/final_plan/final_03_atelier_bar_interior.jpg?v=12',
+    desc: 'Walk straight through the open 3-panel black bi-fold doors to a full brushed-metal Parisian zinc aperitif bar facing the garden — paired with illuminated oak bottle shelves, turned café stools, and a cognac leather banquette on the black oak floor.',
     specs: [
-      ['1.32 m Clock', 'Free-standing on a bespoke 34 cm French oak & forged steel gallery plinth in the apex, facing straight out the French doors.'],
-      ['Pastis Bar', 'Compact wall-mounted fold-down oak pastis secretary with anchored brass stays keeping maximum floor space open.'],
-      ['Seating & Floor', '4K warm Provençal limestone floor tiles, ticking-stripe woven linen banquette & 4K Carrara marble café table.'],
-      ['Details', 'Centered three-frame French travel gallery wall & potted indoor botanical beside the doorway.']
+      ['4K Brushed Zinc Bar Counter', '1.50 m Parisian zinc counter over charred oak joinery with brass footrail, chilled pastis glasses, Ricard pitcher & chrome ice bucket.'],
+      ['Illuminated Back-Bar Shelves', 'Warm LED-grazed oak shelves displaying pastis & Provence vintages directly opposite the open bi-folds.'],
+      ['Extended Left Leather Banquette', '1.80 m matte 4K cognac leather bench along the extended left wall beneath vintage Pastis du Midi & Le Boulodrome prints.'],
+      ['Black Oak Floor & Boules Rack', 'Crisp matte-black wide oak planks paired with the right-wall 6-boule rack & chalk slate scoreboard.']
     ]
   },
   '04': {
-    badge: 'Match-Day Hatch · 4K Bistro Tiles & Matte Leather',
-    title: '4. Le Comptoir Ouvert',
-    img: './images/cycles/04_bistrot_terrasse_doorway.jpg?v=11',
-    imgAlt: './images/cycles/04b_bistrot_serving_hatch.jpg?v=11',
-    altLabels: ['Inside Lounge', 'Outside Serving Hatch'],
-    desc: 'Warm 4K Provençal terracotta plaster and French checkered bistro tiles meet practical match-day hosting: the angled front-left picture window swings up as an awning hatch over a continuous indoor-outdoor pastis counter.',
+    badge: 'Heritage Boules Club · Racing Green & Leather',
+    title: '4. Le Club des Boulistes',
+    img: './images/final_plan/final_04_club_boulistes_interior.jpg?v=12',
+    desc: 'Deep French racing-green paneled timber walls over Mark’s matte-black stained oak floor create an ultra-cozy private boules club — furnished with matte 4K cognac & espresso leather armchairs, Carrara marble bistro table, and Hobbit stove.',
     specs: [
-      ['1.32 m Clock', 'Wall-mounted against hand-troweled 4K terracotta plaster with sleek anthracite & oak credenza below.'],
-      ['Serving Hatch', 'Open top-hinged glass awning sash on gas-strut stays over a pass-through oak bar counter with two veranda stools.'],
-      ['Seating & Floor', 'Two matte pebbled 4K cognac leather club armchairs on classic checkered French bistro tiles.'],
-      ['Details', 'Gold-framed Côte d\'Azur & Le Cordon Bleu prints, brass pendant light & indoor-outdoor match flow.']
+      ['Matte 4K Leather Club Chairs', 'Pair of sculpted cognac & dark club leather armchairs around a brass-rimmed 4K Carrara marble café table.'],
+      ['Extended Left Sideboard & Map', '1.68 m racing-green & honey-oak pastis sideboard beneath a gold-framed vintage Carte de Provence map.'],
+      ['Trophies, Medals & Live Stove', 'Brushed-brass trophy cups, hanging competition medals, framed French posters & glowing Hobbit stove in corner R0.'],
+      ['Zero-Window Intimacy', 'Rich moody club lighting with warm sloping oak rafters and dramatic daylight spilling in through the front-left black bi-folds.']
     ]
   },
   '05': {
-    badge: 'Bristol Station Meets French Rail · 4K Terrazzo',
-    title: '5. La Gare de Provence',
-    img: './images/cycles/05_gare_de_provence_doorway.jpg?v=11',
-    desc: 'A playful architectural nod to the clock\'s Bristol Bus Station heritage blended with golden-age French Riviera railway travel — 4K European station terrazzo flooring, olive wainscoting, steel gantry, and a rolling Ricard trolley.',
+    badge: 'Fireside Wine & Pastis Cellar · 4K Stone',
+    title: '5. L\'Atelier d\'Hiver',
+    img: './images/final_plan/final_05_atelier_hiver_interior.jpg?v=12',
+    desc: 'Warm 4K Luberon ochre plaster meets a full-height chiseled Provence limestone cellar wall and oak & black-iron bottle library — built for crisp autumn evenings beside the glowing Hobbit wood burner on Mark’s matte-black oak floor.',
     specs: [
-      ['1.32 m Clock', 'Suspended from a bold matte-black forged steel station gantry anchored cleanly below the apex rafters.'],
-      ['Pastis Service', 'Rolling brass & oak Ricard drinks trolley that wheels straight out through the open French doors to the piste!'],
-      ['Seating & Floor', '4K speckled European station terrazzo floor + classic slatted oak & iron waiting-room bench with brass luggage rack.'],
-      ['Details', 'Two-tone olive dado wainscot, 4K chalk plaster walls & twin framed vintage PLM Côte d\'Azur railway posters.']
-    ]
-  },
-  '06': {
-    badge: 'Provençal Wine & Pastis Cellar · 4K Terracotta',
-    title: '6. La Cave à Pastis & Vin',
-    img: './images/cycles/06_cave_provencale_doorway.jpg?v=11',
-    desc: 'Hand-dressed Provence limestone ashlar walls and authentic 4K kiln-fired terracotta tiles transform the clubhouse into an atmospheric village wine & pastis cellar — complete with a tall oak bottle library and Carrara marble tasting bar.',
-    specs: [
-      ['1.32 m Clock', 'Floating proudly against chiseled pale limestone ashlar with warm frosted-opal halo lighting.'],
-      ['Bottle Library', 'Floor-to-ceiling oak wine & pastis rack holding horizontal vintages plus top-shelf Ricard bottles & carafes.'],
-      ['Tasting Bar', 'High 4K Carrara marble bar table with turned café stools over authentic 4K terracotta floor tiles.'],
-      ['Details', 'Matte cognac leather tasting bench, wooden Provence wine crates, brass pendant & cool cellar atmosphere.']
-    ]
-  },
-  '07': {
-    badge: 'Heritage Boules Club · 4K Dark Herringbone',
-    title: '7. Le Club des Boulistes',
-    img: './images/cycles/07_club_boulistes_doorway.jpg?v=11',
-    desc: 'Deep French racing-green paneled timber wainscoting and 4K dark walnut herringbone parquet channel a classic Southern French boules club — balancing heritage character with matte club-leather comfort.',
-    specs: [
-      ['1.32 m Clock', 'Mounted dramatically on the dark racing-green paneled back-right wall, catching warm brass floor-lamp light.'],
-      ['Trophy & Map Wall', 'Three floating oak shelves displaying brushed-brass trophy cups, French travel volumes, boules & vintage Carte de Provence map.'],
-      ['Bar Credenza', 'Deep painted-green oak sideboard with brass handles, Ricard pitcher, anise bottle & chilled glasses.'],
-      ['Seating & Floor', '4K dark walnut herringbone oak parquet + pair of matte pebbled cognac & espresso club armchairs.']
-    ]
-  },
-  '08': {
-    badge: 'Coastal Social Lounge · 4K Oak & Terrazzo',
-    title: '8. La Cabane de Cassis',
-    img: './images/cycles/08_cabane_cassis_doorway.jpg?v=11',
-    desc: 'Crisp whitewashed coastal shiplap timber, 4K sun-bleached oak planks, and a wrap-around 6-seater woven linen banquette maximize seating for post-match tournaments — bringing the airy Mediterranean feel of Cassis into the garden.',
-    specs: [
-      ['1.32 m Clock', 'Centred high on bright whitewashed shiplap, glowing softly above the deep woven-linen seating.'],
-      ['6-Seater Banquette', 'Continuous L-shaped banquette in tactile 4K woven cream linen with deep brass-pull storage drawers underneath.'],
-      ['Palette & Art', 'Riviera-blue, Ricard-yellow & coral woven cushions paired with twin Cassis Calanques & PLM Côte d\'Azur prints.'],
-      ['Centre Table & Floor', '4K speckled terrazzo coffee table over wide 4K sun-bleached coastal oak flooring.']
-    ]
-  },
-  '09': {
-    badge: 'Four-Season Hearth Den · 4K Cabin Planks',
-    title: '9. L\'Atelier d\'Hiver',
-    img: './images/cycles/09_atelier_hiver_doorway.jpg?v=11',
-    desc: 'Designed for crisp autumn and winter boules matches: 4K Roussillon ochre lime plaster and rustic cabin planks meet a real cylindrical cast-iron corner wood stove glowing with charred logs and warm hearth flames.',
-    specs: [
-      ['Live-Fire Wood Stove', 'Matte forged-iron cylindrical poêle à bois on Welsh slate with visible glowing embers, charred oak logs & limestone heat shield.'],
-      ['Firewood Niche', 'Bespoke matte-black steel vertical log store stocked with split oak logs, doubling as a side-bar shelf for Ricard.'],
-      ['1.32 m Clock', 'Frosted-opal Bristol drum clock glowing warmly against sun-baked 4K Luberon ochre plaster (+66 mm below oak rafters).'],
-      ['Seating & Floor', '4K rustic timber cabin planks, matte cognac leather loveseat, fireside club chair & 4K Carrara marble table.']
-    ]
-  },
-  '10': {
-    badge: '★ Option A · Zero-Collision Yacht Smart · 4K Herringbone',
-    title: '10. La Maison Ricard · Yacht Smart',
-    img: './images/cycles/10_maison_ricard_doorway.jpg?v=11',
-    imgAlt: './images/cycles/10_cutaway_maison_ricard.jpg?v=11',
-    altLabels: ['Inside Doorway', 'Roof-Off Smart Layout'],
-    desc: 'Re-engineered from yacht & tiny-home principles with verified 100 mm vertical clearance between the raised drop-front wall bar and upward-lifting corner cooler — finished in 4K French herringbone oak, Ricard yellow plaster, woven linen & a glowing Hobbit micro wood stove!',
-    specs: [
-      ['Zero-Collision Open Floor & Floating Wall Bar', '100% open 4K herringbone oak floor below the back-right wall! Ergonomic waist-high floating Ricard drop-front bar clears the open cooler lid by +100 mm with anchored brass stays.'],
-      ['Gas-Strut Corner Marine Cooler & 2.04 m Slat Bed', 'Apex corner houses a yacht-style lift-top marine cooler aligned beside a full-length telescoping interlocking oak slat sofa-bed + folding oak window drop-leaf table.'],
-      ['Live-Fire Hobbit Micro-Stove & Wall-Hung Chairs', 'Elevated forged-iron Hobbit wood burner showing glowing embers & charred logs on an open firewood plinth + 2 wall-hung folding French bistro chairs over a 6-boule dock.'],
-      ['Medals, Trophies, Posters & Zero-Clip Clock', '10 competition medals, 4 trophies + winner\'s shield, Le Cordon Bleu, Grand Concours & Apéritif du Soleil posters, and the 1.32 m single-hand Bristol clock.']
-    ]
-  },
-  '11': {
-    badge: '★ Option B · 5-Seat L-Lounge + Bolted Lagun 360°',
-    title: '11. Le Salon Lagun · 5-Seat L-Clubhouse',
-    img: './images/cycles/11_lagun_l_clubhouse_doorway.jpg?v=11',
-    imgAlt: './images/cycles/11_cutaway_lagun_l_clubhouse.jpg?v=11',
-    altLabels: ['Inside Doorway', 'Roof-Off Lagun Layout'],
-    desc: 'Built for hosting 5+ friends around a 4K brushed-aluminum Lagun 360° articulating swivel-arm table (zero floor legs!) wrapped by a seamless tactile woven Riviera-blue L-banquette, flush corner marine ice well, wide 4K oak floor & live-fire Hobbit stove.',
-    specs: [
-      ['Authentic Lagun 360° Swivel-Arm Table (Zero Floor Legs)', 'Brushed marine-aluminum swing arm bolted flush to the stationary right bench — pivots live in 3D between L-Dining, Doorway Bar, and Stowed Double-Bed mode!'],
-      ['Seamless 5-Seat Woven L-Banquette & Ice Well', 'Continuous two-wing 4K woven Riviera-blue linen L-banquette bridged by a flush lift-top corner marine ice well + unobstructed telescoping double guest bed.'],
-      ['Live-Fire Hobbit Micro-Stove & Solid-Wall Stowage', 'Elevated cast-iron Hobbit wood burner with glowing hearth flames & mitered limestone corner shields, paired with 2 wall-hung folding French chairs & 6-boule dock.'],
-      ['Personal Gallery & Iconic Clock', 'Warm 4K hand-troweled Provençal plaster & Ricard royal-blue wainscot showcasing Mark\'s 10 medals, 4 trophies, French posters & frosted-opal 1.32 m Bristol clock.']
+      ['4K Limestone Cellar & Bottle Library', 'Full-height oak & matte-black steel pastis/wine shelving with integrated lower split-oak firewood bays against 4K stone ashlar.'],
+      ['Extended Cognac Leather Banquette', '1.84 m matte cognac leather lounge bench along the extended left wall beneath framed Provence Lavender fine art.'],
+      ['Glowing Matte-Black Hobbit Hearth', 'Elevated Hobbit wood burner on Welsh slate with live amber flames, charred logs & warm hearth glow reflecting off the black floor.'],
+      ['Match-Ready Pétanque Corner', 'Oak 6-boule display rack, red/yellow cochonnet jacks & hand-chalked BOULODROME scoreboard right beside the open bi-folds.']
     ]
   }
 };
 
-const TAB_ORDER = ['10','11','01','02','03','04','05','06','07','08','09'];
-let currentKey = '10';
-function selectConcept(key, btn) {
-  currentKey = key;
-  const c = CONCEPTS[key];
-  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
-  const target = btn || document.querySelector(`.tab[data-key="${key}"]`);
-  if (target) {
-    target.classList.add('active');
-    target.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
-  }
-  const mc = document.getElementById('mob-counter');
-  if (mc) mc.textContent = `${TAB_ORDER.indexOf(key) + 1} / ${TAB_ORDER.length}`;
-  document.getElementById('c-badge').textContent = c.badge;
-  document.getElementById('c-title').textContent = c.title;
-  document.getElementById('c-desc').textContent = c.desc;
-  document.getElementById('c-img').src = c.img;
-  document.getElementById('c-fly').href = './walkthrough/?concept=' + key + '&view=inside';
-  document.getElementById('c-doll').href = './walkthrough/?concept=' + key + '&view=dollhouse';
-  document.getElementById('c-360').href = './tour/tour_360.html?room=' + key;
-  document.getElementById('c-specs').innerHTML = c.specs.map(([k, v]) => `<li><strong>${k}:</strong> ${v}</li>`).join('');
-  const sub = document.getElementById('c-subtoggle');
-  if (c.imgAlt) {
+const FINAL_ORDER = ['01', '02', '03', '04', '05'];
+let curFinal = '01';
+function selectFinal(key, btn) {
+  curFinal = key;
+  const c = FINAL_CONCEPTS[key];
+  document.querySelectorAll('#final-tabs .tab').forEach(t => t.classList.remove('active'));
+  const target = btn || document.querySelector(`#final-tabs .tab[data-key="${key}"]`);
+  if (target) { target.classList.add('active'); target.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' }); }
+  const mc = document.getElementById('final-mob-counter');
+  if (mc) mc.textContent = `${FINAL_ORDER.indexOf(key) + 1} / ${FINAL_ORDER.length}`;
+  document.getElementById('f-badge').textContent = c.badge;
+  document.getElementById('f-title').textContent = c.title;
+  document.getElementById('f-desc').textContent = c.desc;
+  document.getElementById('f-img').src = c.img;
+  document.getElementById('f-fly').href = './walkthrough/?concept=' + key + '&view=inside';
+  document.getElementById('f-doll').href = './walkthrough/?concept=' + key + '&view=dollhouse';
+  document.getElementById('f-360').href = './tour/tour_360.html?room=' + key;
+  document.getElementById('f-specs').innerHTML = c.specs.map(([k, v]) => `<li><strong>${k}:</strong> ${v}</li>`).join('');
+  const sub = document.getElementById('f-subtoggle');
+  if (c.imgCut) {
     sub.style.display = 'flex';
-    const labels = c.altLabels || ['Inside View', 'Alternate View'];
-    document.getElementById('sub-in').textContent = labels[0];
-    document.getElementById('sub-out').textContent = labels[1];
-    document.getElementById('sub-in').classList.add('on');
-    document.getElementById('sub-out').classList.remove('on');
+    document.getElementById('fsub-in').classList.add('on');
+    document.getElementById('fsub-cut').classList.remove('on');
   } else {
     sub.style.display = 'none';
   }
 }
-
-function stepTab(delta) {
-  const idx = (TAB_ORDER.indexOf(currentKey) + delta + TAB_ORDER.length) % TAB_ORDER.length;
-  selectConcept(TAB_ORDER[idx]);
+function stepFinalTab(delta) {
+  const idx = (FINAL_ORDER.indexOf(curFinal) + delta + FINAL_ORDER.length) % FINAL_ORDER.length;
+  selectFinal(FINAL_ORDER[idx]);
+}
+function setFinalView(mode) {
+  const c = FINAL_CONCEPTS[curFinal];
+  if (!c || !c.imgCut) return;
+  document.getElementById('f-img').src = (mode === 'cut') ? c.imgCut : c.img;
+  document.getElementById('fsub-in').classList.toggle('on', mode === 'in');
+  document.getElementById('fsub-cut').classList.toggle('on', mode === 'cut');
 }
 
-function setHatchView(mode) {
-  const c = CONCEPTS[currentKey];
-  if (!c || !c.imgAlt) return;
-  document.getElementById('c-img').src = mode === 'out' ? c.imgAlt : c.img;
-  document.getElementById('sub-in').classList.toggle('on', mode === 'in');
-  document.getElementById('sub-out').classList.toggle('on', mode === 'out');
+const ARCHIVE_CONCEPTS = {
+  '10': { title: '10. La Maison Ricard · Yacht Smart (Earlier Shell)', img: './images/cycles/10_maison_ricard_doorway.jpg?v=11', desc: 'Original Pass-8B zero-collision Yacht Smart layout on 4K herringbone oak with interior back-left clock, lift-top cooler, floating wall bar & Hobbit stove.' },
+  '11': { title: '11. Le Salon Lagun · 5-Seat L-Lounge (Earlier Shell)', img: './images/cycles/11_lagun_l_clubhouse_doorway.jpg?v=11', desc: 'Original Pass-8B 5-seat Riviera-blue L-banquette with bolted Lagun 360° swivel table, corner ice well & Hobbit stove.' },
+  '01': { title: '1. Le Café Ricard (Earlier Shell)', img: './images/cycles/01_cafe_ricard_doorway.jpg?v=11', desc: 'Classic Provençal café on 4K herringbone oak with Ricard-navy slat clock wall & glass-front chiller.' },
+  '02': { title: '2. L\'Atelier du Boulodrome (Earlier Shell)', img: './images/cycles/02_atelier_bar_doorway.jpg?v=11', desc: 'Marseille brushed zinc bar over 4K French checkered bistro floor tiles.' },
+  '03': { title: '3. Salon de Provence (Earlier Shell)', img: './images/cycles/03_salon_provence_doorway.jpg?v=11', desc: 'Sunlit chalk plaster, 4K limestone tiles & free-standing gallery plinth clock.' },
+  '04': { title: '4. Le Comptoir Ouvert · Serving Hatch (Earlier Shell)', img: './images/cycles/04_bistrot_terrasse_doorway.jpg?v=11', desc: 'Original serving-hatch awning window & terracotta plaster lounge prior to removing windows.' },
+  '05': { title: '5. La Gare de Provence (Earlier Shell)', img: './images/cycles/05_gare_de_provence_doorway.jpg?v=11', desc: 'Station terrazzo floor, steel gantry clock frame & rolling brass drinks trolley.' },
+  '06': { title: '6. La Cave à Pastis & Vin (Earlier Shell)', img: './images/cycles/06_cave_provencale_doorway.jpg?v=11', desc: '4K limestone ashlar walls, terracotta floor tiles & floor-to-ceiling wine library.' },
+  '07': { title: '7. Le Club des Boulistes (Earlier Shell)', img: './images/cycles/07_club_boulistes_doorway.jpg?v=11', desc: 'Racing-green paneled walls, dark herringbone floor & matte club leather armchairs.' },
+  '08': { title: '8. La Cabane de Cassis (Earlier Shell)', img: './images/cycles/08_cabane_cassis_doorway.jpg?v=11', desc: 'Whitewashed coastal shiplap, 6-seater woven linen banquette & 4K terrazzo table.' },
+  '09': { title: '9. L\'Atelier d\'Hiver (Earlier Shell)', img: './images/cycles/09_atelier_hiver_doorway.jpg?v=11', desc: 'Four-season ochre plaster, rustic cabin planks & cylindrical cast-iron wood stove.' },
+};
+const ARCH_ORDER = ['10','11','01','02','03','04','05','06','07','08','09'];
+let curArch = '10';
+function selectArchive(key, btn) {
+  curArch = key;
+  const c = ARCHIVE_CONCEPTS[key];
+  document.querySelectorAll('#archive-tabs .tab').forEach(t => t.classList.remove('active'));
+  const target = btn || document.querySelector(`#archive-tabs .tab[data-key="${key}"]`);
+  if (target) target.classList.add('active');
+  document.getElementById('a-title').textContent = c.title;
+  document.getElementById('a-desc').textContent = c.desc;
+  document.getElementById('a-img').src = c.img;
+  document.getElementById('a-fly').href = './walkthrough/archive.html?concept=' + key + '&view=inside';
+  document.getElementById('a-360').href = './tour/archive_360.html?room=' + key;
+}
+function stepArchiveTab(delta) {
+  const idx = (ARCH_ORDER.indexOf(curArch) + delta + ARCH_ORDER.length) % ARCH_ORDER.length;
+  selectArchive(ARCH_ORDER[idx]);
 }
 
 function openLightbox(src) {
@@ -829,9 +749,10 @@ function openLightbox(src) {
 function closeLightbox() {
   document.getElementById('lightbox').classList.remove('open');
 }
-window.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeLightbox(); });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeLightbox(); });
 
-selectConcept('10', document.querySelector('.tab.active'));
+selectFinal('01');
+selectArchive('10');
 </script>
 </body>
 </html>

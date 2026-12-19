@@ -1,0 +1,393 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="robots" content="noindex, nofollow" />
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover" />
+<title>Mark's Boules Clubhouse — 360° Interactive Tour</title>
+<style>
+  :root {
+    --bg: rgba(14, 21, 34, 0.86);
+    --border: rgba(255, 255, 255, 0.16);
+    --gold: #f0b408;
+    --ink: #0f1724;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html,body { margin:0; height:100%; overflow:hidden; background:#101620; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color:#fff; user-select:none; -webkit-user-select:none; }
+  canvas { display:block; width:100vw; height:100vh; cursor:grab; touch-action:none; }
+  canvas:active { cursor:grabbing; }
+
+  #hud-top {
+    position:fixed;
+    top:max(10px, env(safe-area-inset-top)); left:10px; right:10px;
+    display:flex; align-items:center; justify-content:space-between; gap:8px;
+    pointer-events:none; z-index:15;
+  }
+  a.pill {
+    display:inline-flex; align-items:center; gap:5px;
+    background:var(--bg); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px);
+    color:#eef4fc; border:1px solid var(--border); border-radius:10px;
+    padding:7px 12px; font-size:12.5px; font-weight:700; text-decoration:none;
+    pointer-events:auto; white-space:nowrap;
+  }
+  a.pill.ar { background:#183a76; border-color:rgba(240,180,8,.45); }
+
+  #status {
+    position:fixed; top:50%; left:50%; transform:translate(-50%,-50%);
+    background:rgba(16,22,32,.88); padding:10px 18px; border-radius:999px;
+    font-size:13px; color:#f0b408; pointer-events:none;
+    transition:opacity .25s; opacity:0; border:1px solid rgba(255,255,255,.14); z-index:18;
+  }
+  #status.show { opacity:1; }
+
+  /* Mobile-first swipeable bottom room dock */
+  .bottom-hud {
+    position:fixed;
+    bottom:max(10px, env(safe-area-inset-bottom)); left:10px; right:10px;
+    display:flex; flex-direction:column; align-items:center; gap:6px;
+    pointer-events:none; z-index:20;
+  }
+  .hint {
+    background:rgba(14,21,34,.76); padding:4px 12px; border-radius:999px;
+    font-size:11px; color:#d8e2ee; border:1px solid rgba(255,255,255,.12);
+    transition:opacity .35s;
+  }
+  .hint.fade { opacity:0; }
+  .picker-dock {
+    width:100%; max-width:680px;
+    background:var(--bg); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px);
+    border:1px solid var(--border); border-radius:16px;
+    padding:6px 7px 7px; pointer-events:auto;
+    box-shadow:0 10px 30px rgba(8,14,26,.42);
+    touch-action:pan-y;
+  }
+  .dock-row { display:flex; align-items:center; gap:6px; }
+  .step-btn {
+    width:38px; height:38px; flex-shrink:0; border-radius:11px;
+    background:rgba(255,255,255,.11); color:#fff; border:1px solid rgba(255,255,255,.18);
+    font-size:20px; font-weight:700; display:flex; align-items:center; justify-content:center; cursor:pointer;
+  }
+  .step-btn:active { background:var(--gold); color:var(--ink); }
+  .picker-trigger {
+    flex:1; min-width:0; height:38px;
+    display:flex; align-items:center; justify-content:space-between; gap:8px;
+    background:rgba(255,255,255,.08); border:1px solid rgba(240,180,8,.38);
+    border-radius:11px; padding:0 10px; color:#fff; cursor:pointer; text-align:left;
+  }
+  .picker-main { display:flex; align-items:center; gap:7px; min-width:0; }
+  .picker-count { background:var(--gold); color:var(--ink); font-size:11px; font-weight:800; padding:2px 7px; border-radius:999px; flex-shrink:0; }
+  .picker-name { font-size:12.5px; font-weight:800; color:#fff; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .picker-all { font-size:11px; font-weight:700; color:#ffe07a; white-space:nowrap; flex-shrink:0; background:rgba(240,180,8,.14); padding:3px 7px; border-radius:7px; }
+  .dock-dots { display:flex; align-items:center; justify-content:center; gap:5px; margin-top:6px; }
+  .dot-btn { width:6px; height:6px; padding:0; border-radius:999px; border:none; background:rgba(255,255,255,.28); cursor:pointer; transition:width .2s, background .2s; }
+  .dot-btn.on { width:18px; background:var(--gold); }
+
+  /* Slide-up 360 room photo gallery sheet */
+  #sheet-backdrop {
+    position:fixed; inset:0; z-index:40; background:rgba(8,13,24,.56);
+    backdrop-filter:blur(4px); -webkit-backdrop-filter:blur(4px);
+    opacity:0; pointer-events:none; transition:opacity .24s;
+  }
+  #sheet-backdrop.open { opacity:1; pointer-events:auto; }
+  #room-sheet {
+    position:fixed; left:0; right:0; bottom:0; z-index:41; max-height:76vh;
+    background:rgba(13,22,39,.96); backdrop-filter:blur(18px); -webkit-backdrop-filter:blur(18px);
+    border-top:1px solid rgba(255,255,255,.18); border-radius:22px 22px 0 0;
+    padding:10px 14px max(18px, env(safe-area-inset-bottom));
+    display:flex; flex-direction:column; gap:10px;
+    transform:translateY(105%); transition:transform .28s cubic-bezier(.22,1,.36,1);
+    box-shadow:0 -16px 48px rgba(0,0,0,.55);
+  }
+  #room-sheet.open { transform:translateY(0); }
+  .sheet-grab { width:40px; height:4px; border-radius:99px; background:rgba(255,255,255,.28); margin:0 auto; }
+  .sheet-head { display:flex; align-items:center; justify-content:space-between; }
+  .sheet-head strong { font-size:15px; color:#fff; }
+  .sheet-head span { font-size:12px; color:#b7c6dd; display:block; }
+  .sheet-close { width:32px; height:32px; border-radius:99px; background:rgba(255,255,255,.12); color:#fff; border:none; font-size:16px; font-weight:700; cursor:pointer; }
+  .sheet-grid {
+    overflow-y:auto; -webkit-overflow-scrolling:touch;
+    display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:10px; padding-bottom:8px;
+  }
+  @media (min-width: 680px) {
+    #room-sheet { max-width:780px; margin:0 auto; }
+    .sheet-grid { grid-template-columns:repeat(3, minmax(0, 1fr)); }
+  }
+  .sheet-card {
+    background:rgba(255,255,255,.06); border:1.5px solid rgba(255,255,255,.14);
+    border-radius:13px; overflow:hidden; padding:0; text-align:left; color:#fff; cursor:pointer;
+    display:flex; flex-direction:column;
+  }
+  .sheet-card.on { border-color:var(--gold); box-shadow:0 0 0 2px rgba(240,180,8,.30); }
+  .sheet-card img { width:100%; aspect-ratio:16 / 10; object-fit:cover; display:block; background:#10192b; }
+  .sheet-cap { padding:7px 8px 8px; }
+  .sheet-cap b { display:block; font-size:12px; color:#fff; line-height:1.25; }
+  .sheet-cap small { display:block; font-size:10.5px; color:#b9c8df; margin-top:2px; }
+  .sheet-card.on .sheet-cap b { color:#ffe07a; }
+</style>
+</head>
+<body>
+
+<div id="hud-top">
+  <a class="pill" href="../">← Hub</a>
+  <div style="display:flex;gap:6px;">
+    <a class="pill" id="btn-3d-link" href="../walkthrough/archive.html?concept=10&view=inside">3D Fly-Through (Archive)</a>
+    <a class="pill ar" rel="ar" href="../ar/marks_clubhouse_ar.usdz">1:1 AR</a>
+  </div>
+</div>
+
+<div id="status" class="show">Loading 360° view…</div>
+<canvas id="gl"></canvas>
+
+<div class="bottom-hud">
+  <div class="hint" id="hint">Drag to look 360° · Swipe bar below or tap All 12 views</div>
+  <div class="picker-dock" id="picker-dock">
+    <div class="dock-row">
+      <button class="step-btn" onclick="stepRoom(-1)" aria-label="Previous 360 view">‹</button>
+      <button class="picker-trigger" id="picker-trigger" onclick="openSheet()" aria-label="Choose from all 12 360 views">
+        <span class="picker-main">
+          <span class="picker-count" id="picker-count">1 / 12</span>
+          <span class="picker-name" id="picker-name">Le Café Ricard</span>
+        </span>
+        <span class="picker-all">All 12 ▴</span>
+      </button>
+      <button class="step-btn" onclick="stepRoom(1)" aria-label="Next 360 view">›</button>
+    </div>
+    <div class="dock-dots" id="dock-dots"></div>
+  </div>
+</div>
+
+<div id="sheet-backdrop" onclick="closeSheet()"></div>
+<div id="room-sheet" role="dialog" aria-label="Choose 360 view">
+  <div class="sheet-grab"></div>
+  <div class="sheet-head">
+    <div>
+      <strong>Choose 360° Panorama (12 Views)</strong>
+      <span>Tap any of the 11 clubhouse interiors or the outdoor decking</span>
+    </div>
+    <button class="sheet-close" onclick="closeSheet()" aria-label="Close">✕</button>
+  </div>
+  <div class="sheet-grid" id="sheet-grid"></div>
+</div>
+
+<script>
+const ROOMS = [
+  { id: '01', name: 'Le Café Ricard',        tag: 'Herringbone Oak · Glass Fridge',     file: './pano_360_01_cafe_ricard.jpg?v=11',      thumb: '../images/cycles/01_cafe_ricard_doorway.jpg?v=11',      yaw: -0.15, pitch: -0.05 },
+  { id: '02', name: 'L\'Atelier Bar',        tag: 'Brushed Zinc Bar · Bistro Tiles',    file: './pano_360_02_atelier_bar.jpg?v=11',      thumb: '../images/cycles/02_atelier_bar_doorway.jpg?v=11',      yaw: 0.05,  pitch: -0.04 },
+  { id: '03', name: 'Salon de Provence',     tag: 'Limestone Tiles · Plinth Clock',     file: './pano_360_03_salon_provence.jpg?v=11',   thumb: '../images/cycles/03_salon_provence_doorway.jpg?v=11',   yaw: 0.0,   pitch: -0.05 },
+  { id: '04', name: 'Le Comptoir Ouvert',    tag: 'Serving Hatch · Bistro Tiles',       file: './pano_360_04_bistrot_terrasse.jpg?v=11', thumb: '../images/cycles/04_bistrot_terrasse_doorway.jpg?v=11', yaw: -0.10, pitch: -0.05 },
+  { id: '05', name: 'La Gare de Provence',   tag: 'Terrazzo · Station Gantry Clock',    file: './pano_360_05_gare_de_provence.jpg?v=11', thumb: '../images/cycles/05_gare_de_provence_doorway.jpg?v=11', yaw: 0.0,   pitch: -0.05 },
+  { id: '06', name: 'La Cave à Pastis',      tag: '4K Terracotta · Wine Cellar',        file: './pano_360_06_cave_provencale.jpg?v=11',  thumb: '../images/cycles/06_cave_provencale_doorway.jpg?v=11',  yaw: -0.10, pitch: -0.05 },
+  { id: '07', name: 'Le Club des Boulistes', tag: 'Dark Herringbone · Trophies',        file: './pano_360_07_club_boulistes.jpg?v=11',   thumb: '../images/cycles/07_club_boulistes_doorway.jpg?v=11',   yaw: 0.05,  pitch: -0.05 },
+  { id: '08', name: 'La Cabane de Cassis',   tag: 'Coastal Oak · Terrazzo · L-Lounge',  file: './pano_360_08_cabane_cassis.jpg?v=11',    thumb: '../images/cycles/08_cabane_cassis_doorway.jpg?v=11',    yaw: -0.10, pitch: -0.05 },
+  { id: '09', name: 'L\'Atelier d\'Hiver',   tag: 'Cabin Planks · Live Wood Stove',     file: './pano_360_09_atelier_hiver.jpg?v=11',    thumb: '../images/cycles/09_atelier_hiver_doorway.jpg?v=11',    yaw: -0.05, pitch: -0.05 },
+  { id: '10', name: '★ Ricard Yacht',        tag: 'Herringbone · Wall Bar · Cooler',    file: './pano_360_10_maison_ricard.jpg?v=11',    thumb: '../images/cycles/10_maison_ricard_doorway.jpg?v=11',    yaw: -0.08, pitch: -0.05 },
+  { id: '11', name: '★ Le Salon Lagun',      tag: '5-Seat L-Lounge · Bolted Lagun',     file: './pano_360_11_lagun_l_clubhouse.jpg?v=11',thumb: '../images/cycles/11_lagun_l_clubhouse_doorway.jpg?v=11',yaw: -0.08, pitch: -0.05 },
+  { id: 'dk', name: 'Decking & Piste',       tag: 'Garden · Stream · Boules Piste',     file: './pano_360_decking_piste.jpg?v=11',       thumb: '../images/cycles/00_exterior_golden_hour.jpg?v=11',     yaw: 0.0,   pitch: -0.06 },
+];
+const ROOM_BY_ID = Object.fromEntries(ROOMS.map((r, i) => [r.id, { ...r, idx: i }]));
+let activeId = '10';
+
+const dotsEl = document.getElementById('dock-dots');
+const gridEl = document.getElementById('sheet-grid');
+ROOMS.forEach((r, idx) => {
+  const d = document.createElement('button');
+  d.className = 'dot-btn';
+  d.id = 'dot-' + r.id;
+  d.setAttribute('aria-label', r.name);
+  d.onclick = () => loadPano(r.id);
+  dotsEl.appendChild(d);
+
+  const card = document.createElement('button');
+  card.className = 'sheet-card';
+  card.id = 'sc-' + r.id;
+  card.innerHTML = `<img src="${r.thumb}" loading="lazy" alt="${r.name}" /><div class="sheet-cap"><b>${r.name}</b><small>${r.tag}</small></div>`;
+  card.onclick = () => { loadPano(r.id); closeSheet(); };
+  gridEl.appendChild(card);
+});
+
+function openSheet() {
+  document.getElementById('hint')?.classList.add('fade');
+  document.getElementById('sheet-backdrop').classList.add('open');
+  document.getElementById('room-sheet').classList.add('open');
+}
+function closeSheet() {
+  document.getElementById('sheet-backdrop').classList.remove('open');
+  document.getElementById('room-sheet').classList.remove('open');
+}
+function stepRoom(delta) {
+  document.getElementById('hint')?.classList.add('fade');
+  const cur = ROOM_BY_ID[activeId]?.idx ?? 0;
+  const next = ROOMS[(cur + delta + ROOMS.length) % ROOMS.length];
+  loadPano(next.id);
+}
+
+(() => {
+  const dock = document.getElementById('picker-dock');
+  let sx = 0, sy = 0, swiping = false;
+  dock.addEventListener('pointerdown', (e) => { sx = e.clientX; sy = e.clientY; swiping = true; });
+  dock.addEventListener('pointerup', (e) => {
+    if (!swiping) return;
+    swiping = false;
+    const dx = e.clientX - sx, dy = e.clientY - sy;
+    if (Math.abs(dx) > 34 && Math.abs(dx) > Math.abs(dy)) stepRoom(dx < 0 ? 1 : -1);
+    else if (dy < -34 && Math.abs(dy) > Math.abs(dx)) openSheet();
+  });
+})();
+
+const canvas = document.getElementById('gl');
+const statusEl = document.getElementById('status');
+const gl = canvas.getContext('webgl2', { antialias: true }) || canvas.getContext('webgl', { antialias: true }) || canvas.getContext('experimental-webgl');
+
+const vs = `attribute vec2 aPos; varying vec2 vUv; void main() { vUv = aPos; gl_Position = vec4(aPos, 0.0, 1.0); }`;
+const fs = `
+precision highp float;
+varying vec2 vUv;
+uniform sampler2D uTex;
+uniform float uYaw; uniform float uPitch; uniform float uFov; uniform float uAspect;
+const float PI = 3.141592653589793;
+void main() {
+  float t = tan(radians(uFov) * 0.5);
+  vec3 dir = normalize(vec3(vUv.x * uAspect * t, vUv.y * t, -1.0));
+  float cp = cos(uPitch), sp = sin(uPitch);
+  dir = vec3(dir.x, dir.y * cp - dir.z * sp, dir.y * sp + dir.z * cp);
+  float cy = cos(uYaw), sy = sin(uYaw);
+  dir = vec3(dir.x * cy + dir.z * sy, dir.y, -dir.x * sy + dir.z * cy);
+  float lon = atan(dir.x, -dir.z);
+  float lat = asin(clamp(dir.y, -1.0, 1.0));
+  vec2 uv = vec2(fract(lon / (2.0 * PI) + 0.5), clamp(0.5 - lat / PI, 0.001, 0.999));
+  gl_FragColor = texture2D(uTex, uv);
+}`;
+
+function compile(type, src) {
+  const s = gl.createShader(type);
+  gl.shaderSource(s, src);
+  gl.compileShader(s);
+  if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s));
+  return s;
+}
+const prog = gl.createProgram();
+gl.attachShader(prog, compile(gl.VERTEX_SHADER, vs));
+gl.attachShader(prog, compile(gl.FRAGMENT_SHADER, fs));
+gl.linkProgram(prog);
+gl.useProgram(prog);
+
+const buf = gl.createBuffer();
+gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 1,-1, -1,1, -1,1, 1,-1, 1,1]), gl.STATIC_DRAW);
+const loc = gl.getAttribLocation(prog, 'aPos');
+gl.enableVertexAttribArray(loc);
+gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+
+const tex = gl.createTexture();
+gl.bindTexture(gl.TEXTURE_2D, tex);
+// CLAMP_TO_EDGE on BOTH axes is mandatory for non-power-of-two (3200x1600) textures in WebGL 1!
+gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+
+const uYaw = gl.getUniformLocation(prog, 'uYaw');
+const uPitch = gl.getUniformLocation(prog, 'uPitch');
+const uFov = gl.getUniformLocation(prog, 'uFov');
+const uAspect = gl.getUniformLocation(prog, 'uAspect');
+
+let yaw = 0.0, pitch = -0.05, fov = window.innerWidth < window.innerHeight ? 88.0 : 72.0, ready = false;
+const cache = {};
+
+function resize() {
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  canvas.width = Math.floor(window.innerWidth * dpr);
+  canvas.height = Math.floor(window.innerHeight * dpr);
+  gl.viewport(0, 0, canvas.width, canvas.height);
+}
+window.addEventListener('resize', resize);
+resize();
+
+function applyImg(img) {
+  gl.bindTexture(gl.TEXTURE_2D, tex);
+  gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img);
+  ready = true;
+  statusEl.classList.remove('show');
+}
+
+function loadPano(key) {
+  const cfg = ROOM_BY_ID[key] || ROOM_BY_ID['10'];
+  activeId = cfg.id;
+  document.getElementById('picker-count').textContent = `${cfg.idx + 1} / ${ROOMS.length}`;
+  document.getElementById('picker-name').textContent = cfg.name;
+  document.querySelectorAll('.dot-btn').forEach(b => b.classList.remove('on'));
+  document.getElementById('dot-' + cfg.id)?.classList.add('on');
+  document.querySelectorAll('.sheet-card').forEach(c => c.classList.remove('on'));
+  document.getElementById('sc-' + cfg.id)?.classList.add('on');
+  const link3d = document.getElementById('btn-3d-link');
+  if (link3d) {
+    link3d.href = cfg.id === 'dk'
+      ? '../walkthrough/archive.html?concept=10&view=aerial'
+      : `../walkthrough/archive.html?concept=${cfg.id}&view=inside`;
+  }
+
+  yaw = cfg.yaw; pitch = cfg.pitch;
+  if (cache[cfg.id]) { applyImg(cache[cfg.id]); return; }
+  statusEl.textContent = `Loading ${cfg.name}…`;
+  statusEl.classList.add('show');
+  const img = new Image();
+  img.crossOrigin = 'anonymous';
+  img.onload = () => { cache[cfg.id] = img; applyImg(img); };
+  img.onerror = () => { statusEl.textContent = 'Failed to load panorama'; };
+  img.src = cfg.file;
+}
+
+const pointers = new Map();
+let dragging = false, sx = 0, sy = 0, syaw = 0, spitch = 0, pinchDist = 0, pinchFov = 74;
+canvas.addEventListener('pointerdown', (e) => {
+  document.getElementById('hint')?.classList.add('fade');
+  pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+  canvas.setPointerCapture(e.pointerId);
+  if (pointers.size === 1) { dragging = true; sx = e.clientX; sy = e.clientY; syaw = yaw; spitch = pitch; }
+  else if (pointers.size === 2) {
+    dragging = false;
+    const pts = Array.from(pointers.values());
+    pinchDist = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
+    pinchFov = fov;
+  }
+});
+canvas.addEventListener('pointermove', (e) => {
+  if (!pointers.has(e.pointerId)) return;
+  pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+  if (pointers.size === 2) {
+    const pts = Array.from(pointers.values());
+    const d = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
+    if (pinchDist > 10) fov = Math.max(38, Math.min(100, pinchFov * (pinchDist / d)));
+    return;
+  }
+  if (!dragging) return;
+  yaw = syaw - (e.clientX - sx) * 0.0048;
+  pitch = Math.max(-1.35, Math.min(1.35, spitch + (e.clientY - sy) * 0.0048));
+});
+const endPtr = (e) => { pointers.delete(e.pointerId); if (pointers.size === 0) dragging = false; };
+canvas.addEventListener('pointerup', endPtr);
+canvas.addEventListener('pointercancel', endPtr);
+canvas.addEventListener('wheel', (e) => { fov = Math.max(38, Math.min(100, fov + e.deltaY * 0.04)); }, { passive: true });
+window.addEventListener('keydown', (e) => {
+  if (e.key === 'ArrowLeft') yaw -= 0.12;
+  if (e.key === 'ArrowRight') yaw += 0.12;
+  if (e.key === 'ArrowUp') pitch = Math.min(1.35, pitch + 0.08);
+  if (e.key === 'ArrowDown') pitch = Math.max(-1.35, pitch - 0.08);
+});
+
+function draw() {
+  requestAnimationFrame(draw);
+  if (!ready) return;
+  gl.uniform1f(uYaw, yaw);
+  gl.uniform1f(uPitch, pitch);
+  gl.uniform1f(uFov, fov);
+  gl.uniform1f(uAspect, canvas.width / Math.max(1, canvas.height));
+  gl.drawArrays(gl.TRIANGLES, 0, 6);
+}
+
+const initRoom = new URLSearchParams(location.search).get('room') || '10';
+loadPano(ROOM_BY_ID[initRoom] ? initRoom : '10');
+draw();
+</script>
+</body>
+</html>
