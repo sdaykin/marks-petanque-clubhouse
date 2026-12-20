@@ -976,10 +976,11 @@
   <div class="ideas-top">
     <div class="ideas-tabs" role="tablist">
       <button class="itab on" data-step="0" role="tab" aria-selected="true" onclick="goIdeaStep(0)">Roof</button>
-      <button class="itab" data-step="1" role="tab" aria-selected="false" onclick="goIdeaStep(1)">Warmer</button>
-      <button class="itab" data-step="2" role="tab" aria-selected="false" onclick="goIdeaStep(2)">Table</button>
-      <button class="itab" data-step="3" role="tab" aria-selected="false" onclick="goIdeaStep(3)">Plants</button>
-      <button class="itab" data-step="4" role="tab" aria-selected="false" onclick="goIdeaStep(4)">Summary</button>
+      <button class="itab" data-step="1" role="tab" aria-selected="false" onclick="goIdeaStep(1)">Clock side</button>
+      <button class="itab" data-step="2" role="tab" aria-selected="false" onclick="goIdeaStep(2)">Warmer</button>
+      <button class="itab" data-step="3" role="tab" aria-selected="false" onclick="goIdeaStep(3)">Table</button>
+      <button class="itab" data-step="4" role="tab" aria-selected="false" onclick="goIdeaStep(4)">Plants</button>
+      <button class="itab" data-step="5" role="tab" aria-selected="false" onclick="goIdeaStep(5)">Summary</button>
     </div>
     <button class="opt-close" onclick="toggleIdeasCard(false)" aria-label="Close">✕</button>
   </div>
@@ -994,6 +995,16 @@
   </div>
 
   <div class="idea-pane" data-pane="1">
+    <p class="idea-q">Protect the clock side from wind &amp; driving rain?</p>
+    <div class="opt-seg" role="group" aria-label="Right clock side wall">
+      <button class="obtn on" data-shield="open" onclick="setClockShield('open')">Open</button>
+      <button class="obtn" data-shield="short" onclick="setClockShield('short')">Short Wing</button>
+      <button class="obtn" data-shield="full" onclick="setClockShield('full')">Full Cover</button>
+    </div>
+    <p class="opt-note" id="shield-note">Open right side as now — clean outlook onto the stone wall and flower border.</p>
+  </div>
+
+  <div class="idea-pane" data-pane="2">
     <p class="idea-q">How would you like to warm boules by the radiator?</p>
     <div class="opt-seg" role="group" aria-label="Boule warming rack">
       <button class="obtn on" data-warmer="A" onclick="setWarmer('A')">Brass Rails</button>
@@ -1003,7 +1014,7 @@
     <p class="opt-note" id="warmer-note">Recommended — open brass rails give the best warm airflow, plus a small cup for the jacks.</p>
   </div>
 
-  <div class="idea-pane" data-pane="2">
+  <div class="idea-pane" data-pane="3">
     <p class="idea-q">Fold-up table &amp; chairs — hung inside or out on deck?</p>
     <div class="opt-seg" role="group" aria-label="Outdoor table placement">
       <button class="obtn on" data-table="stored" onclick="setTableState('stored', true)">Hung on Wall</button>
@@ -1012,7 +1023,7 @@
     <p class="opt-note" id="table-note">Table and 2 chairs hang flat beside the brass hook holding your 2 pétanque circles.</p>
   </div>
 
-  <div class="idea-pane" data-pane="3">
+  <div class="idea-pane" data-pane="4">
     <p class="idea-q">Which garden planting style do you prefer?</p>
     <div class="opt-seg" role="group" aria-label="Garden planting variations">
       <button class="obtn on" data-plant="provence" onclick="setPlanting('provence')">Provence</button>
@@ -1028,13 +1039,14 @@
     </div>
   </div>
 
-  <div class="idea-pane" data-pane="4">
+  <div class="idea-pane" data-pane="5">
     <p class="idea-q">Your chosen build setup</p>
     <div class="summary-grid">
       <div class="sum-pill"><div class="sum-k">Roof Cover</div><div class="sum-v" id="sum-roof">Standard Roof (770 mm)</div></div>
+      <div class="sum-pill"><div class="sum-k">Clock Side Wall</div><div class="sum-v" id="sum-shield">Open (as now)</div></div>
       <div class="sum-pill"><div class="sum-k">Boule Warmer</div><div class="sum-v" id="sum-warmer">Brass Rails</div></div>
       <div class="sum-pill"><div class="sum-k">Fold-Up Table</div><div class="sum-v" id="sum-table">Hung on Wall</div></div>
-      <div class="sum-pill"><div class="sum-k">Garden Plants</div><div class="sum-v" id="sum-plants">Provence</div></div>
+      <div class="sum-pill" style="grid-column:span 2;"><div class="sum-k">Garden Plants</div><div class="sum-v" id="sum-plants">Provence</div></div>
     </div>
     <div style="display:flex; gap:8px;">
       <button class="sum-copy-btn" id="btn-copy-choices" onclick="copyMyChoices()" style="flex:1;">Copy choices to send</button>
@@ -1044,7 +1056,7 @@
 
   <div class="ideas-nav">
     <button class="inav-btn" id="idea-prev" onclick="stepIdeas(-1)" disabled>← Back</button>
-    <span class="ideas-step-lbl" id="idea-step-lbl">Idea 1 of 4</span>
+    <span class="ideas-step-lbl" id="idea-step-lbl">Idea 1 of 5</span>
     <button class="inav-btn primary" id="idea-next" onclick="stepIdeas(1)">Next idea →</button>
   </div>
 </section>
@@ -1211,6 +1223,7 @@
         <h3>Selected Build Options (Live from 3D)</h3>
         <div class="spec-choice-grid">
           <div><strong>Roof:</strong> <span id="cs-roof">Standard Roof — 770 mm cantilever (0 posts)</span></div>
+          <div><strong>Clock Side Wall:</strong> <span id="cs-shield">Open right side (as now)</span></div>
           <div><strong>Boule Warmer:</strong> <span id="cs-warmer">Option A — Open brushed-brass rails (160 mm above rad)</span></div>
           <div><strong>Table &amp; Circles:</strong> <span id="cs-table">Wall-hung fold-up bistro set + 2 × 500 mm circles hook</span></div>
           <div><strong>Garden Planting:</strong> <span id="cs-plants">Provence (Olive pots, Hidcote lavender, Stipa, rosemary)</span></div>
@@ -1226,7 +1239,7 @@
             <tr><th>Left Boundary along Stream Railings (D–E)</th><td>4,600 mm angled boundary</td></tr>
             <tr><th>Rear-Right Fence Boundary (D–C)</th><td>2,350 mm angled back corner</td></tr>
             <tr><th>Left Decking Returns (E–F / F–A)</th><td>2,200 mm wing return · 1,450 mm left deck edge</td></tr>
-            <tr><th>Clubhouse Walls (5-sided)</th><td>Rear-right bar wall 1,996 mm · Right radiator wall 1,690 mm · Front-right clock wall 1,800 mm · Front-left bi-fold wall 1,803 mm · Left cedar wall <strong id="cs-leftwall">3,295 mm (incl. +800 mm extended wing)</strong></td></tr>
+            <tr><th>Clubhouse Walls (5-sided)</th><td>Rear-right bar wall 1,996 mm · Right radiator wall <strong id="cs-rightwall">1,690 mm (open right side)</strong> · Front-right clock wall 1,800 mm · Front-left bi-fold wall 1,803 mm · Left cedar wall <strong id="cs-leftwall">3,295 mm (incl. +800 mm extended wing)</strong></td></tr>
             <tr><th>Roof Mono-Pitch Slope (Front → Back)</th><td>5.1° fall · Rear roof height <strong>2,400 mm</strong> · Front eave height <strong id="cs-fronteave">2,740 mm (770 mm overhang, 0 posts)</strong></td></tr>
             <tr><th>3-Panel Bi-Fold Opening</th><td>1,620 mm wide × 2,040 mm high, recessed inside front-left wall (folds left)</td></tr>
             <tr><th>Feature Clock Aperture</th><td>Ø 1,320 mm circular recessed housing set flush into front-right cedar wall (centre 1,380 mm above deck)</td></tr>
@@ -1284,7 +1297,7 @@
       </div>
 
       <dl class="guide-list">
-        <div class="guide-row"><dt>Try ideas</dt><dd>Steps through 4 simple choices one at a time — <strong>Roof cover</strong>, <strong>Boule warmer</strong>, <strong>Fold-up table</strong>, and <strong>Garden plants</strong> — automatically moving the camera to show each one.</dd></div>
+        <div class="guide-row"><dt>Try ideas</dt><dd>Steps through 5 simple choices one at a time — <strong>Roof cover</strong>, <strong>Clock side wall</strong>, <strong>Boule warmer</strong>, <strong>Fold-up table</strong>, and <strong>Garden plants</strong> — automatically moving the camera to show each one.</dd></div>
         <div class="guide-row"><dt>Bottom bar</dt><dd>Jump straight to <strong>Outside</strong>, <strong>Garden</strong>, <strong>Inside</strong>, <strong>Roof off</strong>, <strong>Top view</strong>, or switch between <strong>Day</strong> and <strong>Evening</strong> lighting.</dd></div>
         <div class="guide-row"><dt>Photos &amp; 360°</dt><dd>Browse high-resolution photos or drag around full 360° views from the black decking and inside the Ricard bar. Pinch or double-tap any photo to zoom in.</dd></div>
         <div class="guide-row"><dt>Plans &amp; sizes</dt><dd>Pinch with two fingers (or double-tap) to zoom right into the floor plan and side elevations. In <strong>3D → Top view → Measure</strong>, tap any two spots to check a distance.</dd></div>
@@ -1351,6 +1364,7 @@ let activeMode = '3d';          // '3d' | 'views' | '360' | 'plans'
 let active3dPreset = 'pavilion';
 let isDusk = true;              // Opens in dramatic blue-hour Dusk (matches The Summer House!)
 let roofMode = 'standard';      // 'standard' (770 mm) | 'rain' (~1.84 m Rain Canopy)
+let clockShield = 'open';       // 'open' | 'short' (+770 mm wing) | 'full' (+1.84 m full side wall)
 let warmerOpt = 'A';            // 'A' (Brass Rails) | 'B' (Oak Tray) | 'C' (Rad Grille)
 let tableOpt = 'stored';        // 'stored' (Wall) | 'outside' (Black Decking)
 let plantOpt = 'provence';      // 'provence' | 'riviera' | 'kitchen'
@@ -1373,7 +1387,12 @@ let planDimsVisible = true;
 
 const ROOF_NOTES = {
   standard: 'Clean 770 mm overhang over the doors and clock — no posts needed.',
-  rain: 'Extended 1.84 m dry cover with 1 slim corner post — room to stand or sit out of the rain.',
+  rain: 'Extended 1.84 m dry cover — room to stand or sit out of the rain.',
+};
+const SHIELD_NOTES = {
+  open: 'Open right side as now — clean outlook onto the stone wall and flower border.',
+  short: 'Right cedar wing extends 770 mm to the roof edge — mirrors the left door wing and shields the clock.',
+  full: 'Full 1.84 m cedar side wall under the Rain Canopy — total wind & rain cover for clock and bench (zero posts).',
 };
 const WARMER_NOTES = {
   A: 'Recommended — open brass rails give the best warm airflow, plus a small cup for the jacks.',
@@ -1497,6 +1516,8 @@ const VIEWS_PLATES = [
   { id: 'front',      label: 'Daylight',   title: 'Golden Afternoon · 3-Panel Black Bi-Folds & 1.32 m Clock',        src: './images/final_plan/final_00_hero_golden_editorial.jpg?v=17' },
   { id: 'rain_dusk',  label: 'Rain Eve',   title: 'Rain Canopy Evening · 1.84 m Dry Cover, Café Table & 1 Post',     src: './images/final_plan/v3_rain_canopy_dusk.jpg?v=17' },
   { id: 'rain_day',   label: 'Rain Day',   title: 'Rain Canopy Afternoon · Sheltered Decking & Café Table',          src: './images/final_plan/v3_rain_canopy_golden.jpg?v=17' },
+  { id: 'shield_s',   label: 'Clock Wing', title: 'Clock Side Wing (+770 mm) · Matches Left Door Wing to Roofline',  src: './images/final_plan/v3_clock_shield_short.jpg?v=22' },
+  { id: 'shield_f',   label: 'Full Side',  title: 'Full Right Side Wall (+1.84 m) · Enclosed Clock & Bench Shelter', src: './images/final_plan/v3_clock_shield_full.jpg?v=22' },
   { id: 'bar',        label: 'Ricard Bar', title: 'Inside · Ricard Blue & Yellow Bar & Electric Radiator',           src: './images/final_plan/final_01_hero_ricard_optics_editorial.jpg?v=21' },
   { id: 'optics',     label: 'Optics',     title: 'Bar Detail · 8 Hanging Glasses Up & 4 Ricard Optics Down',        src: './images/final_plan/final_01b_ricard_optics_closeup.jpg?v=21' },
   { id: 'warmer_a',   label: 'Brass Rails',title: 'Boule Warmer · Open Brass Rails + Jack Cup above Radiator',       src: './images/final_plan/v3_warmer_a_brass_rails.jpg?v=17' },
@@ -1598,6 +1619,7 @@ function buildChoicesUrl() {
   const base = 'https://sdaykin.github.io/marks-petanque-clubhouse/';
   const p = new URLSearchParams();
   if (roofMode !== 'standard') p.set('roof', roofMode);
+  if (clockShield !== 'open') p.set('side', clockShield);
   if (warmerOpt !== 'A') p.set('warmer', warmerOpt);
   if (tableOpt !== 'stored') p.set('table', tableOpt);
   if (plantOpt !== 'provence') p.set('plants', plantOpt);
@@ -1605,31 +1627,56 @@ function buildChoicesUrl() {
   return qsStr ? `${base}?${qsStr}` : base;
 }
 function getChoicesReadable() {
-  const roofTxt = roofMode === 'rain' ? 'Rain Canopy (1.84 m cover, 1 post)' : 'Standard Roof (770 mm, no posts)';
+  const isRain = (roofMode === 'rain');
+  const fullSide = (clockShield === 'full');
+  const roofTxt = isRain
+    ? (fullSide ? 'Rain Canopy (1.84 m cover, 0 posts — supported by full right wall)' : 'Rain Canopy (1.84 m cover, 1 slim post)')
+    : 'Standard Roof (770 mm, no posts)';
+  const shieldTxt = {
+    open: 'Open right side (as now)',
+    short: 'Short Right Wing (+770 mm cedar wing to standard roofline)',
+    full: 'Full Right Side Wall (+1,840 mm cedar wall to Rain Canopy edge)',
+  }[clockShield];
   const warmerTxt = { A: 'Brass Rails (above radiator)', B: 'Oak Shelf (6 brass vents)', C: 'Radiator-Top Grille' }[warmerOpt];
   const tableTxt = tableOpt === 'outside' ? 'Out on Decking (+ wall circle hook)' : 'Hung on Wall (+ wall circle hook)';
   const plantTxt = { provence: 'Provence (Olives & Lavender)', riviera: 'Riviera (Agapanthus & Gold)', kitchen: 'Kitchen (Bay Trees & Herbs)' }[plantOpt];
-  return { roofTxt, warmerTxt, tableTxt, plantTxt };
+  return { roofTxt, shieldTxt, warmerTxt, tableTxt, plantTxt };
 }
 function syncSummaryUi() {
   const c = getChoicesReadable();
   const isRain = (roofMode === 'rain');
+  const fullSide = (clockShield === 'full');
   const sr = document.getElementById('sum-roof'); if (sr) sr.textContent = isRain ? 'Rain Canopy (1.84 m)' : 'Standard Roof (770 mm)';
+  const ssh = document.getElementById('sum-shield'); if (ssh) ssh.textContent = { open: 'Open (as now)', short: 'Short Wing (+770 mm)', full: 'Full Cover (+1.84 m)' }[clockShield];
   const sw = document.getElementById('sum-warmer'); if (sw) sw.textContent = { A: 'Brass Rails', B: 'Oak Shelf', C: 'Radiator Grille' }[warmerOpt];
   const st = document.getElementById('sum-table'); if (st) st.textContent = tableOpt === 'outside' ? 'Out on Decking' : 'Hung on Wall';
   const sp = document.getElementById('sum-plants'); if (sp) sp.textContent = { provence: 'Provence', riviera: 'Riviera', kitchen: 'Kitchen' }[plantOpt];
   const urlEl = document.getElementById('share-url'); if (urlEl) urlEl.value = buildChoicesUrl();
   const noteEl = document.getElementById('share-choices-note');
-  if (noteEl) noteEl.textContent = `Current choices: ${sr?.textContent} · ${sw?.textContent} · ${sp?.textContent}`;
+  if (noteEl) noteEl.textContent = `Current choices: ${sr?.textContent} · ${ssh?.textContent} · ${sw?.textContent} · ${sp?.textContent}`;
 
   const setTxt = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
   setTxt('cs-roof', c.roofTxt);
+  setTxt('cs-shield', c.shieldTxt);
   setTxt('cs-warmer', c.warmerTxt);
   setTxt('cs-table', c.tableTxt);
   setTxt('cs-plants', c.plantTxt);
+  setTxt('cs-rightwall', {
+    open: '1,690 mm (open right side past clock)',
+    short: '2,460 mm (incl. +770 mm right cedar clock wing)',
+    full: '3,530 mm (incl. +1,840 mm full right weather wall)',
+  }[clockShield]);
   setTxt('cs-leftwall', isRain ? '4,055 mm (incl. +1,560 mm extended Rain Canopy wing)' : '3,295 mm (incl. +800 mm extended wing)');
-  setTxt('cs-fronteave', isRain ? '2,830 mm (1,840 mm Rain Canopy overhang, 1 slim post)' : '2,740 mm (770 mm cantilever overhang, 0 posts)');
-  setTxt('cs-roofsupport', isRain ? 'Extended 1,840 mm mono-pitch canopy supported by extended left cedar wing wall + 1 slim 72 mm matte-black steel corner column at front-right (clear of bench & stone wall)' : 'Cantilevered timber/steel roof structure — zero front posts; left side supported by extended vertical cedar wing wall');
+  setTxt('cs-fronteave', isRain
+    ? (fullSide ? '2,830 mm (1,840 mm Rain Canopy overhang, 0 posts)' : '2,830 mm (1,840 mm Rain Canopy overhang, 1 slim post)')
+    : '2,740 mm (770 mm cantilever overhang, 0 posts)');
+  setTxt('cs-roofsupport', isRain
+    ? (fullSide
+        ? 'Extended 1,840 mm mono-pitch canopy supported cleanly by BOTH extended vertical cedar side walls (left +1,560 mm wing & right +1,840 mm full wall) — zero front posts required'
+        : 'Extended 1,840 mm mono-pitch canopy supported by extended left cedar wing wall + 1 slim 72 mm matte-black steel corner column at front-right (clear of bench & stone wall)')
+    : (clockShield === 'short'
+        ? 'Cantilevered timber/steel roof structure — zero front posts; symmetrically framed by extended +800 mm left door wing & +770 mm right clock wing'
+        : 'Cantilevered timber/steel roof structure — zero front posts; left side supported by extended vertical cedar wing wall'));
   setTxt('cs-soffit', isRain ? 'Warm honey-oak T&G soffit lining with 6 recessed matte-black IP65 warm-white LED downlights + front Edison festoon circuit' : 'Warm honey-oak T&G soffit lining with 4 recessed matte-black IP65 warm-white LED downlights + front Edison festoon circuit');
   setTxt('cs-warmer-spec', {
     A: 'twin open brushed-brass boule-warming rails 160 mm above radiator + turned brass/oak jack dish',
@@ -1641,6 +1688,12 @@ function syncSummaryUi() {
 window.copyContractorSpec = async () => {
   const c = getChoicesReadable();
   const isRain = (roofMode === 'rain');
+  const fullSide = (clockShield === 'full');
+  const rightWallSpec = {
+    open: '1,690 mm (open right side)',
+    short: '2,460 mm (+770 mm right clock wing)',
+    full: '3,530 mm (+1,840 mm full right weather wall)',
+  }[clockShield];
   const txt = [
     "MARK'S BOULES PAVILION — CONTRACTOR BUILD SPEC & MATERIALS",
     "==========================================================",
@@ -1648,6 +1701,7 @@ window.copyContractorSpec = async () => {
     "",
     "SELECTED OPTIONS:",
     `• Roof: ${c.roofTxt}`,
+    `• Clock Side Wall: ${c.shieldTxt}`,
     `• Boule Warmer: ${c.warmerTxt}`,
     `• Table & Circles: ${c.tableTxt}`,
     `• Garden Planting: ${c.plantTxt}`,
@@ -1656,8 +1710,8 @@ window.copyContractorSpec = async () => {
     "• Front decking width (A-B): 3,100 mm | Right stone wall (B-C): 3,850 mm",
     "• Left railing boundary (D-E): 4,600 mm | Rear-right fence (D-C): 2,350 mm",
     "• Left wing return (E-F): 2,200 mm | Left deck edge (F-A): 1,450 mm",
-    `• Clubhouse walls: Rear bar 1,996 mm | Right radiator 1,690 mm | Front clock 1,800 mm | Front bi-fold 1,803 mm | Left cedar ${isRain ? '4,055 mm (+1,560 mm wing)' : '3,295 mm (+800 mm wing)'}`,
-    `• Roof slope: 5.1° mono-pitch front-to-back | Rear height 2,400 mm | Front eave ${isRain ? '2,830 mm (1,840 mm cover, 1 slim 72 mm front-right steel post)' : '2,740 mm (770 mm cantilever, 0 posts)'}`,
+    `• Clubhouse walls: Rear bar 1,996 mm | Right wall ${rightWallSpec} | Front clock 1,800 mm | Front bi-fold 1,803 mm | Left cedar ${isRain ? '4,055 mm (+1,560 mm wing)' : '3,295 mm (+800 mm wing)'}`,
+    `• Roof slope: 5.1° mono-pitch front-to-back | Rear height 2,400 mm | Front eave ${isRain ? (fullSide ? '2,830 mm (1,840 mm cover, 0 posts — full right wall)' : '2,830 mm (1,840 mm cover, 1 slim 72 mm front-right steel post)') : '2,740 mm (770 mm cantilever, 0 posts)'}`,
     "• Bi-fold opening: 1,620 x 2,040 mm (3-panel black aluminium, folds left)",
     "• Recessed feature clock: Ø 1,320 mm circular housing flush in front-right cedar wall (single hand, warm backlit opal dial)",
     "• Windows: None (0 windows)",
@@ -1671,9 +1725,9 @@ window.copyContractorSpec = async () => {
     "INTERIOR FINISHES & M&E:",
     "• Floor: Matte-black engineered oak planks",
     "• Walls: Deep Ricard Cobalt Blue lower vertical panelling, Provençal ochre upper plaster, honey-oak trims",
-    "• Bar (1,996 mm back wall): Ricard-blue units, oak worktop, brass foot rail, glass-door drinks fridge, overhead rack for 8 hanging glasses, 4 inverted Ricard optics",
+    "• Bar (1,996 mm back wall): Ricard-blue units with 2-tier drawers, oak worktop, brass foot rail, glass-door drinks fridge, overhead rack for 8 hanging glasses, 4 inverted Ricard optics",
     "• Heating: Wall-mounted matte-black electric column radiator (NO wood burner / NO flue) + boule warmer above",
-    "• Storage: Built-in bench with 2 deep drawers, trophy shelf & medal rail; interior clock-wall oak peg rail + brass hook for 2 x 500 mm pétanque circles & folded bistro table/2 chairs",
+    "• Storage: Built-in bench shifted toward bi-folds (550 mm unobstructed bar drawer pull clearance), oak trophy shelf & medal rail; interior clock-wall oak peg rail + brass hook for 2 x 500 mm pétanque circles & folded bistro table/2 chairs",
   ].join("\n");
   try { await navigator.clipboard.writeText(txt); }
   catch {
@@ -1690,7 +1744,7 @@ window.copyContractorSpec = async () => {
 window.copyMyChoices = async () => {
   const c = getChoicesReadable();
   const url = buildChoicesUrl();
-  const msg = `Mark's Boules Pavilion — my favourite setup:\n• Roof: ${c.roofTxt}\n• Boule Warmer: ${c.warmerTxt}\n• Table: ${c.tableTxt}\n• Garden: ${c.plantTxt}\n\nOpen my setup in 3D: ${url}`;
+  const msg = `Mark's Boules Pavilion — my favourite setup:\n• Roof: ${c.roofTxt}\n• Clock Side Wall: ${c.shieldTxt}\n• Boule Warmer: ${c.warmerTxt}\n• Table: ${c.tableTxt}\n• Garden: ${c.plantTxt}\n\nOpen my setup in 3D: ${url}`;
   try { await navigator.clipboard.writeText(msg); }
   catch {
     const ta = document.createElement('textarea'); ta.value = msg;
@@ -1841,6 +1895,8 @@ window.toggleDaylight = () => { userPickedLighting = true; isDusk = !isDusk; app
 
 // 3D Scene Handles, Live Configurator Groups & Bi-Fold Quaternion Animation
 let roofStdGroup = null, roofRainGroup = null, surrGroup = null;
+let shieldShortGroup = null, shieldFullGroup = null;
+const rainPostObjs = [];
 const warmerGroups = { A: null, B: null, C: null };
 let furnStoredGroup = null, furnOutsideGroup = null;
 const plantGroups = { provence: null, riviera: null, kitchen: null };
@@ -1854,12 +1910,17 @@ function syncSceneVisibility() {
   if (roofStdGroup)  roofStdGroup.visible  = roofVisible && (roofMode === 'standard');
   if (roofRainGroup) roofRainGroup.visible = roofVisible && (roofMode === 'rain');
   if (surrGroup)     surrGroup.visible     = surrVisible;
+  if (shieldShortGroup) shieldShortGroup.visible = (clockShield === 'short');
+  if (shieldFullGroup)  shieldFullGroup.visible  = (clockShield === 'full');
+  rainPostObjs.forEach(p => { p.visible = (clockShield !== 'full'); });
   Object.entries(warmerGroups).forEach(([k, g]) => { if (g) g.visible = (warmerOpt === k); });
   if (furnStoredGroup)  furnStoredGroup.visible  = (tableOpt === 'stored');
   if (furnOutsideGroup) furnOutsideGroup.visible = (tableOpt === 'outside');
   Object.entries(plantGroups).forEach(([k, g]) => { if (g) g.visible = surrVisible && (plantOpt === k); });
   if (typeof dimsStdGroup !== 'undefined')  dimsStdGroup.visible  = (roofMode === 'standard');
   if (typeof dimsRainGroup !== 'undefined') dimsRainGroup.visible = (roofMode === 'rain');
+  if (typeof dimsShieldShortGroup !== 'undefined') dimsShieldShortGroup.visible = (clockShield === 'short');
+  if (typeof dimsShieldFullGroup !== 'undefined')  dimsShieldFullGroup.visible  = (clockShield === 'full');
 }
 
 function syncRailStates() {
@@ -1888,8 +1949,13 @@ function showWelcomeOnce() {
   document.getElementById('welcome-tip')?.classList.add('show');
 }
 
-window.setRoofMode = (mode) => {
-  roofMode = (mode === 'rain') ? 'rain' : 'standard';
+function syncShieldUi() {
+  document.querySelectorAll('#ideas-card [data-shield]').forEach(b => b.classList.toggle('on', b.dataset.shield === clockShield));
+  const sn = document.getElementById('shield-note');
+  if (sn) sn.textContent = SHIELD_NOTES[clockShield];
+}
+
+function syncRoofUi() {
   document.querySelectorAll('#roof-toggle .pbtn').forEach(b => {
     const on = b.dataset.roof === roofMode;
     b.classList.toggle('on', on);
@@ -1898,13 +1964,52 @@ window.setRoofMode = (mode) => {
   document.querySelectorAll('#ideas-card [data-roof-opt]').forEach(b => b.classList.toggle('on', b.dataset.roofOpt === roofMode));
   const rn = document.getElementById('roof-note');
   if (rn) rn.textContent = ROOF_NOTES[roofMode];
+}
+
+window.setClockShield = (mode) => {
+  if (!['open', 'short', 'full'].includes(mode)) return;
+  clockShield = mode;
+  // Full 1.84 m right weather wall requires the matching Extended Rain Canopy roof so it never pokes past the short roof!
+  if (clockShield === 'full' && roofMode !== 'rain') {
+    roofMode = 'rain';
+    syncRoofUi();
+    if (activeMode === 'plans') {
+      renderThumbDock(getPlansPlates(), activePlanId, selectPlate);
+      selectPlate(activePlanId);
+    }
+  }
+  syncShieldUi();
   if (activeMode === '3d' && !roofVisible && active3dPreset !== 'plan' && active3dPreset !== 'roofoff') {
     roofVisible = true;
   }
   syncSceneVisibility();
   syncRailStates();
   syncSummaryUi();
-  // When toggling Roof while looking at the front pavilion, frame the full canopy & corner post cleanly!
+  if (!ideasOpen) {
+    const msgs = {
+      open: 'Clock side · Open (as now)',
+      short: 'Clock side · +770 mm Cedar Wing (matches left door wing)',
+      full: 'Clock side · Full 1.84 m Cedar Side Wall (+ Rain Canopy, 0 posts)',
+    };
+    showToast(msgs[clockShield]);
+  }
+};
+
+window.setRoofMode = (mode) => {
+  roofMode = (mode === 'rain') ? 'rain' : 'standard';
+  // If switching back to Standard 770 mm roof while Full Side wall is on, step right wall neatly down to +770 mm Short Wing!
+  if (roofMode === 'standard' && clockShield === 'full') {
+    clockShield = 'short';
+    syncShieldUi();
+  }
+  syncRoofUi();
+  if (activeMode === '3d' && !roofVisible && active3dPreset !== 'plan' && active3dPreset !== 'roofoff') {
+    roofVisible = true;
+  }
+  syncSceneVisibility();
+  syncRailStates();
+  syncSummaryUi();
+  // When toggling Roof while looking at the front pavilion, frame the full canopy cleanly!
   if (activeMode === '3d' && (active3dPreset === 'pavilion' || active3dPreset === 'pavilion_rain')) {
     flyTo(roofMode === 'rain' ? 'pavilion_rain' : 'pavilion');
   }
@@ -1912,7 +2017,7 @@ window.setRoofMode = (mode) => {
     renderThumbDock(getPlansPlates(), activePlanId, selectPlate);
     selectPlate(activePlanId);
   }
-  if (!ideasOpen) showToast(roofMode === 'rain' ? 'Rain Canopy — 1.84 m dry cover (+1 slim corner post)' : 'Standard Roof — 770 mm overhang (no posts)');
+  if (!ideasOpen) showToast(roofMode === 'rain' ? (clockShield === 'full' ? 'Rain Canopy — 1.84 m dry cover (0 posts)' : 'Rain Canopy — 1.84 m dry cover (+1 slim corner post)') : 'Standard Roof — 770 mm overhang (no posts)');
 };
 
 window.toggleIdeasCard = (force) => {
@@ -1930,11 +2035,12 @@ window.toggleIdeasCard = (force) => {
 };
 
 window.goIdeaStep = (step) => {
-  activeIdeaStep = Math.max(0, Math.min(4, step));
+  activeIdeaStep = Math.max(0, Math.min(5, step));
   document.querySelectorAll('#ideas-card .itab').forEach(b => {
     const on = Number(b.dataset.step) === activeIdeaStep;
     b.classList.toggle('on', on);
     b.setAttribute('aria-selected', String(on));
+    if (on) b.scrollIntoView({ behavior: 'smooth', inline: 'nearest', block: 'nearest' });
   });
   document.querySelectorAll('#ideas-card .idea-pane').forEach(p => {
     p.classList.toggle('on', Number(p.dataset.pane) === activeIdeaStep);
@@ -1944,32 +2050,34 @@ window.goIdeaStep = (step) => {
   const next = document.getElementById('idea-next');
   const lbl = document.getElementById('idea-step-lbl');
   if (prev) prev.disabled = (activeIdeaStep === 0);
-  if (next) next.textContent = activeIdeaStep === 4 ? 'Done ✓' : (activeIdeaStep === 3 ? 'See summary →' : 'Next idea →');
-  if (lbl) lbl.textContent = activeIdeaStep === 4 ? 'Ready to share' : `Idea ${activeIdeaStep + 1} of 4`;
+  if (next) next.textContent = activeIdeaStep === 5 ? 'Done ✓' : (activeIdeaStep === 4 ? 'See summary →' : 'Next idea →');
+  if (lbl) lbl.textContent = activeIdeaStep === 5 ? 'Ready to share' : `Idea ${activeIdeaStep + 1} of 5`;
 
   // Automatically glide the 3D camera right to what Mark is choosing!
   if (activeMode !== '3d') return;
   if (activeIdeaStep === 0) {
     flyTo(roofMode === 'rain' ? 'pavilion_rain' : 'pavilion');
   } else if (activeIdeaStep === 1) {
+    flyTo('clock_side');
+  } else if (activeIdeaStep === 2) {
     if (!biFoldOpen) { biFoldOpen = true; bfAnim.tgt = 1.0; syncRailStates(); }
     flyTo('warmer');
-  } else if (activeIdeaStep === 2) {
+  } else if (activeIdeaStep === 3) {
     if (tableOpt === 'outside') flyTo('decking_table');
     else {
       if (!biFoldOpen) { biFoldOpen = true; bfAnim.tgt = 1.0; syncRailStates(); }
       flyTo('storage');
     }
-  } else if (activeIdeaStep === 3) {
+  } else if (activeIdeaStep === 4) {
     if (isDusk && !userPickedLighting) { isDusk = false; applyLightingMode(); }
     flyTo('garden');
-  } else if (activeIdeaStep === 4) {
+  } else if (activeIdeaStep === 5) {
     flyTo(roofMode === 'rain' ? 'pavilion_rain' : 'pavilion');
   }
 };
 
 window.stepIdeas = (dir) => {
-  if (dir > 0 && activeIdeaStep === 4) {
+  if (dir > 0 && activeIdeaStep === 5) {
     toggleIdeasCard(false);
     return;
   }
@@ -2103,8 +2211,14 @@ scene.add(dimsGroup);
 const dimsStdGroup = new THREE.Group();
 const dimsRainGroup = new THREE.Group();
 dimsRainGroup.visible = false;
+const dimsShieldShortGroup = new THREE.Group();
+dimsShieldShortGroup.visible = false;
+const dimsShieldFullGroup = new THREE.Group();
+dimsShieldFullGroup.visible = false;
 dimsGroup.add(dimsStdGroup);
 dimsGroup.add(dimsRainGroup);
+dimsGroup.add(dimsShieldShortGroup);
+dimsGroup.add(dimsShieldFullGroup);
 
 function makeDimBadge(text, bgColor, textColor) {
   const c = document.createElement('canvas');
@@ -2141,7 +2255,9 @@ addDimSpan([6.437, 2.271], [6.437, 3.961], 2.58, '1690 mm Right Wall', 0xffffff,
 addDimSpan([6.437, 3.961], [6.437, 4.731], 3.02, '770 mm Overhang', 0x7ae8da, 'rgba(14,64,66,0.94)', '#c4fff6', dimsStdGroup);
 addDimSpan([6.437, 4.731], [4.467, 4.731], 3.16, 'EPDM 2.74m → 2.40m', 0x7ae8da, 'rgba(14,64,66,0.94)', '#c4fff6', dimsStdGroup);
 addDimSpan([6.480, 3.961], [6.480, 5.800], 3.08, '1840 mm Rain Canopy', 0x7ae8da, 'rgba(14,64,66,0.94)', '#c4fff6', dimsRainGroup);
-addDimSpan([6.560, 5.800], [4.140, 5.800], 3.24, 'EPDM 2.83m → 2.40m · 1 Post', 0x7ae8da, 'rgba(14,64,66,0.94)', '#c4fff6', dimsRainGroup);
+addDimSpan([6.560, 5.800], [4.140, 5.800], 3.24, 'EPDM 2.83m → 2.40m', 0x7ae8da, 'rgba(14,64,66,0.94)', '#c4fff6', dimsRainGroup);
+addDimSpan([6.437, 3.961], [6.437, 4.731], 1.56, '+770 mm Clock Wing', 0xf2c94c, 'rgba(120,68,20,0.94)', '#ffebc2', dimsShieldShortGroup);
+addDimSpan([6.437, 3.961], [6.437, 5.776], 1.56, '+1840 mm Full Clock Side', 0xf2c94c, 'rgba(120,68,20,0.94)', '#ffebc2', dimsShieldFullGroup);
 const clkBadge = makeDimBadge('Ø 1320 mm Clock', 'rgba(150,62,32,0.94)', '#fff5e4');
 clkBadge.position.set(5.54, 1.58, 4.24);
 dimsGroup.add(clkBadge);
@@ -2218,6 +2334,7 @@ function getPreset(name) {
   const map = {
     pavilion:      { pos: port ? [3.65, 2.02, 11.45] : [3.45, 1.88, 9.05], tgt: [4.55, 1.18, 3.55], fov: port ? 50 : 46, roof: true, interior: false },
     pavilion_rain: { pos: port ? [3.45, 2.04, 10.15] : [3.05, 1.96, 10.05], tgt: [4.75, 1.22, 4.10], fov: port ? 64 : 50, roof: true, interior: false },
+    clock_side:    { pos: port ? [3.65, 2.04, 11.35] : [3.65, 1.86, 9.55], tgt: [5.38, 1.38, 4.35], fov: port ? 54 : 46, roof: true, interior: false },
     decking_table: { pos: port ? [3.20, 1.78, 9.30]  : [3.22, 1.66, 8.30], tgt: [4.95, 0.92, 4.95], fov: port ? 52 : 46, roof: true, interior: false },
     garden:        { pos: port ? [-0.25, 6.20, 16.5] : [0.35, 5.45, 15.8], tgt: [4.55, 0.72, 6.00], fov: port ? 56 : 48, roof: true, interior: false },
     inside:        interiorPreset([4.40, 1.44, 3.02], [5.62, 1.22, 1.94], port ? 76 : 64),
@@ -2244,7 +2361,7 @@ window.flyTo = (name) => {
   const isPlan = (name === 'plan');
   active3dPreset = name;
   document.querySelectorAll('#dock-3d [id^="v-"]').forEach(b => b.classList.remove('on'));
-  const dockKey = (name === 'warmer' || name === 'storage') ? 'inside' : ((name === 'decking_table' || name === 'pavilion_rain') ? 'pavilion' : name);
+  const dockKey = (name === 'warmer' || name === 'storage') ? 'inside' : ((name === 'decking_table' || name === 'pavilion_rain' || name === 'clock_side') ? 'pavilion' : name);
   document.getElementById('v-' + dockKey)?.classList.add('on');
 
   if (!isPlan && measureActive) setMeasureActive(false);
@@ -2549,7 +2666,7 @@ const loaderEl = document.getElementById('loader');
 const loaderFill = document.getElementById('loader-fill');
 const loaderSub = document.getElementById('loader-sub');
 const loaderFallback = document.getElementById('loader-fallback');
-const GLB_UNCOMPRESSED_BYTES = 11633744; // Exact byte size of marks_pavilion.glb?v=21 (avoids gzip Content-Length mismatch!)
+const GLB_UNCOMPRESSED_BYTES = 11831340; // Exact byte size of marks_pavilion.glb?v=22 (avoids gzip Content-Length mismatch!)
 let glbDone = false;
 const slowTimer = setTimeout(() => {
   if (!glbDone && loaderFallback) loaderFallback.style.display = 'inline-flex';
@@ -2594,7 +2711,7 @@ function attachFoliageWindShader(mat) {
 }
 
 new GLTFLoader().load(
-  './marks_pavilion.glb?v=21',
+  './marks_pavilion.glb?v=22',
   (gltf) => {
     loaderFill.style.width = '94%';
     loaderSub.textContent = 'Preparing 3D scene…';
@@ -2605,6 +2722,9 @@ new GLTFLoader().load(
       if (obj.name === '00_Clubhouse_Roof')            roofStdGroup = obj;
       if (obj.name === '00_Clubhouse_Roof_RainCanopy') roofRainGroup = obj;
       if (obj.name === '00_Garden_Surroundings')       surrGroup = obj;
+      if (obj.name === '05_ClockShield_ShortWing')     shieldShortGroup = obj;
+      if (obj.name === '05_ClockShield_FullSide')      shieldFullGroup = obj;
+      if (obj.name === 'RainRoof_CornerPost' || obj.name === 'RainRoof_CornerPostBase') rainPostObjs.push(obj);
       if (obj.name === '02_Warmer_A_BrassRails')       warmerGroups.A = obj;
       if (obj.name === '02_Warmer_B_OakPerforated')    warmerGroups.B = obj;
       if (obj.name === '02_Warmer_C_RadiatorTop')      warmerGroups.C = obj;
@@ -3300,10 +3420,11 @@ function animate(now) {
   }
 }
 
-// URL Deep-Link Support (?mode=plans&sheet=floor&roof=rain&warmer=B&table=outside&plants=riviera&light=day)
+// URL Deep-Link Support (?mode=plans&sheet=floor&roof=rain&side=full&warmer=B&table=outside&plants=riviera&light=day)
 const qs = new URLSearchParams(location.search);
 if (qs.get('light') === 'day') { isDusk = false; applyLightingMode(); }
 if (qs.get('roof') === 'rain') setRoofMode('rain');
+if (['short', 'full'].includes(qs.get('side'))) setClockShield(qs.get('side'));
 if (['A', 'B', 'C'].includes(qs.get('warmer'))) setWarmer(qs.get('warmer'));
 if (qs.get('table') === 'outside') setTableState('outside');
 if (['provence', 'riviera', 'kitchen'].includes(qs.get('plants'))) setPlanting(qs.get('plants'));
