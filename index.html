@@ -3,780 +3,1994 @@
 <head>
 <meta charset="utf-8" />
 <meta name="robots" content="noindex, nofollow" />
-<meta name="viewport" content="width=device-width,initial-scale=1" />
-<title>Mark's Cedar &amp; Black Boules Pavilion — Final Build Plan</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover" />
+<title>Mark’s Boules Pavilion · Cedar &amp; Black Ricard Clubhouse</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
 <style>
   :root {
-    --navy: #142c57;
-    --navy-deep: #0c1422;
-    --gold: #f0b408;
-    --gold-soft: #fdf3d0;
-    --stone: #f6f2ea;
-    --card: #ffffff;
-    --ink: #1b222c;
-    --muted: #5a6575;
-    --border: #e4ddd0;
-    --terracotta: #b55232;
+    --serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+    --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+
+    /* Default: Dusk / Night theme polarity (deep coastal slate-navy glass) */
+    --surface: rgba(18, 30, 42, 0.74);
+    --surface-strong: rgba(18, 30, 42, 0.88);
+    --border: rgba(255, 255, 255, 0.14);
+    --ink: #eef3f7;
+    --ink-muted: rgba(232, 240, 246, 0.72);
+    --active-bg: #f6f5f0;
+    --active-ink: #142330;
+    --hover-bg: rgba(255, 255, 255, 0.10);
+    --shadow: 0 10px 30px rgba(6, 12, 20, 0.34);
+    --paper: #eceae3;
+    --dock-dark: rgba(31, 46, 58, 0.94);
+    --brand-ink: #f6f5f0;
+    --brand-sub: rgba(232, 240, 246, 0.74);
+    --brand-shadow: 0 1px 12px rgba(6, 12, 20, 0.45);
   }
-  * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
-  body {
-    margin: 0;
-    background: var(--stone);
+
+  body.light-hud {
+    --surface: rgba(255, 255, 255, 0.86);
+    --surface-strong: rgba(255, 255, 255, 0.94);
+    --border: rgba(20, 35, 48, 0.12);
+    --ink: #182938;
+    --ink-muted: rgba(24, 41, 56, 0.68);
+    --active-bg: #182938;
+    --active-ink: #ffffff;
+    --hover-bg: rgba(24, 41, 56, 0.07);
+    --shadow: 0 8px 26px rgba(18, 30, 42, 0.12);
+    --brand-ink: #182938;
+    --brand-sub: rgba(24, 41, 56, 0.68);
+    --brand-shadow: 0 1px 10px rgba(255, 255, 255, 0.6);
+  }
+
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0; width: 100%; height: 100%; overflow: hidden;
+    background: #172634;
     color: var(--ink);
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    line-height: 1.55;
+    font-family: var(--sans);
+    user-select: none; -webkit-user-select: none;
     -webkit-font-smoothing: antialiased;
   }
-  .hero {
+  body.mode-paper { background: var(--paper); }
+
+  /* Full-bleed viewports */
+  .viewport {
+    position: fixed; inset: 0; width: 100%; height: 100%;
+    opacity: 0; pointer-events: none; transition: opacity .22s ease;
+  }
+  .viewport.active { opacity: 1; pointer-events: auto; }
+
+  #stage-3d { touch-action: none; }
+  #stage-360 { background: #101924; touch-action: none; }
+  #gl-360 { display: block; width: 100%; height: 100%; cursor: grab; touch-action: none; }
+  #gl-360:active { cursor: grabbing; }
+
+  /* Curated Views & Plans Plate Viewport */
+  #stage-plate {
+    background: var(--paper);
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden; touch-action: none; cursor: grab;
+  }
+  #stage-plate:active { cursor: grabbing; }
+  #plate-transform {
     position: relative;
-    min-height: 72vh;
-    display: flex;
-    align-items: flex-end;
-    background: var(--navy-deep);
-    color: #fff;
-    overflow: hidden;
+    transform-origin: center center;
+    will-change: transform;
+    display: flex; align-items: center; justify-content: center;
   }
-  .hero-bg {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: center 45%;
-    filter: brightness(.84);
-  }
-  .hero::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background:
-      linear-gradient(180deg, rgba(10,16,28,.14) 0%, rgba(10,16,28,.44) 44%, rgba(10,16,28,.95) 100%),
-      linear-gradient(90deg, rgba(10,16,28,.64) 0%, rgba(10,16,28,.22) 56%, rgba(10,16,28,.06) 100%);
-  }
-  .hero-inner {
+  #plate-frame {
     position: relative;
-    z-index: 2;
-    width: 100%;
-    max-width: 1120px;
-    margin: 0 auto;
-    padding: 56px 22px 38px;
-  }
-  .eyebrow {
-    display: inline-block;
-    background: rgba(12,20,34,.74);
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
-    border: 1px solid rgba(240,180,8,.62);
-    color: #ffe282;
-    font-size: 11.5px;
-    font-weight: 700;
-    letter-spacing: .07em;
-    text-transform: uppercase;
-    padding: 5px 12px;
-    border-radius: 999px;
-    margin-bottom: 12px;
-    white-space: nowrap;
-  }
-  h1 {
-    margin: 0 0 10px;
-    font-size: clamp(1.95rem, 5vw, 3.25rem);
-    line-height: 1.08;
-    letter-spacing: -.02em;
-    text-shadow: 0 2px 16px rgba(8,16,32,.48);
-  }
-  .hero-sub {
-    max-width: 660px;
-    font-size: clamp(.95rem, 2.05vw, 1.10rem);
-    color: #eaf0f8;
-    margin: 0 0 22px;
-    text-shadow: 0 1px 10px rgba(8,16,32,.55);
-  }
-  .cta-row { display: flex; flex-wrap: wrap; gap: 10px; }
-  .hero-ctas {
-    display: grid;
-    grid-template-columns: repeat(4, max-content);
-    gap: 10px;
-  }
-  @media (max-width: 760px) {
-    .hero { min-height: 64vh; }
-    .hero-inner { padding: 48px 18px 28px; }
-    .eyebrow { font-size: 10.2px; letter-spacing: .05em; padding: 4px 10px; }
-    .hero-ctas { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-    .hero-ctas .btn-primary-wide { grid-column: 1 / -1; }
-    .hero-ctas .btn { justify-content: center; padding: 11px 12px; font-size: 13.2px; text-align: center; }
-  }
-  .btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    padding: 12px 18px;
-    border-radius: 12px;
-    font-weight: 700;
-    font-size: 14.5px;
-    text-decoration: none;
-    border: 1px solid transparent;
-    cursor: pointer;
-    transition: transform .12s, background .15s, box-shadow .15s;
-  }
-  .btn:hover { transform: translateY(-1px); }
-  .btn-gold { background: var(--gold); color: var(--navy-deep); box-shadow: 0 6px 20px rgba(240,180,8,.28); }
-  .btn-gold:hover { background: #ffc41f; }
-  .btn-navy { background: rgba(20,44,87,.88); color: #fff; border-color: rgba(255,255,255,.26); backdrop-filter: blur(8px); }
-  .btn-navy:hover { background: rgba(28,60,118,.95); }
-  .btn-outline { background: rgba(255,255,255,.10); color: #fff; border-color: rgba(255,255,255,.32); backdrop-filter: blur(8px); }
-  .btn-outline:hover { background: rgba(255,255,255,.20); }
-  .btn-dark { background: var(--navy); color: #fff; }
-  .btn-dark:hover { background: #1c3d78; }
-
-  main { max-width: 1120px; margin: 0 auto; padding: 34px 20px 80px; }
-  .stats {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-    gap: 12px;
-    margin-bottom: 40px;
-  }
-  .stat {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 14px;
-    padding: 16px 18px;
-  }
-  .stat-val { font-size: 1.32rem; font-weight: 800; color: var(--navy); line-height: 1.18; }
-  .stat-lbl { font-size: 12.5px; color: var(--muted); margin-top: 4px; }
-
-  section { margin-bottom: 52px; }
-  .sec-head { margin-bottom: 18px; }
-  .sec-head h2 { margin: 0 0 6px; font-size: clamp(1.42rem, 3.2vw, 1.98rem); color: var(--navy); letter-spacing: -.015em; }
-  .sec-head p { margin: 0; color: var(--muted); max-width: 760px; }
-
-  /* Mark's Specification Checklist Pill Bar */
-  .spec-pills {
-    display: flex; flex-wrap: wrap; gap: 8px;
-    margin-bottom: 24px;
-  }
-  .spec-pill {
-    display: inline-flex; align-items: center; gap: 6px;
-    background: #161b24; color: #f5efe2;
-    border: 1px solid rgba(240,180,8,.38);
-    padding: 6px 12px; border-radius: 999px;
-    font-size: 12.5px; font-weight: 600;
-  }
-  .spec-pill b { color: #ffd452; }
-
-  .hero-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 16px;
-  }
-  @media (max-width: 720px) { .hero-grid { grid-template-columns: 1fr; } }
-  .photo-card {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 16px;
-    overflow: hidden;
-    display: flex;
-    flex-direction: column;
-    box-shadow: 0 4px 16px rgba(20,44,87,.05);
-    margin: 0;
-  }
-  .photo-card img {
-    width: 100%;
+    max-width: min(86vw, 1180px);
+    max-height: calc(100vh - 240px);
     aspect-ratio: 16 / 10;
-    object-fit: cover;
-    cursor: zoom-in;
-    display: block;
-    transition: transform .25s;
-  }
-  .photo-card img:hover { transform: scale(1.015); }
-  .photo-cap { padding: 14px 16px; }
-  .photo-cap strong { display: block; color: var(--navy); font-size: 15px; margin-bottom: 4px; }
-  .photo-cap span { font-size: 13.5px; color: var(--muted); }
-
-  /* Tabs & Concept Panel */
-  .tabs-shell { display: flex; align-items: center; gap: 8px; margin-bottom: 14px; }
-  .tab-nav {
-    display: none; width: 34px; height: 34px; flex-shrink: 0; border-radius: 10px;
-    background: var(--navy); color: #fff; border: none; font-size: 18px; font-weight: 800;
-    align-items: center; justify-content: center; cursor: pointer;
-  }
-  .tabs { display: flex; flex-wrap: wrap; gap: 7px; flex: 1; min-width: 0; }
-  .tab {
-    background: var(--card); border: 1px solid var(--border); color: var(--navy);
-    padding: 8px 13px; border-radius: 10px; font-weight: 700; font-size: 13px;
-    cursor: pointer; transition: all .15s; white-space: nowrap; flex-shrink: 0;
-  }
-  .tab:hover { border-color: var(--navy); }
-  .tab.active { background: var(--navy); color: #fff; border-color: var(--navy); box-shadow: 0 4px 14px rgba(20,44,87,.20); }
-  .swipe-hint-mobile { display: none; font-size: 12px; color: var(--muted); margin: -6px 0 12px; }
-  @media (max-width: 680px) {
-    .tab-nav { display: inline-flex; }
-    .tabs {
-      flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none;
-      scroll-snap-type: x proximity; -webkit-overflow-scrolling: touch; padding: 2px 0 4px;
-    }
-    .tabs::-webkit-scrollbar { display: none; }
-    .tab { scroll-snap-align: center; }
-    .swipe-hint-mobile { display: flex; align-items: center; justify-content: space-between; }
-  }
-
-  .concept-panel {
-    background: var(--card); border: 1px solid var(--border); border-radius: 18px;
-    overflow: hidden; display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
-    box-shadow: 0 8px 28px rgba(20,44,87,.07);
-  }
-  @media (max-width: 860px) { .concept-panel { grid-template-columns: 1fr; } }
-  .concept-media { position: relative; background: #101620; display: flex; flex-direction: column; }
-  .concept-media img { width: 100%; height: 100%; min-height: 280px; object-fit: cover; cursor: zoom-in; display: block; }
-  .sub-toggle {
-    position: absolute; bottom: 12px; left: 12px; display: flex; gap: 6px;
-    background: rgba(16,22,32,.84); backdrop-filter: blur(8px); padding: 5px; border-radius: 10px;
-  }
-  .sub-toggle button {
-    border: none; background: transparent; color: #dce4f0;
-    font-size: 12px; font-weight: 700; padding: 5px 10px; border-radius: 7px; cursor: pointer;
-  }
-  .sub-toggle button.on { background: var(--gold); color: var(--navy-deep); }
-  .concept-body { padding: 24px 24px 26px; display: flex; flex-direction: column; justify-content: space-between; gap: 16px; }
-  .badge {
-    display: inline-block; font-size: 11.5px; font-weight: 700; text-transform: uppercase;
-    letter-spacing: .06em; color: var(--terracotta); background: #fbebe5;
-    padding: 4px 10px; border-radius: 999px; margin-bottom: 8px;
-  }
-  .concept-body h3 { margin: 0 0 8px; font-size: 1.42rem; color: var(--navy); }
-  .concept-desc { margin: 0 0 14px; color: var(--muted); font-size: 14.5px; }
-  .spec-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 9px; }
-  .spec-list li { font-size: 13.8px; padding-left: 12px; border-left: 3px solid var(--gold); }
-  .spec-list strong { color: var(--navy); }
-
-  /* Interactive Tools Split */
-  .tools-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 16px; }
-  .tool-card {
-    background: var(--card); border: 1px solid var(--border); border-radius: 16px;
-    padding: 20px; display: flex; flex-direction: column; justify-content: space-between; gap: 14px;
-  }
-  .tool-card h3 { margin: 0 0 6px; color: var(--navy); font-size: 1.15rem; }
-  .tool-card p { margin: 0; color: var(--muted); font-size: 14px; }
-  .tool-thumb { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 10px; cursor: zoom-in; }
-  .ar-links { display: flex; flex-wrap: wrap; gap: 8px; }
-  .ar-thumb-link {
-    display: inline-flex; align-items: center; gap: 8px; background: var(--navy); color: #fff;
-    padding: 10px 15px; border-radius: 11px; font-weight: 700; font-size: 13.5px; text-decoration: none;
-  }
-  .ar-thumb-link img { width: 22px; height: 22px; border-radius: 4px; object-fit: cover; }
-  .ar-lite {
-    display: inline-flex; align-items: center; gap: 6px; background: var(--gold-soft); color: var(--navy-deep);
-    border: 1px solid #e9cf7c; padding: 10px 14px; border-radius: 11px; font-weight: 700; font-size: 13px; text-decoration: none;
-  }
-
-  /* Collapsible Previous Explorations Archive */
-  details.archive-box {
-    background: #efe9de;
-    border: 1.5px solid #d9cfbe;
-    border-radius: 18px;
-    padding: 0;
+    border-radius: 6px;
     overflow: hidden;
+    box-shadow: 0 18px 48px rgba(20, 32, 44, 0.10);
+    background: var(--paper);
   }
-  details.archive-box > summary {
-    list-style: none;
-    cursor: pointer;
-    padding: 22px 24px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 16px;
-    user-select: none;
-    transition: background .15s;
+  body.mode-plans #plate-frame { box-shadow: none; border-radius: 0; }
+  #plate-img {
+    display: block; width: 100%; height: 100%;
+    object-fit: contain; pointer-events: none;
+    transition: opacity .18s ease;
   }
-  details.archive-box > summary::-webkit-details-marker { display: none; }
-  details.archive-box > summary:hover { background: #e8e0d1; }
-  .archive-sum-text strong { display: block; font-size: 1.15rem; color: var(--navy); }
-  .archive-sum-text span { display: block; font-size: 13.5px; color: var(--muted); margin-top: 3px; }
-  .archive-pill {
-    flex-shrink: 0;
-    background: var(--navy);
-    color: #ffe282;
-    padding: 8px 14px;
+  #plan-svg {
+    position: absolute; inset: 0; width: 100%; height: 100%;
+    pointer-events: none; display: none;
+  }
+  #plan-svg.visible { display: block; }
+
+  /* Interactive 3D Plan Measure SVG Overlay */
+  #measure-svg {
+    position: fixed; inset: 0; width: 100%; height: 100%;
+    pointer-events: none; z-index: 16; display: none;
+  }
+  #measure-svg.active { display: block; }
+
+  /* Glass Pill Primitives */
+  .glass {
+    background: var(--surface);
+    backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+    border: 1px solid var(--border);
     border-radius: 999px;
-    font-size: 12.5px;
-    font-weight: 700;
+    box-shadow: var(--shadow);
+    transition: background .2s, border-color .2s, color .2s, opacity .2s;
+  }
+  .pill-group {
+    display: inline-flex; align-items: center; gap: 2px; padding: 4px;
+  }
+  .pbtn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    border: none; background: transparent; color: var(--ink);
+    font-family: var(--sans); font-size: 13px; font-weight: 500; letter-spacing: -.005em;
+    padding: 7px 14px; border-radius: 999px; cursor: pointer;
+    white-space: nowrap; text-decoration: none;
+    transition: background .15s, color .15s, transform .1s;
+  }
+  .pbtn:hover { background: var(--hover-bg); }
+  .pbtn:active { transform: scale(.97); }
+  .pbtn.on, .pbtn[aria-pressed="true"] {
+    background: var(--active-bg); color: var(--active-ink); font-weight: 600;
+  }
+  .pbtn svg, .rbtn svg { width: 15px; height: 15px; flex-shrink: 0; stroke: currentColor; fill: none; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+
+  /* TOP HEADER */
+  #hud-header {
+    position: fixed;
+    top: max(18px, env(safe-area-inset-top)); left: 22px; right: 22px;
+    display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 12px;
+    pointer-events: none; z-index: 25;
+    transition: opacity .22s ease;
+  }
+  .brand {
+    display: inline-flex; align-items: center; gap: 13px;
+    pointer-events: auto; justify-self: start;
+  }
+  .brand-emblem {
+    width: 38px; height: 38px; flex-shrink: 0;
+    color: var(--brand-ink); opacity: .9;
+    filter: drop-shadow(0 1px 6px rgba(0,0,0,.18));
+  }
+  .brand-text h1 {
+    margin: 0; font-family: var(--serif); font-weight: 500;
+    font-size: clamp(1.45rem, 2.2vw, 1.88rem); line-height: 1.02;
+    color: var(--brand-ink); letter-spacing: -.01em;
+    text-shadow: var(--brand-shadow);
+  }
+  .brand-text .place {
+    margin-top: 3px; font-size: 10.5px; font-weight: 600;
+    letter-spacing: .16em; text-transform: uppercase;
+    color: var(--brand-sub); text-shadow: var(--brand-shadow);
     white-space: nowrap;
   }
-  details.archive-box[open] .archive-pill::after { content: " ▴"; }
-  details.archive-box:not([open]) .archive-pill::after { content: " ▾"; }
-  .archive-body {
-    padding: 6px 24px 28px;
-    border-top: 1px solid #d9cfbe;
-    background: var(--stone);
-  }
-  .archive-bar {
-    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
-    margin: 18px 0 24px;
-    padding: 14px 16px;
-    background: #fff;
-    border: 1px solid var(--border);
-    border-radius: 14px;
-  }
-  .archive-bar p { margin: 0; font-size: 13.5px; color: var(--muted); max-width: 560px; }
 
-  #lightbox {
-    position: fixed; inset: 0; background: rgba(10,14,22,.92); display: none;
-    align-items: center; justify-content: center; padding: 18px; z-index: 100; cursor: zoom-out;
+  .header-center { justify-self: center; pointer-events: auto; display: flex; flex-direction: column; align-items: center; gap: 8px; }
+  #modes { justify-self: end; pointer-events: auto; }
+
+  /* Upper-center contextual sub-pill */
+  #sub-bar {
+    position: fixed;
+    top: calc(max(18px, env(safe-area-inset-top)) + 52px);
+    left: 50%; transform: translateX(-50%);
+    display: flex; align-items: center; gap: 8px;
+    pointer-events: none; z-index: 24;
+    transition: opacity .22s ease;
   }
-  #lightbox.open { display: flex; }
-  #lightbox img { max-width: 96vw; max-height: 92vh; border-radius: 10px; box-shadow: 0 20px 60px rgba(0,0,0,.6); }
-  footer { text-align: center; color: var(--muted); font-size: 12.5px; padding: 24px 16px 36px; }
+  #sub-bar > * { pointer-events: auto; }
+  .plate-caption-pill {
+    font-size: 13px; font-weight: 600; color: var(--ink);
+    padding: 7px 16px; letter-spacing: -.005em;
+  }
+  #btn-fullscreen-mob { display: none; }
+
+  /* Compass Rose (top-right under modes) */
+  #compass {
+    position: fixed;
+    top: calc(max(18px, env(safe-area-inset-top)) + 58px); right: 24px;
+    width: 44px; height: 44px; border-radius: 50%;
+    background: rgba(234, 238, 242, 0.86);
+    border: 1px solid rgba(255, 255, 255, 0.55);
+    box-shadow: 0 4px 16px rgba(10, 18, 28, 0.22);
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer; z-index: 24;
+    transition: opacity .22s, transform .15s;
+  }
+  #compass:hover { transform: scale(1.05); }
+  #compass svg { width: 34px; height: 34px; }
+  #compass.hidden { opacity: 0; pointer-events: none; }
+
+  /* Right Vertical Control Rail (Desktop) */
+  #control-rail {
+    position: fixed; right: 22px; top: 50%; transform: translateY(-50%);
+    display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 5px;
+    z-index: 25; transition: opacity .22s;
+  }
+  .rbtn {
+    width: 38px; height: 38px; border-radius: 50%; border: none;
+    background: transparent; color: var(--ink);
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer; transition: background .15s, color .15s, transform .1s;
+    position: relative;
+  }
+  .rbtn:hover { background: var(--hover-bg); }
+  .rbtn:active { transform: scale(.93); }
+  .rbtn.on, .rbtn[aria-pressed="true"] { background: var(--active-bg); color: var(--active-ink); }
+  .rbtn.hidden { display: none; }
+  .rbtn svg { width: 17px; height: 17px; }
+
+  /* Measure hint above bottom dock */
+  #measure-hint {
+    position: fixed; left: 50%; transform: translateX(-50%);
+    bottom: calc(max(18px, env(safe-area-inset-bottom)) + 76px);
+    padding: 7px 16px; font-size: 12.5px; font-weight: 500;
+    color: var(--ink); z-index: 24; pointer-events: none;
+    opacity: 0; transition: opacity .2s;
+  }
+  #measure-hint.show { opacity: 1; }
+
+  /* Toast notification */
+  #toast {
+    position: fixed; left: 50%; transform: translateX(-50%);
+    top: calc(max(18px, env(safe-area-inset-top)) + 104px);
+    padding: 7px 16px; font-size: 12.5px; font-weight: 600;
+    color: var(--ink); z-index: 30; pointer-events: none;
+    opacity: 0; transition: opacity .24s; white-space: nowrap;
+    max-width: calc(100vw - 32px); overflow: hidden; text-overflow: ellipsis;
+  }
+  #toast.show { opacity: 1; }
+
+  /* BOTTOM PRIMARY DOCK */
+  #bottom-dock-wrap {
+    position: fixed;
+    bottom: max(18px, env(safe-area-inset-bottom)); left: 50%; transform: translateX(-50%);
+    z-index: 25; max-width: calc(100vw - 24px);
+    transition: opacity .22s;
+  }
+  #dock-3d { padding: 5px; gap: 3px; }
+  #dock-3d .pbtn { padding: 8px 14px; font-size: 13px; }
+  .dock-sep { width: 1px; height: 22px; background: var(--border); margin: 0 3px; flex-shrink: 0; }
+
+  /* Thumbnail strip dock (Views / 360° / Plans) */
+  #dock-thumbs {
+    display: none; align-items: center; gap: 8px;
+    background: var(--dock-dark);
+    backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 18px; padding: 8px 10px;
+    box-shadow: 0 14px 36px rgba(10, 18, 28, 0.28);
+    overflow-x: auto; scrollbar-width: none;
+    max-width: min(860px, calc(100vw - 28px));
+  }
+  #dock-thumbs::-webkit-scrollbar { display: none; }
+  .thumb-btn {
+    flex-shrink: 0; width: 102px; padding: 4px 4px 6px;
+    border-radius: 11px; border: 1.5px solid transparent;
+    background: transparent; color: rgba(235, 242, 248, 0.84);
+    cursor: pointer; text-align: center;
+    display: flex; flex-direction: column; align-items: center; gap: 5px;
+    transition: background .15s, border-color .15s, color .15s;
+  }
+  .thumb-btn:hover { background: rgba(255, 255, 255, 0.08); color: #fff; }
+  .thumb-btn.on { background: #f6f5f0; color: #162836; border-color: #f6f5f0; font-weight: 600; }
+  .thumb-btn img {
+    width: 94px; height: 54px; border-radius: 7px; object-fit: cover;
+    display: block; background: #162230;
+  }
+  .thumb-btn span { font-size: 11px; line-height: 1.15; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 94px; }
+
+  /* FOOTER (bottom-left Guide/Share/AR + bottom-right subtle note) */
+  #hud-footer {
+    position: fixed;
+    bottom: max(18px, env(safe-area-inset-bottom)); left: 22px; right: 22px;
+    display: flex; align-items: center; justify-content: space-between;
+    pointer-events: none; z-index: 23; transition: opacity .22s;
+  }
+  #hud-footer > * { pointer-events: auto; }
+  .footer-note {
+    padding: 8px 14px; font-size: 11.5px; font-weight: 500;
+    color: var(--ink-muted); letter-spacing: .005em;
+  }
+  .footer-tools .pbtn { padding: 7px 12px; font-size: 12.5px; }
+  .footer-sep { width: 1px; height: 16px; background: var(--border); }
+
+  /* HIDE CONTROLS / FULLSCREEN RECOVERY BUTTON */
+  #btn-show-controls {
+    position: fixed;
+    top: max(18px, env(safe-area-inset-top)); right: 22px;
+    width: 44px; height: 44px; border-radius: 50%;
+    display: none; align-items: center; justify-content: center;
+    cursor: pointer; z-index: 40; color: var(--ink);
+  }
+  #btn-show-controls svg { width: 19px; height: 19px; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  body.controls-hidden #hud-header,
+  body.controls-hidden #sub-bar,
+  body.controls-hidden #compass,
+  body.controls-hidden #control-rail,
+  body.controls-hidden #bottom-dock-wrap,
+  body.controls-hidden #measure-hint,
+  body.controls-hidden .footer-tools { opacity: 0 !important; pointer-events: none !important; }
+  body.controls-hidden #btn-show-controls { display: flex; }
+
+  /* WALK MODE HUD */
+  #walk-hud {
+    position: fixed; inset: 0; pointer-events: none; z-index: 32;
+    display: none;
+  }
+  body.walk-active #walk-hud { display: block; }
+  body.walk-active #hud-header,
+  body.walk-active #sub-bar,
+  body.walk-active #compass,
+  body.walk-active #control-rail,
+  body.walk-active #bottom-dock-wrap,
+  body.walk-active .footer-tools { opacity: 0 !important; pointer-events: none !important; }
+  #walk-top {
+    position: fixed;
+    top: max(16px, env(safe-area-inset-top)); left: 18px; right: 18px;
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    flex-wrap: wrap;
+  }
+  #walk-top > * { pointer-events: auto; }
+  #walk-jumps { overflow-x: auto; max-width: 100%; scrollbar-width: none; }
+  #walk-jumps::-webkit-scrollbar { display: none; }
+  #walk-joy {
+    position: fixed; left: 22px; bottom: max(22px, env(safe-area-inset-bottom));
+    width: 112px; height: 112px; border-radius: 50%;
+    background: var(--surface); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+    border: 1.5px solid var(--border); box-shadow: var(--shadow);
+    pointer-events: auto; touch-action: none;
+    display: flex; align-items: center; justify-content: center;
+  }
+  #walk-joy-lbl { font-size: 10.5px; font-weight: 600; color: var(--ink-muted); pointer-events: none; text-align: center; }
+  #walk-knob {
+    position: absolute; width: 42px; height: 42px; border-radius: 50%;
+    background: var(--active-bg); opacity: .92;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, .28);
+    pointer-events: none; transform: translate(0, 0);
+  }
+  #walk-hint {
+    position: fixed; left: 50%; transform: translateX(-50%);
+    bottom: max(22px, env(safe-area-inset-bottom));
+    padding: 8px 16px; font-size: 12px; color: var(--ink-muted);
+    pointer-events: none; white-space: nowrap;
+  }
+
+  /* MODALS (Guide & Share — crisp warm cream sheet matching The Summer House!) */
+  .modal-backdrop {
+    position: fixed; inset: 0; z-index: 60;
+    background: rgba(12, 20, 29, 0.56);
+    backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+    display: none; align-items: center; justify-content: center;
+    padding: 20px;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal-card {
+    width: 100%; max-width: 550px; max-height: 86vh; overflow-y: auto;
+    background: #faf9f5; color: #192938;
+    border-radius: 20px; box-shadow: 0 24px 64px rgba(6, 12, 20, 0.36);
+    border: 1px solid rgba(25, 41, 56, 0.10);
+  }
+  .modal-head {
+    position: sticky; top: 0; background: #faf9f5;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 20px 24px 14px; border-bottom: 1px solid rgba(25, 41, 56, 0.08);
+  }
+  .modal-head h2 {
+    margin: 0; font-family: var(--serif); font-weight: 500; font-size: 1.7rem; color: #162634;
+  }
+  .modal-x {
+    width: 34px; height: 34px; border-radius: 50%; border: none;
+    background: transparent; color: #3d4f5e; font-size: 20px; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .modal-x:hover { background: rgba(25, 41, 56, 0.08); }
+  .modal-body { padding: 18px 24px 24px; font-size: 13.8px; line-height: 1.55; color: #364756; }
+  .modal-body p { margin: 0 0 14px; }
+  .modal-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+  .mbtn {
+    display: inline-flex; align-items: center; gap: 7px;
+    background: #172836; color: #fff; border: none; border-radius: 999px;
+    padding: 9px 16px; font-size: 13px; font-weight: 600; cursor: pointer; text-decoration: none;
+  }
+  .mbtn:hover { background: #233b4f; }
+  .mbtn.soft { background: #eceae3; color: #172836; }
+  .mbtn.soft:hover { background: #e1ded4; }
+  .mbtn svg { width: 15px; height: 15px; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+  .guide-list { display: grid; gap: 13px; margin-bottom: 18px; }
+  .guide-row { display: grid; grid-template-columns: 112px 1fr; gap: 14px; align-items: baseline; }
+  .guide-row dt { font-weight: 600; color: #162634; font-size: 13.5px; }
+  .guide-row dd { margin: 0; color: #475866; font-size: 13.2px; }
+
+  .spec-box {
+    background: #f1efe8; border-radius: 14px; padding: 14px 16px;
+    border: 1px solid rgba(25, 41, 56, 0.08); margin-top: 14px;
+  }
+  .spec-box h3 { margin: 0 0 8px; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: #566876; }
+  .spec-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 14px; font-size: 12.5px; color: #243646; }
+
+  /* Share card layout */
+  .share-grid { display: grid; grid-template-columns: 148px 1fr; gap: 20px; align-items: center; }
+  .qr-box {
+    display: flex; flex-direction: column; align-items: center; gap: 8px;
+    background: #fff; padding: 10px; border-radius: 14px;
+    border: 1px solid rgba(25, 41, 56, 0.10);
+  }
+  .qr-box img { width: 126px; height: 126px; display: block; image-rendering: pixelated; }
+  .qr-dl { font-size: 12px; font-weight: 600; color: #182938; text-decoration: none; }
+  .qr-dl:hover { text-decoration: underline; }
+  .link-row { display: flex; gap: 8px; margin-top: 10px; }
+  .link-input {
+    flex: 1; min-width: 0; background: #f0eee7; border: 1px solid rgba(25, 41, 56, 0.14);
+    border-radius: 10px; padding: 9px 11px; font-size: 12.5px; color: #182938; font-family: var(--sans);
+  }
+
+  /* 360 status pill */
+  #pano-status {
+    position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%);
+    padding: 9px 18px; font-size: 13px; font-weight: 500; color: var(--ink);
+    z-index: 22; pointer-events: none; opacity: 0; transition: opacity .22s;
+  }
+  #pano-status.show { opacity: 1; }
+
+  /* Initial 3D Loading Curtain */
+  #loader {
+    position: fixed; inset: 0; z-index: 80;
+    background: radial-gradient(circle at 50% 40%, #23384a 0%, #14222f 100%);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 14px; padding: 24px; text-align: center;
+    transition: opacity .4s ease;
+  }
+  #loader.done { opacity: 0; pointer-events: none; }
+  .loader-title { font-family: var(--serif); font-size: 1.9rem; font-weight: 500; color: #f6f5f0; letter-spacing: .01em; }
+  .loader-sub { font-size: 12.5px; color: rgba(232, 240, 246, 0.72); letter-spacing: .04em; }
+  .loader-bar { width: min(240px, 68vw); height: 3px; background: rgba(255, 255, 255, 0.14); border-radius: 99px; overflow: hidden; }
+  .loader-fill { width: 8%; height: 100%; background: #f6f5f0; border-radius: 99px; transition: width .2s ease; }
+
+  /* RESPONSIVE MOBILE LAYOUT (<= 768px — Matches The Summer House Mobile!) */
+  @media (max-width: 768px) {
+    #hud-header {
+      top: max(10px, env(safe-area-inset-top)); left: 12px; right: 12px;
+      grid-template-columns: 1fr; gap: 8px;
+    }
+    .brand { justify-self: start; }
+    .brand-emblem { display: none; }
+    .brand-text h1 { font-size: 1.48rem; }
+    .brand-text .place { font-size: 9.5px; letter-spacing: .13em; }
+    .header-center { display: none; }
+
+    #modes {
+      justify-self: start; width: calc(100% - 50px);
+      justify-content: space-between; padding: 3px;
+    }
+    #modes .pbtn { flex: 1; padding: 7px 6px; font-size: 12.2px; }
+    #modes .pbtn svg { display: none; }
+
+    #compass {
+      top: calc(max(10px, env(safe-area-inset-top)) + 44px); right: 12px;
+      width: 40px; height: 40px;
+    }
+    #compass svg { width: 30px; height: 30px; }
+
+    #sub-bar {
+      top: calc(max(10px, env(safe-area-inset-top)) + 92px);
+      width: calc(100vw - 24px); justify-content: center;
+    }
+    #sub-bar .pbtn { padding: 6px 12px; font-size: 12px; }
+    #btn-fullscreen-mob { display: inline-flex; }
+
+    /* Right vertical rail -> Centered horizontal floating pill above bottom dock */
+    #control-rail {
+      top: auto; right: auto; left: 50%; transform: translateX(-50%);
+      bottom: calc(max(10px, env(safe-area-inset-bottom)) + 114px);
+      flex-direction: row; padding: 4px 6px; gap: 2px;
+      max-width: calc(100vw - 20px);
+    }
+    .rbtn { width: 36px; height: 36px; }
+
+    /* Bottom primary dock -> Full-width icon-over-label 6-button bar */
+    #bottom-dock-wrap {
+      bottom: calc(max(10px, env(safe-area-inset-bottom)) + 48px);
+      width: calc(100vw - 20px); max-width: calc(100vw - 20px);
+    }
+    #dock-3d { width: 100%; justify-content: space-between; padding: 4px; gap: 2px; border-radius: 22px; }
+    #dock-3d .pbtn {
+      flex: 1; flex-direction: column; gap: 3px;
+      padding: 6px 2px; font-size: 10.5px; border-radius: 17px; min-width: 0;
+    }
+    #dock-3d .pbtn svg { width: 16px; height: 16px; }
+    .dock-sep { display: none; }
+
+    #dock-thumbs { width: 100%; max-width: 100%; padding: 6px 8px; gap: 6px; border-radius: 16px; }
+    .thumb-btn { width: 82px; }
+    .thumb-btn img { width: 74px; height: 44px; }
+
+    #measure-hint { bottom: calc(max(10px, env(safe-area-inset-bottom)) + 162px); font-size: 11.5px; }
+
+    #hud-footer {
+      bottom: max(10px, env(safe-area-inset-bottom)); left: 10px; right: 10px;
+    }
+    .footer-tools .lbl { display: none; }
+    .footer-tools .pbtn { padding: 7px 10px; }
+    .footer-note { padding: 7px 12px; font-size: 10.8px; }
+
+    #plate-frame {
+      max-width: 96vw;
+      max-height: calc(100vh - 285px);
+    }
+
+    #walk-hint { display: none; }
+    #walk-joy { left: 14px; bottom: max(16px, env(safe-area-inset-bottom)); width: 98px; height: 98px; }
+
+    .guide-row { grid-template-columns: 1fr; gap: 3px; }
+    .share-grid { grid-template-columns: 1fr; justify-items: center; text-align: center; }
+    .spec-grid { grid-template-columns: 1fr; }
+  }
 </style>
+<script type="importmap">
+{
+  "imports": {
+    "three": "./walkthrough/vendor/three.module.js",
+    "three/addons/": "./walkthrough/vendor/"
+  }
+}
+</script>
 </head>
-<body>
+<body class="mode-3d night">
 
-<header class="hero">
-  <img class="hero-bg" src="./images/final_plan/final_00_hero_dusk_editorial.jpg?v=13" alt="Mark's Cedar and Black Ricard Pavilion at dusk" />
-  <div class="hero-inner">
-    <span class="eyebrow">Cedar &amp; Black Pavilion · 1.32 m Clock</span>
-    <h1>Mark's Cedar &amp; Black Pavilion</h1>
-    <p class="hero-sub">Updated to every detail Mark requested: a <strong>uniform ~770 mm cantilevered black EPDM roof</strong> protecting <strong>both the 3-panel black bi-folds and the recessed 1.32 m clock</strong> (zero posts), the <strong>extended vertical-cedar left wall meeting the roofline</strong>, black decking &amp; black oak floor, <strong>no windows</strong>, <strong>sleek electric radiator</strong> (no wood burner), and a <strong>Ricard blue &amp; yellow far-back bar</strong> with <strong>hanging glasses &amp; Ricard optics</strong>.</p>
-    <div class="hero-ctas">
-      <a class="btn btn-gold btn-primary-wide" href="./walkthrough/?concept=01&view=front">Fly Through in 3D (Live Bi-Folds)</a>
-      <a class="btn btn-navy" href="./tour/tour_360.html?room=dk">360° Photo Tour</a>
-      <a class="btn btn-outline" href="./planner/#/mark-view">2D / 3D Plan</a>
-      <a class="btn btn-outline btn-primary-wide" rel="ar" href="./ar/marks_final_plan_ar.usdz">
-        <img src="./images/final_plan/final_00_exterior_golden.jpg?v=13" alt="" style="width:19px;height:19px;border-radius:4px;object-fit:cover;" />
-        1:1 Garden AR (iPhone)
-      </a>
-    </div>
-  </div>
-</header>
-
-<main>
-  <div class="stats">
-    <div class="stat">
-      <div class="stat-val">~770 mm Overhang</div>
-      <div class="stat-lbl">Uniform cantilevered black EPDM roof over BOTH doors &amp; clock (0 posts)</div>
-    </div>
-    <div class="stat">
-      <div class="stat-val">+800 mm Cedar Wing</div>
-      <div class="stat-lbl">Extended left wall meets front-left roofline cleanly, clad in vertical cedar</div>
-    </div>
-    <div class="stat">
-      <div class="stat-val">Ricard Optics Bar</div>
-      <div class="stat-lbl">Far-back wall blue &amp; yellow bar · glasses hanging up · 4 Ricard optics down</div>
-    </div>
-    <div class="stat">
-      <div class="stat-val">Electric Radiator</div>
-      <div class="stat-lbl">No wood burner · matte-black vertical designer radiator · black oak floor</div>
-    </div>
-  </div>
-
-  <!-- 1. Every Way to Explore Mark's Final Build Plan -->
-  <section id="explore-final">
-    <div class="sec-head">
-      <h2>Explore Mark's Final Build Plan Every Way</h2>
-      <p>Orbit around the uniform cantilevered overhang &amp; extended cedar left wing wall, fold the sheltered 3-panel black bi-folds open &amp; closed live in 3D, step inside to inspect the far-back Ricard optics &amp; hanging-glass bar and matte-black electric radiator, spin through 3200×1600 360° panoramas, or drop it into the garden in 1:1 iPhone AR.</p>
-    </div>
-
-    <div class="spec-pills">
-      <span class="spec-pill"><b>✓</b> Uniform ~770 mm Overhang (Doors &amp; Clock · 0 Posts)</span>
-      <span class="spec-pill"><b>✓</b> Extended Left Cedar Wall Meets Roofline</span>
-      <span class="spec-pill"><b>✓</b> Black 3-Panel Bi-Folds (Front-Left)</span>
-      <span class="spec-pill"><b>✓</b> 1.32 m Clock Recessed Into Wall (Front-Right)</span>
-      <span class="spec-pill"><b>✓</b> Vertical Cedar All Around · Zero Windows</span>
-      <span class="spec-pill"><b>✓</b> Sloping Black EPDM Roof (Front → Back)</span>
-      <span class="spec-pill"><b>✓</b> Black Decking &amp; Black Interior Floor</span>
-      <span class="spec-pill"><b>✓</b> Sleek Electric Radiator (No Wood Burner)</span>
-      <span class="spec-pill"><b>✓</b> Ricard Blue &amp; Yellow Far-Back Bar · Hanging Glasses &amp; Optics</span>
-    </div>
-
-    <div class="tools-grid">
-      <div class="tool-card">
-        <div>
-          <img class="tool-thumb" src="./images/final_plan/final_00_front_bifold_clock.jpg?v=13" alt="Interactive 3D Fly-Through preview" onclick="openLightbox(this.src)" />
-          <h3 style="margin-top:12px;">Interactive 3D Fly-Through (Live Bi-Folds)</h3>
-          <p>Tap <strong>◫ Bi-Folds: Open / Closed</strong> to animate the 3-panel black concertina doors under the cantilevered overhang, toggle <strong>Day / Dusk</strong>, lift off the sloping black EPDM roof, inspect 3D millimeter <strong>Dims</strong>, and compare all 5 zero-stove interiors.</p>
-        </div>
-        <div class="cta-row">
-          <a class="btn btn-gold" href="./walkthrough/?concept=01&view=front">Launch 3D Fly-Through →</a>
-          <a class="btn btn-dark" href="./walkthrough/?concept=01&view=inside" style="background:#1c2d50;">Step Inside Bar</a>
-        </div>
-      </div>
-
-      <div class="tool-card">
-        <div>
-          <img class="tool-thumb" src="./images/final_plan/final_01b_ricard_optics_closeup.jpg?v=13" alt="360 Tour and 2D/3D Measured Plan preview" onclick="openLightbox(this.src)" />
-          <h3 style="margin-top:12px;">360° Photo Tour &amp; 2D/3D Measured Plan</h3>
-          <p>Stand right on the <strong>black decking</strong> beneath the sheltered overhang or step directly in front of the <strong>far-back Ricard optics &amp; hanging-glass bar</strong> in razor-sharp 3200×1600 360° panoramas — plus the updated millimeter 2D/3D plan.</p>
-        </div>
-        <div class="cta-row">
-          <a class="btn btn-dark" href="./tour/tour_360.html?room=dk">360° Photo Tour (6 Views)</a>
-          <a class="btn btn-dark" href="./planner/#/mark-view" style="background:#3a4a63;">2D / 3D Measured Plan</a>
-        </div>
-      </div>
-
-      <div class="tool-card">
-        <div>
-          <img class="tool-thumb" src="./images/final_plan/final_00_dusk_clock_glow.jpg?v=13" alt="1:1 Garden AR Quick Look preview" onclick="openLightbox(this.src)" />
-          <h3 style="margin-top:12px;">1:1 Augmented Reality (iPhone &amp; Android)</h3>
-          <p>Open on iPhone/iPad Safari and tap below to place Mark's exact Cedar &amp; Black Pavilion at true 1:1 scale right onto the garden corner — complete with the uniform cantilevered overhang, cedar left wing wall, open bi-folds, front-right clock, and Ricard optics bar inside.</p>
-        </div>
-        <div class="ar-links">
-          <a class="ar-thumb-link" rel="ar" href="./ar/marks_final_plan_ar.usdz">
-            <img src="./images/final_plan/final_00_exterior_golden.jpg?v=13" alt="" />
-            Place in Garden (iPhone AR)
-          </a>
-          <a class="ar-lite" href="./ar/marks_final_plan.glb" download>Download .GLB (Android / 3D)</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 2. Multi-Angle Exterior & Architectural Views of Mark's Final Build Plan -->
-  <section id="final-views">
-    <div class="sec-head">
-      <h2>Architectural Visuals — Mark's Final Build Plan</h2>
-      <p>Every exterior &amp; bar detail rendered in Blender 5.3 Cycles with 4K CC0 PBR materials, showing the uniform ~770 mm cantilevered overhang above both the bi-folds and the recessed clock, the extended vertical-cedar left wing wall, sloping black EPDM roof, black decking, far-back Ricard optics bar &amp; electric radiator. Tap any image to expand.</p>
-    </div>
-    <div class="hero-grid">
-      <figure class="photo-card">
-        <img src="./images/final_plan/final_00_hero_dusk_editorial.jpg?v=13" alt="Editorial Dusk Glow of Mark's Cedar and Black Pavilion" onclick="openLightbox(this.src)" />
-        <figcaption class="photo-cap">
-          <strong>Blue-Hour Dusk · Uniform Overhang, Recessed Clock &amp; Cedar Wing</strong>
-          <span>Editorial architectural pass locked to Mark's exact 3D model: glowing blank single-hand 1.32 m Bristol clock flush in cedar, uniform ~770 mm floating roof overhang sheltering both doors &amp; clock (0 posts), extended left cedar wing wall, recessed downlights &amp; matte-black decking.</span>
-        </figcaption>
-      </figure>
-      <figure class="photo-card">
-        <img src="./images/final_plan/final_00_hero_golden_editorial.jpg?v=13" alt="Editorial Golden-Hour Front Elevation of Mark's Cedar and Black Pavilion" onclick="openLightbox(this.src)" />
-        <figcaption class="photo-cap">
-          <strong>Golden-Hour Front · Sheltered 3-Panel Bi-Folds &amp; Clock</strong>
-          <span>Front elevation showing how the cantilevered overhang protects both the folded-open 3-panel matte-black bi-folds and the flush-recessed clock, while the +800 mm vertical cedar left wing wall meets the front-left roofline cleanly.</span>
-        </figcaption>
-      </figure>
-      <figure class="photo-card">
-        <img src="./images/final_plan/final_01_hero_ricard_optics_editorial.jpg?v=13" alt="Editorial Interior of Mark's Ricard Blue and Yellow Far-Back Bar" onclick="openLightbox(this.src)" />
-        <figcaption class="photo-cap">
-          <strong>★ Inside Flagship · Ricard Blue &amp; Yellow Bar &amp; Electric Radiator</strong>
-          <span>Step through the sheltered bi-folds onto the 4K matte-black oak floor: Ricard blue &amp; yellow walls framing the far-back-wall bar with hanging glasses, 4 inverted Ricard optics, glowing drinks chiller, left banquette with trophies &amp; medals, and sleek matte-black electric radiator (zero wood burner).</span>
-        </figcaption>
-      </figure>
-      <figure class="photo-card">
-        <img src="./images/final_plan/final_01b_ricard_optics_closeup.jpg?v=13" alt="Close-up of Hanging Glasses and Inverted Ricard Optics on Far Back Wall" onclick="openLightbox(this.src)" />
-        <figcaption class="photo-cap">
-          <strong>Bar Detail · Glasses Hanging Up &amp; Ricard Optics Hanging Down</strong>
-          <span>Cycles 4K close-up of the far-back-wall bar: overhead matte-black steel &amp; brass stemware rack with 8 inverted glasses illuminated by warm under-rack LEDs, directly above 4 inverted Ricard bottles in chrome spirit optics, honey-oak pour station, brass footrail &amp; glowing beverage chiller.</span>
-        </figcaption>
-      </figure>
-      <figure class="photo-card">
-        <img src="./images/final_plan/final_00_cantilever_slope_profile.jpg?v=13" alt="Cantilevered Sloping Black EPDM Roof and Extended Left Cedar Wing Profile" onclick="openLightbox(this.src)" />
-        <figcaption class="photo-cap">
-          <strong>Sloping Black EPDM Roof &amp; +800 mm Cedar Wing Wall Profile</strong>
-          <span>3/4 elevation highlighting the unmistakable 340 mm front-to-back roof fall, the extended left wall clad inside &amp; out in vertical Western Red Cedar meeting the cantilevered roofline flush, and zero veranda posts.</span>
-        </figcaption>
-      </figure>
-      <figure class="photo-card">
-        <img src="./images/final_plan/final_00_exterior_golden.jpg?v=13" alt="Full Garden Golden-Hour Overview with Black Decking and Stream" onclick="openLightbox(this.src)" />
-        <figcaption class="photo-cap">
-          <strong>Full Garden, Stream &amp; Boules Piste Overview (Cycles 4K)</strong>
-          <span>Full site context showing the pavilion and black decking alongside the sunken garden stream, sloping fern bank, 4 polygonal raised beds, square Cotswold patio slabs, spectator bench &amp; honey-gravel boules piste.</span>
-        </figcaption>
-      </figure>
-    </div>
-  </section>
-
-  <!-- 3. All 5 Updated Zero-Stove Interiors Inside Mark's Exact Amended Pavilion -->
-  <section id="final-interiors">
-    <div class="sec-head">
-      <h2>Five Updated Interiors — Far-Back Ricard Bar &amp; Electric Radiator</h2>
-      <p>Every interior is built strictly around Mark's latest feedback: <strong>no wood burner</strong> (replaced by a sleek matte-black vertical architectural electric radiator), a dedicated <strong>far-back-wall Ricard bar</strong> with <strong>glasses hanging up &amp; 4 inverted Ricard optics hanging down</strong>, <strong>4K matte-black oak floor</strong>, <strong>zero windows</strong>, and deep sheltered entry through the recessed 3-panel black bi-folds.</p>
-    </div>
-
-    <div class="tabs-shell">
-      <button class="tab-nav" onclick="stepFinalTab(-1)" aria-label="Previous interior">‹</button>
-      <div class="tabs" id="final-tabs" role="tablist">
-        <button class="tab active" data-key="01" onclick="selectFinal('01', this)" style="border-color:var(--gold);">★ 1. Ricard Optics Bar</button>
-        <button class="tab" data-key="02" onclick="selectFinal('02', this)" style="border-color:var(--gold);">★ 2. Ricard Lagun Bar</button>
-        <button class="tab" data-key="03" onclick="selectFinal('03', this)">3. Ricard Zinc Bar</button>
-        <button class="tab" data-key="04" onclick="selectFinal('04', this)">4. Club Boulistes</button>
-        <button class="tab" data-key="05" onclick="selectFinal('05', this)">5. Riviera Lounge</button>
-      </div>
-      <button class="tab-nav" onclick="stepFinalTab(1)" aria-label="Next interior">›</button>
-    </div>
-    <div class="swipe-hint-mobile">
-      <span>← Swipe or tap arrows for all 5 updated interiors →</span>
-      <strong id="final-mob-counter" style="color:var(--navy);">1 / 5</strong>
-    </div>
-
-    <div class="concept-panel">
-      <div class="concept-media">
-        <img id="f-img" src="./images/final_plan/final_01_ricard_optics_bar_interior.jpg?v=13" alt="Updated interior inside Mark's black-floor pavilion" onclick="openLightbox(this.src)" />
-        <div class="sub-toggle" id="f-subtoggle">
-          <button id="fsub-in" class="on" onclick="setFinalView('in')">Inside View</button>
-          <button id="fsub-bar" onclick="setFinalView('bar')">Bar &amp; Optics</button>
-          <button id="fsub-cut" onclick="setFinalView('cut')">Roof-Off Cutaway</button>
-        </div>
-      </div>
-      <div class="concept-body">
-        <div>
-          <span class="badge" id="f-badge">★ Flagship · Ricard Blue &amp; Yellow · Electric Radiator</span>
-          <h3 id="f-title">1. Mark's Ricard Optics Bar</h3>
-          <p class="concept-desc" id="f-desc"></p>
-          <ul class="spec-list" id="f-specs"></ul>
-        </div>
-        <div class="cta-row">
-          <a class="btn btn-gold" id="f-fly" href="./walkthrough/?concept=01&view=inside">Fly Inside in 3D →</a>
-          <a class="btn btn-dark" id="f-doll" href="./walkthrough/?concept=01&view=dollhouse">Roof-Off 3D</a>
-          <a class="btn btn-dark" id="f-360" href="./tour/tour_360.html?room=01" style="background:#3a4a63;">360° Inside</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 4. Collapsed Archive of ALL Earlier Design Work (11 Concepts, Pre-Amendment) -->
-  <section id="archive">
-    <details class="archive-box" id="archive-previous">
-      <summary>
-        <div class="archive-sum-text">
-          <strong>Previous Design Explorations — Earlier Shell Archive (11 Concepts)</strong>
-          <span>Kept intact for reference (earlier posted veranda, interior clock, serving-hatch window &amp; warm timber deck). Click to expand.</span>
-        </div>
-        <span class="archive-pill">Open Archive</span>
-      </summary>
-
-      <div class="archive-body">
-        <div class="archive-bar">
-          <p>Everything from the earlier 11-concept exploration pass (Pass 8B) remains fully interactive below, including the original 11-room 3D Fly-Through and 12-view 360° Photo Tour.</p>
-          <div class="cta-row">
-            <a class="btn btn-dark" href="./walkthrough/archive.html?concept=10&view=inside">Archived 3D (All 11)</a>
-            <a class="btn btn-dark" href="./tour/archive_360.html?room=10" style="background:#3a4a63;">Archived 360° (12 Views)</a>
-          </div>
-        </div>
-
-        <div class="sec-head">
-          <h2 style="font-size:1.35rem;">Archived Editorial Visuals (Earlier Veranda &amp; Interior Clock Shell)</h2>
-        </div>
-        <div class="hero-grid" style="margin-bottom:32px;">
-          <figure class="photo-card">
-            <img src="./images/hero/00_hero_golden_hour_editorial.jpg?v=5" loading="lazy" alt="Archived golden hour overview" onclick="openLightbox(this.src)" />
-            <figcaption class="photo-cap"><strong>Earlier Golden-Hour Overview (With Posts &amp; Warm Deck)</strong><span>Pre-amendment reference showing the original posted veranda and warm timber decking.</span></figcaption>
-          </figure>
-          <figure class="photo-card">
-            <img src="./images/hero/00_hero_dusk_clock_glow_editorial.jpg" loading="lazy" alt="Archived dusk clubhouse" onclick="openLightbox(this.src)" />
-            <figcaption class="photo-cap"><strong>Earlier Blue-Hour Dusk (French Doors &amp; Interior Clock)</strong><span>Pre-amendment dusk elevation prior to moving the clock to the front-right exterior wall.</span></figcaption>
-          </figure>
-          <figure class="photo-card">
-            <img src="./images/hero/10_hero_maison_ricard_editorial.jpg?v=11" loading="lazy" alt="Archived Concept 10 La Maison Ricard" onclick="openLightbox(this.src)" />
-            <figcaption class="photo-cap"><strong>Earlier Concept 10 · La Maison Ricard (Interior Clock)</strong><span>Original Yacht Smart layout with herringbone parquet and interior back-left clock.</span></figcaption>
-          </figure>
-          <figure class="photo-card">
-            <img src="./images/hero/11_hero_lagun_l_clubhouse_editorial.jpg?v=10" loading="lazy" alt="Archived Concept 11 Le Salon Lagun" onclick="openLightbox(this.src)" />
-            <figcaption class="photo-cap"><strong>Earlier Concept 11 · Le Salon Lagun (Interior Clock)</strong><span>Original 5-seat L-lounge and bolted Lagun swivel table before the black-floor pavilion update.</span></figcaption>
-          </figure>
-        </div>
-
-        <div class="sec-head">
-          <h2 style="font-size:1.35rem;">All 11 Earlier Interior Concepts (Archive Switcher)</h2>
-        </div>
-        <div class="tabs-shell">
-          <button class="tab-nav" onclick="stepArchiveTab(-1)" aria-label="Previous archived concept">‹</button>
-          <div class="tabs" id="archive-tabs" role="tablist">
-            <button class="tab active" data-key="10" onclick="selectArchive('10', this)">★ 10. Ricard Yacht</button>
-            <button class="tab" data-key="11" onclick="selectArchive('11', this)">★ 11. Lagun L-Lounge</button>
-            <button class="tab" data-key="01" onclick="selectArchive('01', this)">1. Café Ricard</button>
-            <button class="tab" data-key="02" onclick="selectArchive('02', this)">2. Atelier Bar</button>
-            <button class="tab" data-key="03" onclick="selectArchive('03', this)">3. Salon Plinth</button>
-            <button class="tab" data-key="04" onclick="selectArchive('04', this)">4. Serving Hatch</button>
-            <button class="tab" data-key="05" onclick="selectArchive('05', this)">5. Gare</button>
-            <button class="tab" data-key="06" onclick="selectArchive('06', this)">6. La Cave</button>
-            <button class="tab" data-key="07" onclick="selectArchive('07', this)">7. Boulistes</button>
-            <button class="tab" data-key="08" onclick="selectArchive('08', this)">8. Cassis</button>
-            <button class="tab" data-key="09" onclick="selectArchive('09', this)">9. Stove Den</button>
-          </div>
-          <button class="tab-nav" onclick="stepArchiveTab(1)" aria-label="Next archived concept">›</button>
-        </div>
-
-        <div class="concept-panel">
-          <div class="concept-media">
-            <img id="a-img" src="./images/cycles/10_maison_ricard_doorway.jpg?v=11" loading="lazy" alt="Archived interior concept" onclick="openLightbox(this.src)" />
-          </div>
-          <div class="concept-body">
-            <div>
-              <span class="badge" id="a-badge">Archive · Earlier Shell</span>
-              <h3 id="a-title">10. La Maison Ricard · Yacht Smart</h3>
-              <p class="concept-desc" id="a-desc"></p>
-            </div>
-            <div class="cta-row">
-              <a class="btn btn-gold" id="a-fly" href="./walkthrough/archive.html?concept=10&view=inside">Open in Archived 3D →</a>
-              <a class="btn btn-dark" id="a-360" href="./tour/archive_360.html?room=10" style="background:#3a4a63;">Archived 360°</a>
-            </div>
-          </div>
-        </div>
-      </div>
-    </details>
-  </section>
-</main>
-
-<footer>
-  Prepared for Mark · Exact millimeter Blender 5.3 Cycles &amp; interactive 3D showcase
-</footer>
-
-<div id="lightbox" onclick="closeLightbox()">
-  <img id="lb-img" src="" alt="Full screen preview" />
+<!-- Initial 3D Loading Curtain -->
+<div id="loader">
+  <div class="loader-title">Mark’s Boules Pavilion</div>
+  <div class="loader-bar"><div class="loader-fill" id="loader-fill"></div></div>
+  <div class="loader-sub" id="loader-sub">Loading exact-scale 3D model…</div>
 </div>
 
-<script>
-const FINAL_CONCEPTS = {
-  '01': {
-    badge: '★ Flagship Default · Ricard Blue & Yellow · Electric Radiator',
-    title: '1. Mark\'s Ricard Optics Bar',
-    img: './images/final_plan/final_01_ricard_optics_bar_interior.jpg?v=13',
-    imgBar: './images/final_plan/final_01b_ricard_optics_closeup.jpg?v=13',
-    imgCut: './images/final_plan/final_01_cutaway_ricard_optics.jpg?v=13',
-    desc: 'Designed right around Mark’s brief: Ricard Sun-Yellow & Royal Blue walls over the 4K matte-black oak floor, with a full built-in Ricard bar on the far back wall — overhead hanging glasses, 4 inverted Ricard optics hanging down, glowing chiller, and a sleek matte-black electric radiator (zero wood burner).',
-    specs: [
-      ['Far-Back-Wall Ricard Bar & Optics', 'Built-in Royal Ricard Blue bar unit with warm oak top, illuminated glass-front drinks chiller, brass footrail, 4 inverted Ricard bottles in chrome spirit optics hanging down, and an overhead black-steel & brass stemware rack with 8 hanging glasses.'],
-      ['Sleek Electric Radiator (No Wood Burner)', 'Matte-black 14-column architectural vertical electric designer radiator with digital side thermostat & wall spur neatly mounted on the right wall directly underneath Mark’s 6-boule rack & chalk BOULODROME scoreboard.'],
-      ['Ricard Navy Lounge, Medals & Trophies', '1.66 m woven Ricard-navy banquette with pull-out oak storage drawer on the left wall beneath Mark’s competition medals, brass trophies, winner’s shield, Le Cordon Bleu & Grand Concours posters.'],
-      ['Black Floor & Sheltered Bi-Folds', '4K matte-black wide-plank oak floor, sloping exposed oak ceiling rafters, wall-hung folding French bistro chairs on the inside back of the front-right clock wall, and recessed 3-panel black bi-folds opening onto the black decking.']
-    ]
+<!-- 1. FULL-BLEED 3D VIEWPORT -->
+<div id="stage-3d" class="viewport active"></div>
+
+<!-- Live 2-point Metric Measure SVG Overlay (in 3D Plan view) -->
+<svg id="measure-svg" xmlns="http://www.w3.org/2000/svg"></svg>
+
+<!-- 2. CURATED VIEWS & ARCHITECTURAL PLANS VIEWPORT -->
+<div id="stage-plate" class="viewport">
+  <div id="plate-transform">
+    <div id="plate-frame">
+      <img id="plate-img" src="./images/final_plan/final_00_hero_dusk_editorial.jpg?v=14" alt="Mark’s Boules Pavilion" />
+      <svg id="plan-svg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg"></svg>
+    </div>
+  </div>
+</div>
+
+<!-- 3. INTEGRATED 360° EQUIRRECTANGULAR VIEWPORT -->
+<div id="stage-360" class="viewport">
+  <canvas id="gl-360"></canvas>
+  <div id="pano-status" class="glass">Loading 360° panorama…</div>
+</div>
+
+<!-- TOP HEADER -->
+<header id="hud-header">
+  <div class="brand">
+    <svg class="brand-emblem" viewBox="0 0 42 42" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M5 13 L23 8.5 L37 11.5" />
+      <path d="M8 12.5 V32 H34 V11.2" />
+      <path d="M5 13 V32 H8" />
+      <rect x="11" y="17.5" width="9.5" height="14.5" />
+      <line x1="14.2" y1="17.5" x2="14.2" y2="32" />
+      <line x1="17.3" y1="17.5" x2="17.3" y2="32" />
+      <circle cx="28.2" cy="22.8" r="4.6" />
+      <line x1="28.2" y1="22.8" x2="25.9" y2="19.9" />
+      <line x1="3" y1="32" x2="39" y2="32" />
+    </svg>
+    <div class="brand-text">
+      <h1>Mark’s Boules Pavilion</h1>
+      <div class="place">Cedar &amp; Black &nbsp;/&nbsp; Ricard Clubhouse</div>
+    </div>
+  </div>
+  <div class="header-center"></div>
+  <nav id="modes" class="glass pill-group" aria-label="View type">
+    <button class="pbtn on" data-mode="3d" aria-pressed="true" onclick="setMode('3d')">
+      <svg viewBox="0 0 24 24"><path d="M12 3 4 7.5v9L12 21l8-4.5v-9L12 3Z"/><path d="M12 12 4 7.5M12 12l8-4.5M12 12v9"/></svg>
+      <span>3D model</span>
+    </button>
+    <button class="pbtn" data-mode="views" aria-pressed="false" onclick="setMode('views')">
+      <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="10" r="1.5"/><path d="m21 15-4.5-4.5L9 18"/></svg>
+      <span>Views</span>
+    </button>
+    <button class="pbtn" data-mode="360" aria-pressed="false" onclick="setMode('360')">
+      <svg viewBox="0 0 24 24"><ellipse cx="12" cy="14" rx="8.5" ry="4"/><path d="M12 6v5M9.5 8.5 12 6l2.5 2.5"/></svg>
+      <span>360°</span>
+    </button>
+    <button class="pbtn" data-mode="plans" aria-pressed="false" onclick="setMode('plans')">
+      <svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="1.5"/><path d="M4 11h8v9M12 11h8"/></svg>
+      <span>Plans</span>
+    </button>
+  </nav>
+</header>
+
+<!-- UPPER-CENTER CONTEXTUAL SUB-PILL -->
+<div id="sub-bar">
+  <div id="sub-3d-orbit" class="glass pill-group">
+    <button class="pbtn" id="btn-dims" aria-pressed="false" onclick="toggleDims()">
+      <svg viewBox="0 0 24 24"><path d="M3 12h18M6 9v6M18 9v6M12 10.5v3"/></svg>
+      <span>Dims</span>
+    </button>
+    <button class="pbtn" id="btn-walk" onclick="enterWalkMode()">
+      <svg viewBox="0 0 24 24"><circle cx="13" cy="5" r="2"/><path d="m10 21 2-6 3 2v4M9 13l3-3 3 2 3-1"/></svg>
+      <span>Walk</span>
+    </button>
+  </div>
+
+  <div id="sub-3d-plan" class="glass pill-group" style="display:none;">
+    <button class="pbtn" id="btn-measure" aria-pressed="false" onclick="toggleMeasure()">
+      <svg viewBox="0 0 24 24"><path d="M21 7 7 21l-4-4L17 3l4 4Z"/><path d="m14 6 2 2M11 9l2 2M8 12l2 2"/></svg>
+      <span>Measure</span>
+    </button>
+    <button class="pbtn" id="btn-dims-plan" aria-pressed="false" onclick="toggleDims()">
+      <svg viewBox="0 0 24 24"><path d="M3 12h18M6 9v6M18 9v6"/></svg>
+      <span>Dims</span>
+    </button>
+    <button class="pbtn" onclick="rotatePlan()">
+      <svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-2.64-6.36L21 8"/><path d="M21 3v5h-5"/></svg>
+      <span>Rotate plan</span>
+    </button>
+  </div>
+
+  <div id="sub-plans" class="glass pill-group" style="display:none;">
+    <button class="pbtn on" id="btn-plan-dims" aria-pressed="true" onclick="togglePlanDims()">
+      <svg viewBox="0 0 24 24"><path d="M3 12h18M6 9v6M18 9v6"/></svg>
+      <span>Measurements</span>
+    </button>
+    <a class="pbtn" href="./planner/#/mark-view" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
+      <span>2D Editor</span>
+    </a>
+  </div>
+
+  <div id="sub-caption" class="glass plate-caption-pill" style="display:none;"></div>
+
+  <button id="btn-fullscreen-mob" class="glass pbtn" onclick="toggleControlsHidden(true)" aria-label="Full screen">
+    <svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>
+    <span>Full screen</span>
+  </button>
+</div>
+
+<!-- LIVE ROTATING COMPASS ROSE -->
+<button id="compass" title="Reset north orientation" aria-label="Compass rose" onclick="resetCurrentView()">
+  <svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg">
+    <g id="compass-needle">
+      <polygon points="20,6 16.6,20 23.4,20" fill="#182938"/>
+      <polygon points="20,34 16.6,20 23.4,20" fill="#9ba9b5"/>
+      <circle cx="20" cy="20" r="2.2" fill="#f6f5f0" stroke="#182938" stroke-width="1.2"/>
+      <text x="20" y="5.2" text-anchor="middle" font-size="6.4" font-weight="700" fill="#182938" font-family="Inter, sans-serif">N</text>
+    </g>
+  </svg>
+</button>
+
+<!-- RIGHT VERTICAL RAIL (Desktop) -> HORIZONTAL PILL ABOVE DOCK (Mobile) -->
+<aside id="control-rail" class="glass" aria-label="View controls">
+  <button class="rbtn on" id="r-surr" aria-pressed="true" title="Show garden surroundings" aria-label="Show garden surroundings" onclick="toggleSurroundings()">
+    <svg viewBox="0 0 24 24"><path d="m12 3 9 4.5-9 4.5-9-4.5L12 3Z"/><path d="m3 12 9 4.5 9-4.5"/><path d="m3 16.5 9 4.5 9-4.5"/></svg>
+  </button>
+  <button class="rbtn" id="r-roof" aria-pressed="false" title="Remove roof at this angle" aria-label="Remove roof at this angle" onclick="toggleRoof()">
+    <svg viewBox="0 0 24 24"><path d="M12 3 4 7.5v9L12 21l8-4.5v-9L12 3Z"/><path d="M4 7.5 12 12l8-4.5M12 12v9" stroke-dasharray="2.5 2.5"/></svg>
+  </button>
+  <button class="rbtn on" id="r-bifold" aria-pressed="true" title="Open / close 3-panel black bi-folds" aria-label="Toggle bi-fold doors" onclick="toggleBiFold()">
+    <svg viewBox="0 0 24 24"><path d="M4 20V5a1 1 0 0 1 1-1h14a1 1 0 0 1 1 1v15"/><path d="M9 4v16M15 4v16M11.5 12h1"/></svg>
+  </button>
+  <button class="rbtn" id="r-zin" title="Zoom in" aria-label="Zoom in" onclick="zoomStep(1)">
+    <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+  </button>
+  <button class="rbtn" id="r-zout" title="Zoom out" aria-label="Zoom out" onclick="zoomStep(-1)">
+    <svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg>
+  </button>
+  <button class="rbtn" id="r-reset" title="Reset view" aria-label="Reset view" onclick="resetCurrentView()">
+    <svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+  </button>
+  <button class="rbtn" id="r-auto" aria-pressed="false" title="Rotate automatically" aria-label="Rotate automatically" onclick="toggleAutoRotate()">
+    <svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 0 1-15.4 6.3"/><path d="M3 12a9 9 0 0 1 15.4-6.3"/><path d="M19 3v4h-4M5 21v-4h4"/></svg>
+  </button>
+  <button class="rbtn" id="r-hide" title="Hide controls" aria-label="Hide controls" onclick="toggleControlsHidden(true)">
+    <svg viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/><path d="M3 3l18 18"/></svg>
+  </button>
+</aside>
+
+<!-- RESTORE CONTROLS BUTTON -->
+<button id="btn-show-controls" class="glass" title="Show controls" aria-label="Show controls" onclick="toggleControlsHidden(false)">
+  <svg viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+</button>
+
+<!-- MEASURE HINT & TOAST -->
+<div id="measure-hint" class="glass">Choose two points or drag to measure</div>
+<div id="toast" class="glass"></div>
+
+<!-- BOTTOM PRIMARY DOCK (3D Model Presets OR Thumbnail Strip) -->
+<div id="bottom-dock-wrap">
+  <nav id="dock-3d" class="glass pill-group" aria-label="Model views">
+    <button class="pbtn on" id="v-pavilion" onclick="flyTo('pavilion')">
+      <svg viewBox="0 0 24 24"><path d="M3 10 12 5l9 3"/><path d="M5 9v10h14V7.5"/><circle cx="15" cy="14" r="2.2"/></svg>
+      <span>Pavilion</span>
+    </button>
+    <button class="pbtn" id="v-garden" onclick="flyTo('garden')">
+      <svg viewBox="0 0 24 24"><path d="M3 17c4-2 8-2 18 0"/><path d="M6 17V9a4 4 0 0 1 8 0v8"/><path d="M16 17v-5a3 3 0 0 1 5 0v5"/></svg>
+      <span>Garden</span>
+    </button>
+    <button class="pbtn" id="v-inside" onclick="flyTo('inside')">
+      <svg viewBox="0 0 24 24"><path d="M8 20h8M12 13v7M6 4h12l-2.2 6.5a4 4 0 0 1-7.6 0L6 4Z"/></svg>
+      <span>Inside</span>
+    </button>
+    <button class="pbtn" id="v-roofoff" onclick="flyTo('roofoff')">
+      <svg viewBox="0 0 24 24"><path d="M12 3 4 7.5v9L12 21l8-4.5v-9L12 3Z"/><path d="M4 7.5 12 12l8-4.5M12 12v9"/></svg>
+      <span>Roof off</span>
+    </button>
+    <button class="pbtn" id="v-plan" onclick="flyTo('plan')">
+      <svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="1.5"/><path d="M4 11h8v9M12 11h8"/></svg>
+      <span>Plan</span>
+    </button>
+    <span class="dock-sep"></span>
+    <button class="pbtn on" id="btn-daylight" onclick="toggleDaylight()">
+      <svg id="ico-daylight" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2.5M12 19.5V22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M2 12h2.5M19.5 12H22M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
+      <span id="lbl-daylight">Day</span>
+    </button>
+  </nav>
+
+  <nav id="dock-thumbs" aria-label="Sheet selector"></nav>
+</div>
+
+<!-- FOOTER -->
+<footer id="hud-footer">
+  <div class="glass pill-group footer-tools">
+    <button class="pbtn" onclick="openModal('guide')" aria-label="Guide">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4M12 8h.01"/></svg>
+      <span class="lbl">Guide</span>
+    </button>
+    <span class="footer-sep"></span>
+    <button class="pbtn" onclick="openModal('share')" aria-label="Share preview">
+      <svg viewBox="0 0 24 24"><path d="M12 16V4M8 8l4-4 4 4"/><path d="M4 14v5a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5"/></svg>
+      <span class="lbl">Share</span>
+    </button>
+    <span class="footer-sep"></span>
+    <a class="pbtn" rel="ar" href="./ar/marks_final_plan_ar.usdz" aria-label="Place in garden 1:1 AR">
+      <svg viewBox="0 0 24 24"><path d="M12 3 4 7.5v9L12 21l8-4.5v-9L12 3Z"/><path d="M12 12 4 7.5M12 12l8-4.5M12 12v9"/></svg>
+      <span class="lbl">1:1 AR</span>
+    </a>
+  </div>
+  <div class="glass footer-note">Exact-scale build plan · Subject to site check</div>
+</footer>
+
+<!-- FIRST-PERSON WALK MODE HUD -->
+<div id="walk-hud">
+  <div id="walk-top">
+    <div class="glass pill-group">
+      <button class="pbtn on" onclick="exitWalkMode()">← Exit walk</button>
+      <button class="pbtn" onclick="startWalkInside()">Walk inside</button>
+      <button class="pbtn" id="btn-walk-day" onclick="toggleDaylight()">Day</button>
+    </div>
+    <div id="walk-jumps" class="glass pill-group">
+      <button class="pbtn on" data-wp="decking" onclick="jumpWalk('decking', this)">Decking</button>
+      <button class="pbtn" data-wp="bifolds" onclick="jumpWalk('bifolds', this)">Bi-Folds</button>
+      <button class="pbtn" data-wp="bar" onclick="jumpWalk('bar', this)">Ricard Bar</button>
+      <button class="pbtn" data-wp="clock" onclick="jumpWalk('clock', this)">Clock</button>
+      <button class="pbtn" data-wp="piste" onclick="jumpWalk('piste', this)">Piste</button>
+    </div>
+  </div>
+  <div id="walk-joy" aria-label="Drag to walk">
+    <div id="walk-joy-lbl">Drag to walk</div>
+    <div id="walk-knob"></div>
+  </div>
+  <div id="walk-hint" class="glass">W A S D or arrow keys to walk · Drag to look around · Esc to exit</div>
+</div>
+
+<!-- GUIDE MODAL -->
+<div id="modal-guide" class="modal-backdrop" onclick="if(event.target===this) closeModal('guide')">
+  <div class="modal-card" role="dialog" aria-label="Explore Mark’s Pavilion">
+    <div class="modal-head">
+      <h2>Explore Mark’s Pavilion</h2>
+      <button class="modal-x" onclick="closeModal('guide')" aria-label="Close">✕</button>
+    </div>
+    <div class="modal-body">
+      <p>Vertical Western Red Cedar garden pavilion with a uniform ~770 mm cantilevered sloping black EPDM roof (zero posts), extended +800 mm left cedar wing wall, recessed 3-panel black bi-fold doors, and Mark’s 1.32 m single-hand Bristol Bus Station clock set flush into the front-right cedar facade.</p>
+      <div class="modal-actions">
+        <button class="mbtn" onclick="closeModal('guide'); setMode('360', 'bar');">
+          <svg viewBox="0 0 24 24"><ellipse cx="12" cy="14" rx="8.5" ry="4"/><path d="M12 6v5M9.5 8.5 12 6l2.5 2.5"/></svg>
+          Inside in 360°
+        </button>
+        <button class="mbtn" onclick="closeModal('guide'); setMode('plans', 'floor');">
+          <svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="1.5"/><path d="M4 11h8v9M12 11h8"/></svg>
+          Measured plans
+        </button>
+        <a class="mbtn soft" rel="ar" href="./ar/marks_final_plan_ar.usdz">1:1 Garden AR</a>
+      </div>
+
+      <dl class="guide-list">
+        <div class="guide-row"><dt>3D model</dt><dd>Drag to orbit, pinch or scroll to zoom, two fingers to pan. Use the bottom bar for Pavilion, Garden, Inside, Roof off, Plan, and Day / Dusk lighting.</dd></div>
+        <div class="guide-row"><dt>Measurements</dt><dd>Tap <strong>Dims</strong> to inspect exact millimeter wall &amp; cantilever spans in 3D, or switch to <strong>Plan → Measure</strong> and tap or drag any two points to measure live in metres and millimetres.</dd></div>
+        <div class="guide-row"><dt>Bi-folds &amp; roof</dt><dd>Use the side icon rail to fold the 3-panel black bi-folds open or closed, lift off the sloping roof at any angle, or hide surrounding garden context.</dd></div>
+        <div class="guide-row"><dt>Walk</dt><dd>Step down to eye level with a thumb pad (or WASD / arrow keys) and tap <strong>Walk inside</strong> for a guided stroll through the open bi-folds to the Ricard bar.</dd></div>
+        <div class="guide-row"><dt>Views &amp; 360°</dt><dd>Browse high-resolution golden-hour, dusk, and bar close-up visuals, or look around in 3200×1600 360° from the black decking and inside the Ricard bar.</dd></div>
+        <div class="guide-row"><dt>Plans</dt><dd>Inspect true orthographic floor plan, garden site plan, front elevation, and side roof-slope profile with toggleable vector millimeter dimensions.</dd></div>
+      </dl>
+
+      <div class="spec-box">
+        <h3>Confirmed Build Specification</h3>
+        <div class="spec-grid">
+          <div>• Uniform ~770 mm cantilever (0 posts)</div>
+          <div>• +800 mm cedar wing wall (3295 mm left)</div>
+          <div>• 3-panel black bi-folds (1620 × 2040 mm)</div>
+          <div>• Flush Ø 1320 mm single-hand clock</div>
+          <div>• Sloping black EPDM roof (340 mm fall)</div>
+          <div>• Vertical cedar cladding · Zero windows</div>
+          <div>• Black decking front &amp; black oak floor</div>
+          <div>• Matte-black electric radiator (no stove)</div>
+          <div>• Ricard blue &amp; yellow far-back bar</div>
+          <div>• 8 hanging glasses &amp; 4 Ricard optics</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SHARE MODAL -->
+<div id="modal-share" class="modal-backdrop" onclick="if(event.target===this) closeModal('share')">
+  <div class="modal-card" role="dialog" aria-label="Share the pavilion" style="max-width:480px;">
+    <div class="modal-head">
+      <h2>Share the pavilion</h2>
+      <button class="modal-x" onclick="closeModal('share')" aria-label="Close">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="share-grid">
+        <div class="qr-box">
+          <img src="./images/share_qr.svg" alt="QR code for Mark’s Boules Pavilion" />
+          <a class="qr-dl" href="./images/share_qr.svg" download="marks-boules-pavilion-qr.svg">Save QR code</a>
+        </div>
+        <div>
+          <p style="margin-bottom:8px;">Scan on any phone or share the direct link below. Opens straight into the interactive 3D pavilion with 2D plans, measurements, and 360° views.</p>
+          <div class="link-row">
+            <input class="link-input" id="share-url" type="text" readonly value="https://sdaykin.github.io/marks-petanque-clubhouse/" />
+            <button class="mbtn" id="btn-copy-link" onclick="copyShareLink()">Copy link</button>
+          </div>
+          <div style="margin-top:12px;">
+            <a class="qr-dl" href="./ar/marks_final_plan.glb" download>Download 3D .GLB (Android / CAD)</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+// =========================================================================
+// 1. STATE, DATA & CURATED PLATES
+// =========================================================================
+let activeMode = '3d';          // '3d' | 'views' | '360' | 'plans'
+let active3dPreset = 'pavilion';
+let isDusk = true;              // Opens in dramatic blue-hour Dusk (matches The Summer House!)
+let roofVisible = true;
+let surrVisible = true;
+let savedSurrBeforePlan = true;
+let biFoldOpen = true;
+let dimsVisible = false;
+let autoRotate = false;
+let controlsHidden = false;
+let planRotStep = 0;            // 0..3 (90 deg increments in Plan view)
+let measureActive = false;
+let walkActive = false;
+let planDimsVisible = true;
+
+const VIEWS_PLATES = [
+  { id: 'dusk',       label: 'Dusk',       title: 'Blue-Hour Dusk · Uniform Overhang, Recessed Clock & Cedar Wing', src: './images/final_plan/final_00_hero_dusk_editorial.jpg?v=14' },
+  { id: 'front',      label: 'Front',      title: 'Golden-Hour Front · Sheltered 3-Panel Bi-Folds & 1.32 m Clock',  src: './images/final_plan/final_00_hero_golden_editorial.jpg?v=14' },
+  { id: 'bar',        label: 'Ricard Bar', title: 'Inside · Ricard Blue & Yellow Far-Back Bar & Electric Radiator', src: './images/final_plan/final_01_hero_ricard_optics_editorial.jpg?v=14' },
+  { id: 'optics',     label: 'Optics',     title: 'Bar Detail · 8 Hanging Glasses Up & 4 Ricard Optics Down',       src: './images/final_plan/final_01b_ricard_optics_closeup.jpg?v=14' },
+  { id: 'cantilever', label: 'Cantilever', title: '3/4 Elevation · Sloping Black EPDM Roof & +800 mm Cedar Wing',   src: './images/final_plan/final_00_cantilever_slope_profile.jpg?v=14' },
+  { id: 'cutaway',    label: 'Roof off',   title: 'Roof-Off Cutaway · Black Oak Floor & Ricard Bar Layout',         src: './images/final_plan/final_01_cutaway_ricard_optics.jpg?v=14' },
+  { id: 'garden',     label: 'Garden',     title: 'Full Garden · Boules Piste, Stream, Raised Beds & Patio',        src: './images/final_plan/final_00_exterior_golden.jpg?v=14' },
+];
+
+const PLANS_PLATES = [
+  { id: 'floor',   label: 'Floor plan', title: 'Furnished Floor Plan · Exact Millimeters & Dashed Roof Overhang', src: './images/plans/plan_floor.jpg?v=14',           hasSvg: true },
+  { id: 'site',    label: 'Site plan',  title: 'Measured Garden Site Plan · All 6 Outer Dimensions Verified',      src: './images/plans/plan_site.jpg?v=14',            hasSvg: true },
+  { id: 'front',   label: 'Front',      title: 'Front Elevation · Bi-Folds, Ø 1320 mm Clock & Zero Posts',         src: './images/plans/plan_front_elevation.jpg?v=14', hasSvg: true },
+  { id: 'side',    label: 'Side slope', title: 'Side Elevation · 340 mm EPDM Roof Slope & 770 mm Cantilever',      src: './images/plans/plan_side_elevation.jpg?v=14',  hasSvg: true },
+  { id: 'roofoff', label: 'Roof off',   title: 'Isometric Cutaway · Interior Joinery & Sheltered Bi-Fold Alcove',  src: './images/final_plan/final_01_cutaway_ricard_optics.jpg?v=14', hasSvg: false },
+];
+
+const PANO_NODES = [
+  { id: 'decking', label: 'Black Decking', title: 'Black Decking · Uniform Overhang, Bi-Folds & 1.32 m Clock', file: './tour/pano_360_final_decking.jpg?v=14',            thumb: './images/final_plan/final_00_front_bifold_clock.jpg?v=14',        yaw: 0.0,  pitch: -0.02 },
+  { id: 'bar',     label: 'Ricard Bar',    title: 'Inside · Far-Back Ricard Optics Bar & Electric Radiator',   file: './tour/pano_360_final_01_ricard_optics.jpg?v=14',  thumb: './images/final_plan/final_01_ricard_optics_bar_interior.jpg?v=14', yaw: 0.34, pitch: -0.05 },
+];
+
+let activeViewId = 'dusk';
+let activePlanId = 'floor';
+let activePanoId = 'decking';
+
+// Exact Ortho Projected Pixel Coordinates (from Blender ORTHO cameras, 1600x1000)
+const PLAN_COORDS = {
+  floor: {
+    A:[652.2,960.9], B:[1191.3,960.9], C:[1191.3,291.3], D:[864.9,45.4], E:[329.6,639.8], F:[704.9,714.3],
+    Dp:[867.0,67.7], R0:[1145.5,277.5], P3:[1145.5,571.4], P2:[832.5,571.4], P1:[576.6,390.1],
+    V_fl:[483.5,493.5], V_fm:[802.9,705.3], V_fr:[1145.5,705.3],
+    ROOF:[[867.0,51.0],[1158.6,270.4],[1158.6,718.4],[798.6,718.4],[469.2,500.0]],
+    BAR:[991.3,204.3], RAD:[1121.7,432.2], SOFA:[730.4,273.9], SCALE_PX:173.9
   },
-  '02': {
-    badge: '★ Ricard Blue & Yellow · Bolted Lagun 360° · Optics Bar',
-    title: '2. Ricard Lagun Optics Bar',
-    img: './images/final_plan/final_02_ricard_lagun_bar_interior.jpg?v=13',
-    imgCut: './images/final_plan/final_02_cutaway_lagun_bar.jpg?v=13',
-    desc: 'Keeps Mark’s Ricard blue & yellow palette, full far-back optics & hanging-glass bar, and matte-black electric radiator — adding a zero-leg bolted 360° Lagun marine swivel oak table on the Riviera-blue left banquette that pivots live in 3D.',
-    specs: [
-      ['Bolted Lagun 360° Swivel Table', 'Brushed marine-aluminium swing arm bolted flush to the left banquette — pivots live in 3D between Dining, Bi-Fold Serving Bar & Stowed Flush so floor space stays 100% open to the bar!'],
-      ['Full Far-Back Ricard Bar', 'Overhead hanging glass rack (8 inverted glasses), 4 wall-mounted inverted Ricard optics hanging down, glass-front beverage chiller & brass footrail.'],
-      ['Electric Radiator & Scoreboard Wall', 'Zero wood burner — clean matte-black vertical designer electric radiator on the right wall underneath the oak 6-boule rack & slate scoreboard.'],
-      ['Medals, Trophies & French Posters', 'Ricard yellow upper walls & royal blue dado showcasing Mark’s competition medals, brass cups & vintage pétanque posters over the matte-black oak floor.']
-    ]
+  site: {
+    A:[745.1,367.4], B:[1028.6,367.4], C:[1028.6,15.4], E:[575.5,198.7], F:[772.8,237.8],
+    V_fr:[1004.5,233.1], P3:[1004.5,162.7], PISTE:[882.3,769.7], BEDS:[617.1,367.4],
+    PATIO:[580.6,842.9], STREAM:[489.1,74.9], FLOWER:[1120.0,641.7], SCALE_2M_PX:182.9
   },
-  '03': {
-    badge: 'Parisian 4K Brushed Zinc · Stools · Optics & Hanging Glasses',
-    title: '3. L\'Atelier Ricard Zinc Bar',
-    img: './images/final_plan/final_03_ricard_zinc_bar_interior.jpg?v=13',
-    desc: 'A Marseille café-bar twist on Mark’s far-back bar layout: 4K brushed Parisian zinc countertop over charred-oak joinery with 2 turned bar stools, overhead hanging glasses, 4 inverted Ricard optics, cognac leather bench & matte-black electric radiator.',
-    specs: [
-      ['4K Brushed Zinc Counter & 2 Bar Stools', '1.52 m Parisian zinc bar counter with brass footrail, glass chiller, Ricard carafe, olive bowl & pair of café stools directly opposite the open bi-folds.'],
-      ['Hanging Glasses & Inverted Optics', 'Suspended black-steel & brass rack holding 8 inverted stemware glasses above 4 wall-mounted inverted Ricard bottles & chrome optics.'],
-      ['Matte Cognac Leather Left Banquette', '1.60 m 4K cognac leather lounge bench along the left wall beneath gold-framed Pastis du Midi & Le Boulodrome prints.'],
-      ['Sleek Electric Radiator & Black Floor', 'Zero wood burner — matte-black vertical electric radiator neatly paired below the 6-boule rack & chalkboard on the 4K matte-black oak floor.']
-    ]
+  front: {
+    DECK_L:[307.0,870.0], DECK_R:[1298.0,870.0], DECK_TOP_R:[1298.0,825.0],
+    EAVE_R:[1298.0,140.0], EAVE_L:[307.0,167.5], SOFFIT_R:[1298.0,180.0],
+    CLK_C:[1054.3,480.0], CLK_L:[889.2,480.0], CLK_R:[1219.3,480.0],
+    WING_L:[327.5,825.0], DOOR_L:[461.5,825.0], DOOR_R:[829.3,825.0], DOOR_TOP:[645.0,315.0]
   },
-  '04': {
-    badge: 'Heritage Boules Club · Racing Green & Far-Back Optics Bar',
-    title: '4. Le Club des Boulistes',
-    img: './images/final_plan/final_04_club_boulistes_interior.jpg?v=13',
-    desc: 'Deep French racing-green timber paneling over Mark’s matte-black stained oak floor, pairing a matching racing-green far-back bar (hanging glasses + Ricard optics + chiller) with sculpted matte 4K leather club armchairs and a sleek electric radiator.',
-    specs: [
-      ['Heritage Green Far-Back Optics Bar', 'Racing-green joinery topped with honey oak, glass-front chiller, overhead hanging glasses & 4 inverted Ricard spirit optics.'],
-      ['Matte 4K Leather Club Chairs & Map', 'Pair of sculpted cognac & dark espresso club chairs around a brass-rimmed 4K Carrara marble bistro table beneath a gold-framed vintage Carte de Provence map.'],
-      ['Electric Radiator & Boules Wall', 'Zero wood burner — matte-black vertical architectural electric radiator on the right wall cleanly underneath the 6-boule rack & scoreboard.'],
-      ['Zero-Window Club Atmosphere', 'Rich moody club lighting under warm sloping oak rafters with natural light streaming through the sheltered 3-panel black bi-folds.']
-    ]
-  },
-  '05': {
-    badge: 'Provençal Riviera · Bright Lime & Ricard Blue/Yellow',
-    title: '5. La Cabane Ricard & Cassis',
-    img: './images/final_plan/final_05_riviera_lounge_interior.jpg?v=13',
-    desc: 'Airy sunlit Provençal lime plaster above royal Ricard-blue dado paneling on the 4K matte-black oak floor — combining the far-back Ricard optics & hanging-glass bar with a coastal cream-linen banquette, mustard/blue cushions & sleek electric radiator.',
-    specs: [
-      ['Bright Coastal Contrast on Black Floor', 'Hand-troweled 4K chalk-lime upper walls & Ricard blue lower paneling contrasting sharply against Mark’s matte-black wide-plank oak floor.'],
-      ['Far-Back Ricard Bar & Optics', 'Full built-in Royal Blue bar with glowing drinks chiller, 8 overhead hanging glasses & 4 inverted Ricard bottles on chrome optics.'],
-      ['Riviera Linen Banquette & Cassis Art', '1.66 m whitewashed shiplap & cream-linen lounge bench accented with Riviera-blue, navy & mustard cushions beneath vintage Cassis & P.L.M. Côte d’Azur posters.'],
-      ['Sleek Electric Radiator & Scoreboard', 'Zero wood burner — matte-black vertical designer electric radiator beneath the oak 6-boule display rack & chalk scoreboard.']
-    ]
+  side: {
+    BACK_BOT:[1358.3,824.3], BACK_TOP:[1358.3,266.5],
+    FRONT_BOT:[528.4,824.3], FRONT_TOP:[528.4,193.0],
+    WALL_FRONT:[711.1,193.0], WALL_BOT:[711.1,785.4], DECK_END:[227.0,785.4]
   }
 };
 
-const FINAL_ORDER = ['01', '02', '03', '04', '05'];
-let curFinal = '01';
-function selectFinal(key, btn) {
-  curFinal = key;
-  const c = FINAL_CONCEPTS[key];
-  document.querySelectorAll('#final-tabs .tab').forEach(t => t.classList.remove('active'));
-  const target = btn || document.querySelector(`#final-tabs .tab[data-key="${key}"]`);
-  if (target) { target.classList.add('active'); target.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' }); }
-  const mc = document.getElementById('final-mob-counter');
-  if (mc) mc.textContent = `${FINAL_ORDER.indexOf(key) + 1} / ${FINAL_ORDER.length}`;
-  document.getElementById('f-badge').textContent = c.badge;
-  document.getElementById('f-title').textContent = c.title;
-  document.getElementById('f-desc').textContent = c.desc;
-  document.getElementById('f-img').src = c.img;
-  document.getElementById('f-fly').href = './walkthrough/?concept=' + key + '&view=inside';
-  document.getElementById('f-doll').href = './walkthrough/?concept=' + key + '&view=dollhouse';
-  document.getElementById('f-360').href = './tour/tour_360.html?room=' + key;
-  document.getElementById('f-specs').innerHTML = c.specs.map(([k, v]) => `<li><strong>${k}:</strong> ${v}</li>`).join('');
-  const sub = document.getElementById('f-subtoggle');
-  const btnBar = document.getElementById('fsub-bar');
-  const btnCut = document.getElementById('fsub-cut');
-  if (c.imgCut || c.imgBar) {
-    sub.style.display = 'flex';
-    btnBar.style.display = c.imgBar ? '' : 'none';
-    btnCut.style.display = c.imgCut ? '' : 'none';
-    document.getElementById('fsub-in').classList.add('on');
-    btnBar.classList.remove('on');
-    btnCut.classList.remove('on');
+// =========================================================================
+// 2. TOAST, THEME POLARITY & MODALS
+// =========================================================================
+let toastTimer = null;
+function showToast(msg) {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove('show'), 2300);
+}
+
+function syncBodyTheme() {
+  const isPaper = (activeMode === 'views' || activeMode === 'plans');
+  const useLightHud = isPaper || (activeMode === '3d' && !isDusk);
+  document.body.classList.toggle('mode-paper', isPaper);
+  document.body.classList.toggle('mode-plans', activeMode === 'plans');
+  document.body.classList.toggle('light-hud', useLightHud);
+  document.body.classList.toggle('night', !useLightHud);
+}
+
+window.openModal = (which) => document.getElementById('modal-' + which)?.classList.add('open');
+window.closeModal = (which) => document.getElementById('modal-' + which)?.classList.remove('open');
+window.copyShareLink = async () => {
+  const url = document.getElementById('share-url').value;
+  try { await navigator.clipboard.writeText(url); }
+  catch { document.getElementById('share-url').select(); document.execCommand('copy'); }
+  const btn = document.getElementById('btn-copy-link');
+  btn.textContent = 'Copied';
+  setTimeout(() => { btn.textContent = 'Copy link'; }, 1800);
+};
+
+window.toggleControlsHidden = (hide) => {
+  controlsHidden = typeof hide === 'boolean' ? hide : !controlsHidden;
+  document.body.classList.toggle('controls-hidden', controlsHidden);
+};
+
+// =========================================================================
+// 3. THREE.JS 3D SCENE (MARK'S SINGLE FINAL PAVILION)
+// =========================================================================
+const stage3d = document.getElementById('stage-3d');
+const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+renderer.setSize(window.innerWidth, window.innerHeight);
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.14;
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+stage3d.appendChild(renderer.domElement);
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x182735);
+scene.fog = new THREE.Fog(0x1a2a3a, 24, 68);
+
+const pmrem = new THREE.PMREMGenerator(renderer);
+scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+scene.environmentIntensity = 0.40;
+
+let daySkyTex = null, dayEnvTex = null, duskSkyTex = null, duskEnvTex = null;
+const texLoader = new THREE.TextureLoader();
+texLoader.load('./walkthrough/dusk_garden_sky.jpg?v=5', (t) => {
+  t.mapping = THREE.EquirectangularReflectionMapping; t.colorSpace = THREE.SRGBColorSpace;
+  duskSkyTex = t; duskEnvTex = pmrem.fromEquirectangular(t).texture;
+  if (isDusk) applyLightingMode();
+});
+texLoader.load('./walkthrough/sunny_garden_sky.jpg?v=5', (t) => {
+  t.mapping = THREE.EquirectangularReflectionMapping; t.colorSpace = THREE.SRGBColorSpace;
+  daySkyTex = t; dayEnvTex = pmrem.fromEquirectangular(t).texture;
+  if (!isDusk) applyLightingMode();
+});
+
+const camera = new THREE.PerspectiveCamera(48, window.innerWidth / window.innerHeight, 0.08, 120);
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true; controls.dampingFactor = 0.08;
+controls.enablePan = true; controls.screenSpacePanning = true;
+controls.rotateSpeed = 0.72; controls.zoomSpeed = 1.05; controls.panSpeed = 0.85;
+controls.minDistance = 0.25; controls.maxDistance = 26.0; controls.maxPolarAngle = Math.PI * 0.495;
+
+const hemi = new THREE.HemisphereLight(0x526b9c, 0x26211c, 0.48);
+scene.add(hemi);
+const sun = new THREE.DirectionalLight(0x9fb8e8, 0.28);
+sun.position.set(14, 15, 11);
+sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048);
+sun.shadow.camera.near = 2; sun.shadow.camera.far = 42;
+sun.shadow.camera.left = -12; sun.shadow.camera.right = 12; sun.shadow.camera.top = 12; sun.shadow.camera.bottom = -12;
+sun.shadow.bias = -0.0004;
+scene.add(sun);
+
+const hutLight = new THREE.PointLight(0xffdca6, 5.2, 8.2, 1.4);
+hutLight.position.set(4.72, 2.22, 2.84);
+scene.add(hutLight);
+const clockGlow = new THREE.PointLight(0xffe7ba, 4.2, 6.5, 1.5);
+clockGlow.position.set(5.54, 1.56, 4.42);
+scene.add(clockGlow);
+const festoonLight = new THREE.PointLight(0xffbe5e, 4.2, 11.5, 1.5);
+festoonLight.position.set(4.60, 2.60, 5.20);
+scene.add(festoonLight);
+const barOpticLight = new THREE.PointLight(0xffe1a8, 3.2, 4.2, 1.4);
+barOpticLight.position.set(5.42, 2.02, 1.88);
+scene.add(barOpticLight);
+
+function applyLightingMode() {
+  if (isDusk) {
+    if (duskSkyTex && active3dPreset !== 'plan') {
+      scene.background = duskSkyTex; scene.backgroundBlurriness = 0.04; scene.backgroundIntensity = 0.56;
+      scene.environment = duskEnvTex;
+    } else {
+      scene.background = new THREE.Color(0x1b2d3c);
+      if (duskEnvTex) scene.environment = duskEnvTex;
+    }
+    scene.fog.color.setHex(0x1b2d3c);
+    scene.environmentIntensity = active3dPreset === 'plan' ? 0.85 : 0.38;
+    hemi.color.setHex(0x526b9c); hemi.groundColor.setHex(0x28211b);
+    hemi.intensity = active3dPreset === 'plan' ? 1.15 : 0.46;
+    sun.intensity = active3dPreset === 'plan' ? 1.15 : 0.26;
+    sun.color.setHex(active3dPreset === 'plan' ? 0xfff4df : 0x9fb8e8);
+    hutLight.intensity = 5.4; clockGlow.intensity = 4.2; festoonLight.intensity = 4.2; barOpticLight.intensity = 3.2;
+    renderer.toneMappingExposure = 1.16;
   } else {
-    sub.style.display = 'none';
+    if (daySkyTex && active3dPreset !== 'plan') {
+      scene.background = daySkyTex; scene.backgroundBlurriness = 0.03; scene.backgroundIntensity = 0.92;
+      scene.environment = dayEnvTex;
+    } else {
+      scene.background = new THREE.Color(active3dPreset === 'plan' ? 0xeceae3 : 0xc2d8ea);
+      if (dayEnvTex) scene.environment = dayEnvTex;
+    }
+    scene.fog.color.setHex(active3dPreset === 'plan' ? 0xeceae3 : 0xd4e2ec);
+    scene.environmentIntensity = 0.78;
+    hemi.color.setHex(0xf2f7ff); hemi.groundColor.setHex(0x7b6b52); hemi.intensity = 0.90;
+    sun.intensity = 2.35; sun.color.setHex(0xfff1d6);
+    hutLight.intensity = 3.0; clockGlow.intensity = 1.5; festoonLight.intensity = 0.5; barOpticLight.intensity = 2.4;
+    renderer.toneMappingExposure = 1.08;
+  }
+  const lbl = document.getElementById('lbl-daylight');
+  const btn = document.getElementById('btn-daylight');
+  const wbtn = document.getElementById('btn-walk-day');
+  const ico = document.getElementById('ico-daylight');
+  if (lbl) lbl.textContent = isDusk ? 'Day' : 'Dusk';
+  if (wbtn) wbtn.textContent = isDusk ? 'Day' : 'Dusk';
+  if (btn) btn.classList.toggle('on', isDusk);
+  if (ico) {
+    ico.innerHTML = isDusk
+      ? '<circle cx="12" cy="12" r="4"/><path d="M12 2v2.5M12 19.5V22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M2 12h2.5M19.5 12H22M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/>'
+      : '<path d="M20.5 14.5A8.5 8.5 0 1 1 9.5 3.5a6.8 6.8 0 0 0 11 11Z"/>';
+  }
+  syncBodyTheme();
+}
+
+window.toggleDaylight = () => { isDusk = !isDusk; applyLightingMode(); };
+
+// 3D Scene Handles & Live Bi-Fold Quaternion Animation
+let roofGroup = null, surrGroup = null;
+let bfH1 = null, bfH2 = null, bfH3 = null;
+const qClosed = new THREE.Quaternion();
+const bfQ1 = new THREE.Quaternion(), bfQ2 = new THREE.Quaternion(), bfQ3 = new THREE.Quaternion();
+const bfAnim = { cur: 1.0, tgt: 1.0 };
+
+function syncRailStates() {
+  const isPlan = (activeMode === '3d' && active3dPreset === 'plan');
+  const is3d = (activeMode === '3d');
+  const is360 = (activeMode === '360');
+
+  document.getElementById('r-surr').classList.toggle('hidden', !is3d || isPlan);
+  document.getElementById('r-roof').classList.toggle('hidden', !is3d || isPlan);
+  document.getElementById('r-bifold').classList.toggle('hidden', !is3d);
+  document.getElementById('r-auto').classList.toggle('hidden', !(is3d && !isPlan) && !is360);
+
+  document.getElementById('r-surr').classList.toggle('on', surrVisible);
+  document.getElementById('r-surr').setAttribute('aria-pressed', String(surrVisible));
+  document.getElementById('r-roof').classList.toggle('on', !roofVisible);
+  document.getElementById('r-roof').setAttribute('aria-pressed', String(!roofVisible));
+  document.getElementById('r-bifold').classList.toggle('on', biFoldOpen);
+  document.getElementById('r-bifold').setAttribute('aria-pressed', String(biFoldOpen));
+  document.getElementById('r-auto').classList.toggle('on', autoRotate);
+  document.getElementById('r-auto').setAttribute('aria-pressed', String(autoRotate));
+
+  document.getElementById('compass').classList.toggle('hidden', !is3d);
+}
+
+window.toggleSurroundings = () => {
+  surrVisible = !surrVisible;
+  if (surrGroup) surrGroup.visible = surrVisible;
+  syncRailStates();
+  showToast(surrVisible ? 'Garden surroundings shown' : 'Pavilion & black decking isolated');
+};
+window.toggleRoof = () => {
+  roofVisible = !roofVisible;
+  if (roofGroup) roofGroup.visible = roofVisible;
+  syncRailStates();
+  showToast(roofVisible ? 'Sloping black EPDM roof on' : 'Roof removed — interior cutaway');
+};
+window.toggleBiFold = () => {
+  biFoldOpen = !biFoldOpen;
+  bfAnim.tgt = biFoldOpen ? 1.0 : 0.0;
+  syncRailStates();
+  showToast(biFoldOpen ? '3-panel black bi-folds folded open' : '3-panel black bi-folds closed flush');
+};
+window.toggleAutoRotate = () => {
+  autoRotate = !autoRotate;
+  controls.autoRotate = (activeMode === '3d' && autoRotate);
+  controls.autoRotateSpeed = 0.85;
+  syncRailStates();
+};
+
+// 3D Millimeter Dimensions Group
+const dimsGroup = new THREE.Group();
+dimsGroup.visible = false;
+scene.add(dimsGroup);
+
+function makeDimBadge(text, bgColor, textColor) {
+  const c = document.createElement('canvas');
+  c.width = 400; c.height = 84;
+  const ctx = c.getContext('2d');
+  ctx.fillStyle = bgColor;
+  ctx.beginPath(); ctx.roundRect(6, 8, 388, 68, 34); ctx.fill();
+  ctx.strokeStyle = 'rgba(255,255,255,0.55)'; ctx.lineWidth = 3; ctx.stroke();
+  ctx.fillStyle = textColor; ctx.font = '600 26px Inter, -apple-system, sans-serif';
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(text, 200, 43);
+  const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace;
+  const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, depthTest: false, transparent: true }));
+  sp.scale.set(0.62, 0.13, 1); sp.renderOrder = 999;
+  return sp;
+}
+function addDimSpan(p1, p2, y, label, lineHex, bgHex, txtHex) {
+  const v1 = new THREE.Vector3(p1[0], y, p1[1]), v2 = new THREE.Vector3(p2[0], y, p2[1]);
+  const line = new THREE.Line(new THREE.BufferGeometry().setFromPoints([v1, v2]), new THREE.LineBasicMaterial({ color: lineHex, depthTest: false, transparent: true, opacity: 0.92 }));
+  line.renderOrder = 998; dimsGroup.add(line);
+  const badge = makeDimBadge(label, bgHex, txtHex);
+  badge.position.copy(v1.clone().add(v2).multiplyScalar(0.5)); badge.position.y += 0.12;
+  dimsGroup.add(badge);
+}
+
+addDimSpan([3.600, 6.200], [6.700, 6.200], 0.28, '3100 mm Black Deck', 0xf2c94c, 'rgba(18,30,42,0.92)', '#f7e5a0');
+addDimSpan([6.700, 6.200], [6.700, 2.350], 0.72, '3850 mm', 0xf2c94c, 'rgba(18,30,42,0.92)', '#f7e5a0');
+addDimSpan([1.745, 4.354], [3.903, 4.782], 0.28, '2200 mm', 0xf2c94c, 'rgba(18,30,42,0.92)', '#f7e5a0');
+addDimSpan([3.903, 4.782], [3.600, 6.200], 0.28, '1450 mm', 0xf2c94c, 'rgba(18,30,42,0.92)', '#f7e5a0');
+addDimSpan([4.835, 1.064], [2.630, 3.513], 2.55, '3295 mm Cedar Left', 0xffffff, 'rgba(22,42,68,0.94)', '#ffffff');
+addDimSpan([3.166, 2.918], [2.630, 3.513], 1.48, '+800 mm Cedar Wing', 0xf2c94c, 'rgba(120,68,20,0.94)', '#ffebc2');
+addDimSpan([3.166, 2.918], [4.637, 3.961], 2.66, '1803 mm 3-Bi-Fold', 0xffffff, 'rgba(22,42,68,0.94)', '#ffffff');
+addDimSpan([4.637, 3.961], [6.437, 3.961], 2.66, '1800 mm Clock Wall', 0xffffff, 'rgba(22,42,68,0.94)', '#ffffff');
+addDimSpan([6.437, 2.271], [6.437, 3.961], 2.58, '1690 mm Right Wall', 0xffffff, 'rgba(22,42,68,0.94)', '#ffffff');
+addDimSpan([6.437, 3.961], [6.437, 4.731], 3.02, '770 mm Overhang', 0x7ae8da, 'rgba(14,64,66,0.94)', '#c4fff6');
+addDimSpan([6.437, 4.731], [4.467, 4.731], 3.16, 'EPDM 2.74m → 2.40m', 0x7ae8da, 'rgba(14,64,66,0.94)', '#c4fff6');
+const clkBadge = makeDimBadge('Ø 1320 mm Clock', 'rgba(150,62,32,0.94)', '#fff5e4');
+clkBadge.position.set(5.54, 1.58, 4.24);
+dimsGroup.add(clkBadge);
+
+window.toggleDims = () => {
+  dimsVisible = !dimsVisible;
+  dimsGroup.visible = dimsVisible;
+  ['btn-dims', 'btn-dims-plan'].forEach(id => {
+    const b = document.getElementById(id);
+    if (b) { b.classList.toggle('on', dimsVisible); b.setAttribute('aria-pressed', String(dimsVisible)); }
+  });
+};
+
+// Camera Presets & Smooth Flight
+function isPortraitPhone() { return window.innerWidth / Math.max(1, window.innerHeight) < 0.78; }
+
+function getPreset(name) {
+  const port = isPortraitPhone();
+  if (name === 'plan') {
+    const a = planRotStep * (Math.PI / 2);
+    const r = 0.04;
+    const h = port ? 11.4 : 9.8;
+    return { pos: [4.55 + Math.sin(a) * r, h, 3.55 + Math.cos(a) * r], tgt: [4.55, 0.20, 3.55], fov: 38, roof: false };
+  }
+  const map = {
+    pavilion: { pos: port ? [3.95, 1.90, 9.15]  : [3.65, 1.72, 7.95], tgt: [4.55, 1.38, 3.55], fov: port ? 54 : 46, roof: true },
+    garden:   { pos: port ? [-0.25, 6.20, 16.5] : [0.35, 5.45, 15.8], tgt: [4.55, 0.85, 6.00], fov: port ? 56 : 48, roof: true },
+    inside:   { pos: port ? [3.84, 1.44, 3.44]  : [3.82, 1.44, 3.34], tgt: [5.52, 1.28, 1.86], fov: port ? 74 : 62, roof: true },
+    roofoff:  { pos: [4.25, 5.15, 6.18], tgt: [4.72, 0.92, 2.75], fov: port ? 56 : 48, roof: false },
+  };
+  return map[name] || map.pavilion;
+}
+
+let flyAnim = null;
+function setCameraImmediate(v) {
+  camera.position.set(...v.pos);
+  controls.target.set(...v.tgt);
+  camera.fov = v.fov; camera.updateProjectionMatrix();
+  controls.update();
+}
+setCameraImmediate(getPreset('pavilion'));
+
+window.flyTo = (name) => {
+  const wasPlan = (active3dPreset === 'plan');
+  const isPlan = (name === 'plan');
+  active3dPreset = name;
+  document.querySelectorAll('#dock-3d [id^="v-"]').forEach(b => b.classList.remove('on'));
+  document.getElementById('v-' + name)?.classList.add('on');
+
+  if (!isPlan && measureActive) setMeasureActive(false);
+  if (isPlan && !wasPlan) {
+    savedSurrBeforePlan = surrVisible;
+    surrVisible = false;
+    if (surrGroup) surrGroup.visible = false;
+    if (autoRotate) { autoRotate = false; controls.autoRotate = false; }
+  } else if (!isPlan && wasPlan) {
+    surrVisible = savedSurrBeforePlan;
+    if (surrGroup) surrGroup.visible = surrVisible;
+  }
+
+  const v = getPreset(name);
+  if (typeof v.roof === 'boolean') {
+    roofVisible = v.roof;
+    if (roofGroup) roofGroup.visible = roofVisible;
+  }
+  flyAnim = {
+    t0: performance.now(), dur: 720,
+    p0: camera.position.clone(), tStart: controls.target.clone(), f0: camera.fov,
+    p1: new THREE.Vector3(...v.pos), tEnd: new THREE.Vector3(...v.tgt), f1: v.fov
+  };
+  syncSubBar();
+  syncRailStates();
+  applyLightingMode();
+};
+
+window.rotatePlan = () => {
+  planRotStep = (planRotStep + 1) % 4;
+  const v = getPreset('plan');
+  flyAnim = {
+    t0: performance.now(), dur: 500,
+    p0: camera.position.clone(), tStart: controls.target.clone(), f0: camera.fov,
+    p1: new THREE.Vector3(...v.pos), tEnd: new THREE.Vector3(...v.tgt), f1: v.fov
+  };
+};
+
+// =========================================================================
+// 4. INTERACTIVE 2-POINT / DRAG MEASURE RULER IN 3D PLAN VIEW
+// =========================================================================
+const measureSvg = document.getElementById('measure-svg');
+const measureHint = document.getElementById('measure-hint');
+const raycaster = new THREE.Raycaster();
+const floorPlane = new THREE.Plane(new THREE.Vector3(0, 1, 0), -0.20);
+let mPt1 = null, mPt2 = null, mDragging = false, mDownScreen = null;
+
+function setMeasureActive(on) {
+  measureActive = on;
+  const b = document.getElementById('btn-measure');
+  if (b) { b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on)); }
+  controls.enableRotate = !on;
+  controls.enablePan = !on;
+  measureSvg.classList.toggle('active', on);
+  measureHint.classList.toggle('show', on);
+  renderer.domElement.style.cursor = on ? 'crosshair' : '';
+  if (!on) { mPt1 = null; mPt2 = null; mDragging = false; measureSvg.innerHTML = ''; }
+  else { measureHint.textContent = 'Choose two points or drag to measure'; }
+}
+window.toggleMeasure = () => setMeasureActive(!measureActive);
+
+function raycastFloor(clientX, clientY) {
+  const rect = renderer.domElement.getBoundingClientRect();
+  const ndc = new THREE.Vector2(((clientX - rect.left) / rect.width) * 2 - 1, -((clientY - rect.top) / rect.height) * 2 + 1);
+  raycaster.setFromCamera(ndc, camera);
+  const hit = new THREE.Vector3();
+  return raycaster.ray.intersectPlane(floorPlane, hit) ? hit : null;
+}
+
+renderer.domElement.addEventListener('pointerdown', (e) => {
+  if (!measureActive || activeMode !== '3d' || e.button !== 0) return;
+  const hit = raycastFloor(e.clientX, e.clientY);
+  if (!hit) return;
+  mDownScreen = { x: e.clientX, y: e.clientY };
+  if (!mPt1 || (mPt1 && mPt2)) {
+    mPt1 = hit; mPt2 = null; mDragging = true;
+  } else {
+    mPt2 = hit; mDragging = false;
+    measureHint.textContent = 'Click or drag two new points to measure again';
+  }
+});
+renderer.domElement.addEventListener('pointermove', (e) => {
+  if (!measureActive || !mPt1) return;
+  if (mDragging) {
+    const distPx = mDownScreen ? Math.hypot(e.clientX - mDownScreen.x, e.clientY - mDownScreen.y) : 0;
+    if (distPx > 6) {
+      const hit = raycastFloor(e.clientX, e.clientY);
+      if (hit) mPt2 = hit;
+    }
+  } else if (!mPt2) {
+    const hit = raycastFloor(e.clientX, e.clientY);
+    if (hit) mPt2 = hit;
+  }
+});
+renderer.domElement.addEventListener('pointerup', (e) => {
+  if (!measureActive || !mDragging) return;
+  mDragging = false;
+  const distPx = mDownScreen ? Math.hypot(e.clientX - mDownScreen.x, e.clientY - mDownScreen.y) : 0;
+  if (distPx > 10 && mPt2) {
+    measureHint.textContent = 'Click or drag two new points to measure again';
+  } else {
+    mPt2 = null;
+  }
+});
+
+function renderMeasureOverlay() {
+  if (!measureActive || !mPt1) { measureSvg.innerHTML = ''; return; }
+  const w = window.innerWidth, h = window.innerHeight;
+  const proj = (v) => {
+    const p = v.clone().project(camera);
+    return { x: (p.x * 0.5 + 0.5) * w, y: (-p.y * 0.5 + 0.5) * h };
+  };
+  const s1 = proj(mPt1);
+  if (!mPt2) {
+    measureSvg.innerHTML = `<circle cx="${s1.x.toFixed(1)}" cy="${s1.y.toFixed(1)}" r="5.5" fill="#ffffff" stroke="#182938" stroke-width="2"/>`;
+    return;
+  }
+  const s2 = proj(mPt2);
+  const distM = mPt1.distanceTo(mPt2);
+  const distMm = Math.round(distM * 1000);
+  const label = `≈ ${distM.toFixed(2)} m · ${distMm} mm`;
+  const mx = (s1.x + s2.x) / 2, my = (s1.y + s2.y) / 2;
+  const pillW = Math.max(138, label.length * 7.6 + 26);
+  const strokeCol = isDusk ? '#ffffff' : '#182938';
+  measureSvg.innerHTML = `
+    <line x1="${s1.x.toFixed(1)}" y1="${s1.y.toFixed(1)}" x2="${s2.x.toFixed(1)}" y2="${s2.y.toFixed(1)}"
+      stroke="${strokeCol}" stroke-width="2.5" stroke-dasharray="6 5" opacity="0.95"/>
+    <circle cx="${s1.x.toFixed(1)}" cy="${s1.y.toFixed(1)}" r="5.5" fill="#ffffff" stroke="#182938" stroke-width="2"/>
+    <circle cx="${s2.x.toFixed(1)}" cy="${s2.y.toFixed(1)}" r="5.5" fill="#ffffff" stroke="#182938" stroke-width="2"/>
+    <g transform="translate(${mx.toFixed(1)}, ${my.toFixed(1)})">
+      <rect x="${(-pillW/2).toFixed(1)}" y="-16" width="${pillW.toFixed(1)}" height="32" rx="16"
+        fill="rgba(18,30,42,0.92)" stroke="rgba(255,255,255,0.65)" stroke-width="1.3"/>
+      <text x="0" y="4.5" text-anchor="middle" fill="#ffffff" font-family="Inter,sans-serif" font-size="13" font-weight="600">${label}</text>
+    </g>`;
+}
+
+// =========================================================================
+// 5. FIRST-PERSON WALK MODE (JOYSTICK + WASD + GUIDED "WALK INSIDE")
+// =========================================================================
+const WALK_POINTS = {
+  decking: { pos: [4.25, 1.54, 5.55], yaw: -0.10, pitch: -0.02 },
+  bifolds: { pos: [3.68, 1.50, 3.68], yaw: -0.62, pitch: -0.04 },
+  bar:     { pos: [4.45, 1.48, 2.86], yaw: -0.65, pitch: -0.04 },
+  clock:   { pos: [5.52, 1.54, 5.75], yaw:  0.00, pitch:  0.02 },
+  piste:   { pos: [5.10, 1.52, 10.6], yaw:  0.04, pitch: -0.02 },
+};
+let walkPos = new THREE.Vector3(4.25, 1.54, 5.55);
+let walkYaw = -0.10, walkPitch = -0.02;
+let walkPathAnim = null;
+const walkKeys = { fwd:false, back:false, left:false, right:false, shift:false };
+const walkJoy = { x: 0, y: 0, active: false };
+let walkLookDrag = false, wlX = 0, wlY = 0;
+
+function applyWalkCamera() {
+  camera.position.copy(walkPos);
+  const dir = new THREE.Vector3(
+    -Math.sin(walkYaw) * Math.cos(walkPitch),
+    Math.sin(walkPitch),
+    -Math.cos(walkYaw) * Math.cos(walkPitch)
+  );
+  camera.lookAt(walkPos.clone().add(dir));
+}
+
+window.enterWalkMode = () => {
+  if (activeMode !== '3d') setMode('3d');
+  if (measureActive) setMeasureActive(false);
+  if (!roofVisible) { roofVisible = true; if (roofGroup) roofGroup.visible = true; }
+  if (!surrVisible) { surrVisible = true; if (surrGroup) surrGroup.visible = true; }
+  walkActive = true;
+  flyAnim = null; walkPathAnim = null;
+  controls.enabled = false;
+  controls.autoRotate = false;
+  document.body.classList.add('walk-active');
+  camera.fov = isPortraitPhone() ? 70 : 60;
+  camera.updateProjectionMatrix();
+  jumpWalk('decking', document.querySelector('#walk-jumps [data-wp="decking"]'));
+};
+
+window.exitWalkMode = () => {
+  walkActive = false; walkPathAnim = null;
+  document.body.classList.remove('walk-active');
+  controls.enabled = true;
+  flyTo(active3dPreset === 'plan' ? 'pavilion' : active3dPreset);
+};
+
+window.jumpWalk = (key, btn) => {
+  const wp = WALK_POINTS[key] || WALK_POINTS.decking;
+  walkPathAnim = null;
+  walkPos.set(...wp.pos); walkYaw = wp.yaw; walkPitch = wp.pitch;
+  if (key === 'bar' || key === 'bifolds') {
+    if (!biFoldOpen) { biFoldOpen = true; bfAnim.tgt = 1.0; syncRailStates(); }
+  }
+  document.querySelectorAll('#walk-jumps .pbtn').forEach(b => b.classList.remove('on'));
+  btn?.classList.add('on');
+  applyWalkCamera();
+};
+
+window.startWalkInside = () => {
+  if (!biFoldOpen) { biFoldOpen = true; bfAnim.tgt = 1.0; syncRailStates(); }
+  walkPathAnim = {
+    t0: performance.now(), dur: 5200,
+    pts: [
+      { pos: new THREE.Vector3(4.15, 1.54, 5.65), yaw: -0.15, pitch: -0.02 },
+      { pos: new THREE.Vector3(3.78, 1.50, 3.72), yaw: -0.58, pitch: -0.04 },
+      { pos: new THREE.Vector3(4.52, 1.48, 2.86), yaw: -0.66, pitch: -0.03 },
+    ]
+  };
+  document.querySelectorAll('#walk-jumps .pbtn').forEach(b => b.classList.remove('on'));
+  document.querySelector('#walk-jumps [data-wp="bar"]')?.classList.add('on');
+};
+
+renderer.domElement.addEventListener('pointerdown', (e) => {
+  if (!walkActive) return;
+  walkPathAnim = null;
+  walkLookDrag = true; wlX = e.clientX; wlY = e.clientY;
+});
+window.addEventListener('pointermove', (e) => {
+  if (!walkActive || !walkLookDrag) return;
+  walkYaw -= (e.clientX - wlX) * 0.0045;
+  walkPitch = Math.max(-0.85, Math.min(0.85, walkPitch - (e.clientY - wlY) * 0.004));
+  wlX = e.clientX; wlY = e.clientY;
+});
+window.addEventListener('pointerup', () => { walkLookDrag = false; });
+
+// Circular Drag Joystick
+const joyEl = document.getElementById('walk-joy');
+const knobEl = document.getElementById('walk-knob');
+function updateJoy(clientX, clientY) {
+  const r = joyEl.getBoundingClientRect();
+  const cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+  const maxR = r.width * 0.36;
+  let dx = clientX - cx, dy = clientY - cy;
+  const d = Math.hypot(dx, dy);
+  if (d > maxR) { dx = dx / d * maxR; dy = dy / d * maxR; }
+  knobEl.style.transform = `translate(${dx}px, ${dy}px)`;
+  walkJoy.x = dx / maxR; walkJoy.y = -dy / maxR;
+}
+joyEl.addEventListener('pointerdown', (e) => {
+  e.stopPropagation(); walkPathAnim = null;
+  joyEl.setPointerCapture(e.pointerId);
+  walkJoy.active = true; updateJoy(e.clientX, e.clientY);
+});
+joyEl.addEventListener('pointermove', (e) => { if (walkJoy.active) updateJoy(e.clientX, e.clientY); });
+const endJoy = () => { walkJoy.active = false; walkJoy.x = 0; walkJoy.y = 0; knobEl.style.transform = 'translate(0,0)'; };
+joyEl.addEventListener('pointerup', endJoy);
+joyEl.addEventListener('pointercancel', endJoy);
+
+window.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') {
+    if (walkActive) exitWalkMode();
+    closeModal('guide'); closeModal('share');
+    if (controlsHidden) toggleControlsHidden(false);
+  }
+  const k = e.key.toLowerCase();
+  if (k === 'w' || k === 'arrowup')    { walkKeys.fwd = true; if (walkActive) walkPathAnim = null; }
+  if (k === 's' || k === 'arrowdown')  { walkKeys.back = true; if (walkActive) walkPathAnim = null; }
+  if (k === 'a' || k === 'arrowleft')  { walkKeys.left = true; if (walkActive) walkPathAnim = null; }
+  if (k === 'd' || k === 'arrowright') { walkKeys.right = true; if (walkActive) walkPathAnim = null; }
+  if (e.key === 'Shift') walkKeys.shift = true;
+});
+window.addEventListener('keyup', (e) => {
+  const k = e.key.toLowerCase();
+  if (k === 'w' || k === 'arrowup')    walkKeys.fwd = false;
+  if (k === 's' || k === 'arrowdown')  walkKeys.back = false;
+  if (k === 'a' || k === 'arrowleft')  walkKeys.left = false;
+  if (k === 'd' || k === 'arrowright') walkKeys.right = false;
+  if (e.key === 'Shift') walkKeys.shift = false;
+});
+
+// =========================================================================
+// 6. LOAD MARK'S LEAN SINGLE-DESIGN 3D GLB
+// =========================================================================
+const loaderEl = document.getElementById('loader');
+const loaderFill = document.getElementById('loader-fill');
+const loaderSub = document.getElementById('loader-sub');
+
+new GLTFLoader().load(
+  './marks_pavilion.glb?v=14',
+  (gltf) => {
+    const root = gltf.scene;
+    scene.add(root);
+    root.traverse((obj) => {
+      if (obj.name === '00_Clubhouse_Roof') roofGroup = obj;
+      if (obj.name === '00_Garden_Surroundings') surrGroup = obj;
+      if (obj.name === 'BiFold_Hinge1') { bfH1 = obj; bfQ1.copy(obj.quaternion); }
+      if (obj.name === 'BiFold_Hinge2') { bfH2 = obj; bfQ2.copy(obj.quaternion); }
+      if (obj.name === 'BiFold_Hinge3') { bfH3 = obj; bfQ3.copy(obj.quaternion); }
+
+      if (obj.isMesh) {
+        const m = obj.material;
+        const isGlass = m && (m.transparent || (m.name && (m.name.includes('StreamWater') || m.name.includes('ClearGlass'))));
+        obj.castShadow = !isGlass;
+        obj.receiveShadow = true;
+        if (m && m.name) {
+          if (m.name.includes('ClockDialGlow')) { m.emissive = new THREE.Color(0xf7dfb4); m.emissiveIntensity = 0.84; }
+          else if (m.name.includes('BulbGlow'))  { m.emissive = new THREE.Color(0xffcf6b); m.emissiveIntensity = 2.8; }
+          else if (m.name.includes('WarmLED'))   { m.emissive = new THREE.Color(0xffd280); m.emissiveIntensity = 1.9; }
+          else if (m.name.includes('FridgeLED')) { m.emissive = new THREE.Color(0xd2ebff); m.emissiveIntensity = 1.8; }
+          else if (m.name.includes('StreamWater')) { m.color = new THREE.Color(0x2d6e78); m.roughness = 0.06; m.metalness = 0.12; m.transparent = true; m.opacity = 0.78; }
+        }
+      }
+    });
+    applyLightingMode();
+    syncRailStates();
+    loaderFill.style.width = '100%';
+    setTimeout(() => loaderEl.classList.add('done'), 180);
+  },
+  (xhr) => {
+    if (xhr.total) {
+      const pct = Math.min(96, Math.round((xhr.loaded / xhr.total) * 100));
+      loaderFill.style.width = pct + '%';
+      loaderSub.textContent = `Loading exact-scale 3D model (${(xhr.loaded / 1e6).toFixed(1)} / ${(xhr.total / 1e6).toFixed(1)} MB)`;
+    }
+  },
+  (err) => { console.error(err); loaderSub.textContent = 'Could not load 3D scene — please refresh.'; }
+);
+
+// =========================================================================
+// 7. INTEGRATED CURATED VIEWS & ARCHITECTURAL PLANS (+ VECTOR DIMENSIONS)
+// =========================================================================
+const plateStage = document.getElementById('stage-plate');
+const plateTransform = document.getElementById('plate-transform');
+const plateImg = document.getElementById('plate-img');
+const planSvg = document.getElementById('plan-svg');
+let plateZoom = 1.0, platePanX = 0, platePanY = 0, plateDrag = false, pdX = 0, pdY = 0;
+
+function applyPlateTransform() {
+  plateTransform.style.transform = `translate(${platePanX.toFixed(1)}px, ${platePanY.toFixed(1)}px) scale(${plateZoom.toFixed(3)})`;
+}
+function resetPlateTransform() { plateZoom = 1.0; platePanX = 0; platePanY = 0; applyPlateTransform(); }
+
+plateStage.addEventListener('pointerdown', (e) => {
+  if (activeMode !== 'views' && activeMode !== 'plans') return;
+  plateDrag = true; pdX = e.clientX - platePanX; pdY = e.clientY - platePanY;
+});
+window.addEventListener('pointermove', (e) => {
+  if (!plateDrag) return;
+  platePanX = e.clientX - pdX; platePanY = e.clientY - pdY;
+  applyPlateTransform();
+});
+window.addEventListener('pointerup', () => { plateDrag = false; });
+plateStage.addEventListener('wheel', (e) => {
+  if (activeMode !== 'views' && activeMode !== 'plans') return;
+  e.preventDefault();
+  plateZoom = Math.max(0.8, Math.min(3.5, plateZoom * (e.deltaY < 0 ? 1.12 : 0.9)));
+  applyPlateTransform();
+}, { passive: false });
+
+// Crisp Retina Vector Architectural Blueprint SVG Generator
+function svgDimLine(p1, p2, label, offset = 36, color = '#182938', bg = '#faf9f5') {
+  const [x1, y1] = p1, [x2, y2] = p2;
+  const dx = x2 - x1, dy = y2 - y1, L = Math.hypot(dx, dy);
+  if (L < 4) return '';
+  const nx = -dy / L, ny = dx / L, s = offset >= 0 ? 1 : -1;
+  const ax1 = x1 + nx * offset, ay1 = y1 + ny * offset;
+  const ax2 = x2 + nx * offset, ay2 = y2 + ny * offset;
+  const tx = (dx / L + nx) * 5.5, ty = (dy / L + ny) * 5.5;
+  const mx = (ax1 + ax2) / 2, my = (ay1 + ay2) / 2;
+  const pw = Math.max(82, label.length * 8.4 + 22);
+  return `
+    <line x1="${(x1+nx*6*s).toFixed(1)}" y1="${(y1+ny*6*s).toFixed(1)}" x2="${(ax1+nx*8*s).toFixed(1)}" y2="${(ay1+ny*8*s).toFixed(1)}" stroke="#6e7f8c" stroke-width="1.2"/>
+    <line x1="${(x2+nx*6*s).toFixed(1)}" y1="${(y2+ny*6*s).toFixed(1)}" x2="${(ax2+nx*8*s).toFixed(1)}" y2="${(ay2+ny*8*s).toFixed(1)}" stroke="#6e7f8c" stroke-width="1.2"/>
+    <line x1="${ax1.toFixed(1)}" y1="${ay1.toFixed(1)}" x2="${ax2.toFixed(1)}" y2="${ay2.toFixed(1)}" stroke="${color}" stroke-width="2"/>
+    <line x1="${(ax1-tx).toFixed(1)}" y1="${(ay1-ty).toFixed(1)}" x2="${(ax1+tx).toFixed(1)}" y2="${(ay1+ty).toFixed(1)}" stroke="${color}" stroke-width="2.2"/>
+    <line x1="${(ax2-tx).toFixed(1)}" y1="${(ay2-ty).toFixed(1)}" x2="${(ax2+tx).toFixed(1)}" y2="${(ay2+ty).toFixed(1)}" stroke="${color}" stroke-width="2.2"/>
+    <g transform="translate(${mx.toFixed(1)}, ${my.toFixed(1)})">
+      <rect x="${(-pw/2).toFixed(1)}" y="-14" width="${pw.toFixed(1)}" height="28" rx="14" fill="${bg}" stroke="${color}" stroke-width="1.2"/>
+      <text x="0" y="5" text-anchor="middle" fill="${color}" font-family="Inter,sans-serif" font-size="14" font-weight="600">${label}</text>
+    </g>`;
+}
+function svgTag(xy, label, color = '#182938', bg = '#faf9f5') {
+  const pw = Math.max(80, label.length * 7.8 + 22);
+  return `<g transform="translate(${xy[0].toFixed(1)}, ${xy[1].toFixed(1)})">
+    <rect x="${(-pw/2).toFixed(1)}" y="-13" width="${pw.toFixed(1)}" height="26" rx="13" fill="${bg}" stroke="${color}" stroke-width="1.15" opacity="0.96"/>
+    <text x="0" y="4.5" text-anchor="middle" fill="${color}" font-family="Inter,sans-serif" font-size="13" font-weight="600">${label}</text>
+  </g>`;
+}
+function svgScaleBar(pxPerM, stepM) {
+  const w = pxPerM * stepM;
+  return `<g transform="translate(46, 944)">
+    <rect x="0" y="0" width="${w.toFixed(1)}" height="7" fill="#182938"/>
+    <rect x="${w.toFixed(1)}" y="0" width="${w.toFixed(1)}" height="7" fill="none" stroke="#182938" stroke-width="1.4"/>
+    <text x="0" y="-8" fill="#526473" font-family="Inter,sans-serif" font-size="13" font-weight="600">0</text>
+    <text x="${w.toFixed(1)}" y="-8" text-anchor="middle" fill="#526473" font-family="Inter,sans-serif" font-size="13" font-weight="600">${stepM} m</text>
+    <text x="${(w*2).toFixed(1)}" y="-8" text-anchor="middle" fill="#526473" font-family="Inter,sans-serif" font-size="13" font-weight="600">${stepM*2} m</text>
+  </g>`;
+}
+
+function buildPlanSvg(planId) {
+  const c = PLAN_COORDS[planId];
+  if (!c) return '';
+  let out = '';
+  if (planId === 'floor') {
+    const pts = c.ROOF.map(p => p.map(v => v.toFixed(1)).join(',')).join(' ');
+    out += `<polygon points="${pts}" fill="none" stroke="#1b4d8f" stroke-width="2.4" stroke-dasharray="10 7"/>`;
+    out += svgDimLine(c.Dp, c.V_fl, '3295 mm Extended Cedar Left', 68);
+    out += svgDimLine(c.P1, c.V_fl, '+800 mm Wing', -48, '#9d5324', '#fdf4eb');
+    out += svgDimLine(c.Dp, c.R0, '1996 mm Far-Back Bar', -54);
+    out += svgDimLine(c.R0, c.P3, '1690 mm Right Wall', -86);
+    out += svgDimLine(c.P3, c.V_fr, '770 mm Overhang', -88, '#1b4d8f', '#eef4fb');
+    out += svgDimLine(c.P2, c.P3, '1800 mm Clock Wall', -34);
+    out += svgDimLine(c.P1, c.P2, '1803 mm 3-Bi-Folds', -38);
+    out += svgDimLine(c.A, c.B, '3100 mm Black Decking', -34);
+    out += svgTag([c.BAR[0], c.BAR[1] - 6], 'Ricard Bar · 8 Glasses · 4 Optics', '#1b4d8f', '#fff9e6');
+    out += svgTag([c.RAD[0] + 92, c.RAD[1]], 'Electric Radiator (No Stove)', '#182938', '#faf9f5');
+    out += svgTag([(c.V_fm[0]+c.V_fr[0])/2, c.V_fr[1] + 34], 'Dashed: Cantilevered Roof Edge (0 Posts)', '#1b4d8f', '#eef4fb');
+    out += svgScaleBar(c.SCALE_PX, 1);
+  } else if (planId === 'site') {
+    out += svgDimLine(c.C, c.B, '3850 mm Stone Wall', -82);
+    out += svgDimLine(c.A, c.B, '3100 mm Deck', 36);
+    out += svgDimLine(c.E, c.F, '2200 mm', 36);
+    out += svgDimLine(c.F, c.A, '1450 mm', 58);
+    out += svgTag(c.PISTE, 'Boules Piste · 2.8 × 8.7 m');
+    out += svgTag(c.BEDS, '4 Polygonal Raised Beds');
+    out += svgTag(c.PATIO, 'Cotswold Flagstone Patio');
+    out += svgTag(c.STREAM, 'Garden Stream & Fern Bank', '#185c6b', '#ebf7f9');
+    out += svgTag(c.FLOWER, 'Lavender Border');
+    out += svgTag([895, 115], 'Cantilevered Black EPDM Roof · 4600 × 2350 mm Corner', '#1b4d8f', '#eef4fb');
+    out += svgScaleBar(c.SCALE_2M_PX / 2, 2);
+  } else if (planId === 'front') {
+    out += svgDimLine(c.DECK_R, c.EAVE_R, '2740 mm Front Eave', -78);
+    out += svgDimLine(c.DECK_TOP_R, c.SOFFIT_R, '2580 mm Soffit', -184, '#566876');
+    out += svgDimLine(c.CLK_L, c.CLK_R, 'Ø 1320 mm Recessed Clock', 0, '#1b4d8f', '#eef4fb');
+    out += svgDimLine(c.DECK_L, c.DECK_R, '3964 mm Overall Cantilevered Span (Zero Posts)', 56);
+    out += svgTag([c.WING_L[0] + 62, c.EAVE_L[1] - 34], '+800 mm Cedar Wing Wall', '#9d5324', '#fdf4eb');
+    out += svgTag([(c.DOOR_L[0]+c.DOOR_R[0])/2, c.DOOR_TOP[1] - 30], '3-Panel Black Bi-Folds (1620 × 2040 mm)');
+  } else if (planId === 'side') {
+    out += svgDimLine(c.BACK_BOT, c.BACK_TOP, '2400 mm Rear Roof', -88);
+    out += svgDimLine(c.FRONT_BOT, c.FRONT_TOP, '2740 mm Front Roof', 92);
+    out += svgDimLine(c.WALL_FRONT, c.FRONT_TOP, '770 mm Cantilever (0 Posts)', -52, '#1b4d8f', '#eef4fb');
+    out += svgTag([(c.BACK_TOP[0]+c.FRONT_TOP[0])/2, 134], '340 mm Mono-Pitch Black EPDM Fall (Front → Back · 5.1°)', '#1b4d8f', '#eef4fb');
+    out += svgTag([1030, 520], 'Vertical Western Red Cedar · Zero Windows', '#9d5324', '#fdf4eb');
+    out += svgTag([380, 868], 'Matte-Black Grooved Decking');
+  }
+  return out;
+}
+
+window.togglePlanDims = () => {
+  planDimsVisible = !planDimsVisible;
+  const b = document.getElementById('btn-plan-dims');
+  b.classList.toggle('on', planDimsVisible);
+  b.setAttribute('aria-pressed', String(planDimsVisible));
+  updatePlanSvgVisibility();
+};
+function updatePlanSvgVisibility() {
+  const item = PLANS_PLATES.find(x => x.id === activePlanId);
+  const show = (activeMode === 'plans' && planDimsVisible && item && item.hasSvg);
+  planSvg.classList.toggle('visible', Boolean(show));
+  if (show) planSvg.innerHTML = buildPlanSvg(activePlanId);
+}
+
+function selectPlate(id) {
+  resetPlateTransform();
+  if (activeMode === 'views') {
+    activeViewId = id;
+    const item = VIEWS_PLATES.find(x => x.id === id) || VIEWS_PLATES[0];
+    plateImg.src = item.src;
+    plateImg.alt = item.title;
+    planSvg.classList.remove('visible');
+    document.getElementById('sub-caption').textContent = item.title;
+  } else if (activeMode === 'plans') {
+    activePlanId = id;
+    const item = PLANS_PLATES.find(x => x.id === id) || PLANS_PLATES[0];
+    plateImg.src = item.src;
+    plateImg.alt = item.title;
+    updatePlanSvgVisibility();
+  }
+  document.querySelectorAll('#dock-thumbs .thumb-btn').forEach(b => b.classList.toggle('on', b.dataset.id === id));
+}
+
+// =========================================================================
+// 8. INTEGRATED WEBGL2 360° PANORAMA VIEWER (CLAMP_TO_EDGE + FRACT WRAP)
+// =========================================================================
+const panoCanvas = document.getElementById('gl-360');
+const panoStatus = document.getElementById('pano-status');
+const gl = panoCanvas.getContext('webgl2', { antialias: true }) || panoCanvas.getContext('webgl', { antialias: true }) || panoCanvas.getContext('experimental-webgl');
+
+let pProg = null, pTex = null, pUYaw, pUPitch, pUFov, pUAspect;
+let pYaw = 0, pPitch = -0.02, pFov = isPortraitPhone() ? 86 : 72, pReady = false;
+const pCache = {};
+
+if (gl) {
+  const vs = `attribute vec2 aPos; varying vec2 vUv; void main() { vUv = aPos; gl_Position = vec4(aPos, 0.0, 1.0); }`;
+  const fs = `precision highp float; varying vec2 vUv; uniform sampler2D uTex; uniform float uYaw; uniform float uPitch; uniform float uFov; uniform float uAspect; const float PI = 3.141592653589793;
+  void main() {
+    float t = tan(radians(uFov) * 0.5);
+    vec3 dir = normalize(vec3(vUv.x * uAspect * t, vUv.y * t, -1.0));
+    float cp = cos(uPitch), sp = sin(uPitch);
+    dir = vec3(dir.x, dir.y * cp - dir.z * sp, dir.y * sp + dir.z * cp);
+    float cy = cos(uYaw), sy = sin(uYaw);
+    dir = vec3(dir.x * cy + dir.z * sy, dir.y, -dir.x * sy + dir.z * cy);
+    float lon = atan(dir.x, -dir.z);
+    float lat = asin(clamp(dir.y, -1.0, 1.0));
+    vec2 uv = vec2(fract(lon / (2.0 * PI) + 0.5), clamp(0.5 - lat / PI, 0.001, 0.999));
+    gl_FragColor = texture2D(uTex, uv);
+  }`;
+  const compile = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); return s; };
+  pProg = gl.createProgram();
+  gl.attachShader(pProg, compile(gl.VERTEX_SHADER, vs));
+  gl.attachShader(pProg, compile(gl.FRAGMENT_SHADER, fs));
+  gl.linkProgram(pProg); gl.useProgram(pProg);
+  const buf = gl.createBuffer();
+  gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 1,-1, -1,1, -1,1, 1,-1, 1,1]), gl.STATIC_DRAW);
+  const loc = gl.getAttribLocation(pProg, 'aPos');
+  gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+  pTex = gl.createTexture();
+  gl.bindTexture(gl.TEXTURE_2D, pTex);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+  pUYaw = gl.getUniformLocation(pProg, 'uYaw');
+  pUPitch = gl.getUniformLocation(pProg, 'uPitch');
+  pUFov = gl.getUniformLocation(pProg, 'uFov');
+  pUAspect = gl.getUniformLocation(pProg, 'uAspect');
+}
+
+function resizePano() {
+  if (!gl) return;
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  panoCanvas.width = Math.floor(window.innerWidth * dpr);
+  panoCanvas.height = Math.floor(window.innerHeight * dpr);
+  gl.viewport(0, 0, panoCanvas.width, panoCanvas.height);
+}
+resizePano();
+
+function loadPano(id) {
+  const cfg = PANO_NODES.find(n => n.id === id) || PANO_NODES[0];
+  activePanoId = cfg.id;
+  pYaw = cfg.yaw; pPitch = cfg.pitch; pFov = isPortraitPhone() ? 86 : 72;
+  document.getElementById('sub-caption').textContent = cfg.title;
+  document.querySelectorAll('#dock-thumbs .thumb-btn').forEach(b => b.classList.toggle('on', b.dataset.id === cfg.id));
+  if (!gl) return;
+  const apply = (img) => {
+    gl.bindTexture(gl.TEXTURE_2D, pTex);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img);
+    pReady = true; panoStatus.classList.remove('show');
+  };
+  if (pCache[cfg.id]) { apply(pCache[cfg.id]); return; }
+  panoStatus.textContent = `Loading ${cfg.label} 360°…`;
+  panoStatus.classList.add('show');
+  const img = new Image(); img.crossOrigin = 'anonymous';
+  img.onload = () => { pCache[cfg.id] = img; apply(img); };
+  img.onerror = () => { panoStatus.textContent = 'Failed to load panorama'; };
+  img.src = cfg.file;
+}
+
+const pPtrs = new Map();
+let pDrag = false, pSx = 0, pSy = 0, pSyaw = 0, pSpitch = 0, pPinchD = 0, pPinchFov = 72;
+panoCanvas.addEventListener('pointerdown', (e) => {
+  pPtrs.set(e.pointerId, { x: e.clientX, y: e.clientY });
+  panoCanvas.setPointerCapture(e.pointerId);
+  if (pPtrs.size === 1) { pDrag = true; pSx = e.clientX; pSy = e.clientY; pSyaw = pYaw; pSpitch = pPitch; }
+  else if (pPtrs.size === 2) {
+    pDrag = false; const pts = [...pPtrs.values()];
+    pPinchD = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y); pPinchFov = pFov;
+  }
+});
+panoCanvas.addEventListener('pointermove', (e) => {
+  if (!pPtrs.has(e.pointerId)) return;
+  pPtrs.set(e.pointerId, { x: e.clientX, y: e.clientY });
+  if (pPtrs.size === 2) {
+    const pts = [...pPtrs.values()]; const d = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
+    if (pPinchD > 10) pFov = Math.max(38, Math.min(100, pPinchFov * (pPinchD / d)));
+    return;
+  }
+  if (!pDrag) return;
+  pYaw = pSyaw - (e.clientX - pSx) * 0.0048;
+  pPitch = Math.max(-1.35, Math.min(1.35, pSpitch + (e.clientY - pSy) * 0.0048));
+});
+const pEnd = (e) => { pPtrs.delete(e.pointerId); if (pPtrs.size === 0) pDrag = false; };
+panoCanvas.addEventListener('pointerup', pEnd);
+panoCanvas.addEventListener('pointercancel', pEnd);
+panoCanvas.addEventListener('wheel', (e) => { pFov = Math.max(38, Math.min(100, pFov + e.deltaY * 0.04)); }, { passive: true });
+
+// =========================================================================
+// 9. UNIFIED MODE SWITCHER, THUMBNAIL DOCK & RAIL ACTIONS
+// =========================================================================
+function syncSubBar() {
+  const is3d = activeMode === '3d';
+  const isPlan = is3d && active3dPreset === 'plan';
+  document.getElementById('sub-3d-orbit').style.display = (is3d && !isPlan) ? 'inline-flex' : 'none';
+  document.getElementById('sub-3d-plan').style.display  = isPlan ? 'inline-flex' : 'none';
+  document.getElementById('sub-plans').style.display    = (activeMode === 'plans') ? 'inline-flex' : 'none';
+  document.getElementById('sub-caption').style.display  = (activeMode === 'views' || activeMode === '360') ? 'inline-flex' : 'none';
+}
+
+function renderThumbDock(items, activeId, onPick) {
+  const dock = document.getElementById('dock-thumbs');
+  dock.innerHTML = '';
+  items.forEach(item => {
+    const b = document.createElement('button');
+    b.className = 'thumb-btn' + (item.id === activeId ? ' on' : '');
+    b.dataset.id = item.id;
+    b.innerHTML = `<img src="${item.thumb || item.src}" loading="lazy" alt="${item.label}"/><span>${item.label}</span>`;
+    b.onclick = () => onPick(item.id);
+    dock.appendChild(b);
+  });
+}
+
+window.setMode = (mode, subId) => {
+  if (walkActive && mode !== '3d') exitWalkMode();
+  if (measureActive && mode !== '3d') setMeasureActive(false);
+  activeMode = mode;
+
+  document.querySelectorAll('#modes .pbtn').forEach(b => {
+    const on = b.dataset.mode === mode;
+    b.classList.toggle('on', on);
+    b.setAttribute('aria-pressed', String(on));
+  });
+
+  document.getElementById('stage-3d').classList.toggle('active', mode === '3d');
+  document.getElementById('stage-plate').classList.toggle('active', mode === 'views' || mode === 'plans');
+  document.getElementById('stage-360').classList.toggle('active', mode === '360');
+
+  document.getElementById('dock-3d').style.display     = (mode === '3d') ? 'inline-flex' : 'none';
+  document.getElementById('dock-thumbs').style.display = (mode === '3d') ? 'none' : 'flex';
+
+  controls.autoRotate = (mode === '3d' && autoRotate && active3dPreset !== 'plan');
+
+  if (mode === 'views') {
+    const id = subId || activeViewId;
+    renderThumbDock(VIEWS_PLATES, id, selectPlate);
+    selectPlate(id);
+  } else if (mode === 'plans') {
+    const id = subId || activePlanId;
+    renderThumbDock(PLANS_PLATES, id, selectPlate);
+    selectPlate(id);
+  } else if (mode === '360') {
+    const id = subId || activePanoId;
+    renderThumbDock(PANO_NODES, id, loadPano);
+    resizePano();
+    loadPano(id);
+  }
+
+  syncSubBar();
+  syncRailStates();
+  syncBodyTheme();
+};
+
+window.zoomStep = (dir) => {
+  if (activeMode === '3d') {
+    const offset = camera.position.clone().sub(controls.target);
+    offset.multiplyScalar(dir > 0 ? 0.80 : 1.24);
+    const len = offset.length();
+    if (len >= controls.minDistance && len <= controls.maxDistance) {
+      camera.position.copy(controls.target).add(offset);
+    }
+  } else if (activeMode === '360') {
+    pFov = Math.max(38, Math.min(100, pFov + (dir > 0 ? -10 : 10)));
+  } else {
+    plateZoom = Math.max(0.8, Math.min(3.5, plateZoom * (dir > 0 ? 1.25 : 0.8)));
+    applyPlateTransform();
+  }
+};
+
+window.resetCurrentView = () => {
+  if (activeMode === '3d') {
+    planRotStep = 0;
+    flyTo(active3dPreset);
+  } else if (activeMode === '360') {
+    loadPano(activePanoId);
+  } else {
+    resetPlateTransform();
+  }
+};
+
+controls.addEventListener('start', () => { flyAnim = null; });
+
+window.addEventListener('resize', () => {
+  camera.aspect = window.innerWidth / window.innerHeight;
+  camera.updateProjectionMatrix();
+  renderer.setSize(window.innerWidth, window.innerHeight);
+  resizePano();
+});
+
+// =========================================================================
+// 10. MAIN RENDER LOOP
+// =========================================================================
+const compassNeedle = document.getElementById('compass-needle');
+let lastT = performance.now();
+
+function animate(now) {
+  requestAnimationFrame(animate);
+  const dt = Math.min(0.05, (now - lastT) / 1000);
+  lastT = now;
+
+  // Smooth 3-panel concertina bi-fold quaternion slerp (0 gimbal flip!)
+  const k = Math.min(1, dt * 6.0);
+  bfAnim.cur += (bfAnim.tgt - bfAnim.cur) * k;
+  if (bfH1) bfH1.quaternion.slerpQuaternions(qClosed, bfQ1, bfAnim.cur);
+  if (bfH2) bfH2.quaternion.slerpQuaternions(qClosed, bfQ2, bfAnim.cur);
+  if (bfH3) bfH3.quaternion.slerpQuaternions(qClosed, bfQ3, bfAnim.cur);
+
+  if (activeMode === '3d') {
+    if (walkActive) {
+      if (walkPathAnim) {
+        const u = Math.min(1, (now - walkPathAnim.t0) / walkPathAnim.dur);
+        const seg = u * (walkPathAnim.pts.length - 1);
+        const i = Math.min(walkPathAnim.pts.length - 2, Math.floor(seg));
+        const t = seg - i;
+        const st = t * t * (3 - 2 * t);
+        const a = walkPathAnim.pts[i], b = walkPathAnim.pts[i + 1];
+        walkPos.lerpVectors(a.pos, b.pos, st);
+        walkYaw = a.yaw + (b.yaw - a.yaw) * st;
+        walkPitch = a.pitch + (b.pitch - a.pitch) * st;
+        if (u >= 1) walkPathAnim = null;
+      } else {
+        const spd = (walkKeys.shift ? 3.2 : 1.9) * dt;
+        const fwdInput = (walkKeys.fwd ? 1 : 0) - (walkKeys.back ? 1 : 0) + walkJoy.y;
+        const strInput = (walkKeys.right ? 1 : 0) - (walkKeys.left ? 1 : 0) + walkJoy.x;
+        if (Math.abs(fwdInput) > 0.02 || Math.abs(strInput) > 0.02) {
+          const fx = -Math.sin(walkYaw), fz = -Math.cos(walkYaw);
+          const rx = Math.cos(walkYaw), rz = -Math.sin(walkYaw);
+          walkPos.x = Math.max(0.5, Math.min(8.2, walkPos.x + (fx * fwdInput + rx * strInput) * spd));
+          walkPos.z = Math.max(1.4, Math.min(14.5, walkPos.z + (fz * fwdInput + rz * strInput) * spd));
+          walkPos.y = (walkPos.z < 6.25 && walkPos.x > 2.2 && walkPos.x < 6.8) ? 1.50 : 1.44;
+        }
+      }
+      applyWalkCamera();
+    } else {
+      if (flyAnim) {
+        const raw = Math.min(1, (now - flyAnim.t0) / flyAnim.dur);
+        const t = 1 - Math.pow(1 - raw, 3);
+        camera.position.lerpVectors(flyAnim.p0, flyAnim.p1, t);
+        controls.target.lerpVectors(flyAnim.tStart, flyAnim.tEnd, t);
+        camera.fov = THREE.MathUtils.lerp(flyAnim.f0, flyAnim.f1, t);
+        camera.updateProjectionMatrix();
+        if (raw >= 1) flyAnim = null;
+      }
+      controls.update();
+    }
+
+    // Update live Compass Rose needle to true garden North (-Z)
+    const dir = new THREE.Vector3();
+    camera.getWorldDirection(dir);
+    const azDeg = THREE.MathUtils.radToDeg(Math.atan2(dir.x, -dir.z));
+    if (compassNeedle) compassNeedle.setAttribute('transform', `rotate(${(-azDeg).toFixed(1)} 20 20)`);
+
+    renderer.render(scene, camera);
+    if (measureActive) renderMeasureOverlay();
+  } else if (activeMode === '360' && gl && pReady) {
+    if (autoRotate && !pDrag) pYaw += dt * 0.14;
+    gl.uniform1f(pUYaw, pYaw);
+    gl.uniform1f(pUPitch, pPitch);
+    gl.uniform1f(pUFov, pFov);
+    gl.uniform1f(pUAspect, panoCanvas.width / Math.max(1, panoCanvas.height));
+    gl.drawArrays(gl.TRIANGLES, 0, 6);
   }
 }
-function stepFinalTab(delta) {
-  const idx = (FINAL_ORDER.indexOf(curFinal) + delta + FINAL_ORDER.length) % FINAL_ORDER.length;
-  selectFinal(FINAL_ORDER[idx]);
-}
-function setFinalView(mode) {
-  const c = FINAL_CONCEPTS[curFinal];
-  if (!c) return;
-  const src = (mode === 'cut' && c.imgCut) ? c.imgCut : (mode === 'bar' && c.imgBar) ? c.imgBar : c.img;
-  document.getElementById('f-img').src = src;
-  document.getElementById('fsub-in').classList.toggle('on', mode === 'in');
-  document.getElementById('fsub-bar').classList.toggle('on', mode === 'bar');
-  document.getElementById('fsub-cut').classList.toggle('on', mode === 'cut');
-}
 
-const ARCHIVE_CONCEPTS = {
-  '10': { title: '10. La Maison Ricard · Yacht Smart (Earlier Shell)', img: './images/cycles/10_maison_ricard_doorway.jpg?v=11', desc: 'Original Pass-8B zero-collision Yacht Smart layout on 4K herringbone oak with interior back-left clock, lift-top cooler, floating wall bar & Hobbit stove.' },
-  '11': { title: '11. Le Salon Lagun · 5-Seat L-Lounge (Earlier Shell)', img: './images/cycles/11_lagun_l_clubhouse_doorway.jpg?v=11', desc: 'Original Pass-8B 5-seat Riviera-blue L-banquette with bolted Lagun 360° swivel table, corner ice well & Hobbit stove.' },
-  '01': { title: '1. Le Café Ricard (Earlier Shell)', img: './images/cycles/01_cafe_ricard_doorway.jpg?v=11', desc: 'Classic Provençal café on 4K herringbone oak with Ricard-navy slat clock wall & glass-front chiller.' },
-  '02': { title: '2. L\'Atelier du Boulodrome (Earlier Shell)', img: './images/cycles/02_atelier_bar_doorway.jpg?v=11', desc: 'Marseille brushed zinc bar over 4K French checkered bistro floor tiles.' },
-  '03': { title: '3. Salon de Provence (Earlier Shell)', img: './images/cycles/03_salon_provence_doorway.jpg?v=11', desc: 'Sunlit chalk plaster, 4K limestone tiles & free-standing gallery plinth clock.' },
-  '04': { title: '4. Le Comptoir Ouvert · Serving Hatch (Earlier Shell)', img: './images/cycles/04_bistrot_terrasse_doorway.jpg?v=11', desc: 'Original serving-hatch awning window & terracotta plaster lounge prior to removing windows.' },
-  '05': { title: '5. La Gare de Provence (Earlier Shell)', img: './images/cycles/05_gare_de_provence_doorway.jpg?v=11', desc: 'Station terrazzo floor, steel gantry clock frame & rolling brass drinks trolley.' },
-  '06': { title: '6. La Cave à Pastis & Vin (Earlier Shell)', img: './images/cycles/06_cave_provencale_doorway.jpg?v=11', desc: '4K limestone ashlar walls, terracotta floor tiles & floor-to-ceiling wine library.' },
-  '07': { title: '7. Le Club des Boulistes (Earlier Shell)', img: './images/cycles/07_club_boulistes_doorway.jpg?v=11', desc: 'Racing-green paneled walls, dark herringbone floor & matte club leather armchairs.' },
-  '08': { title: '8. La Cabane de Cassis (Earlier Shell)', img: './images/cycles/08_cabane_cassis_doorway.jpg?v=11', desc: 'Whitewashed coastal shiplap, 6-seater woven linen banquette & 4K terrazzo table.' },
-  '09': { title: '9. L\'Atelier d\'Hiver (Earlier Shell)', img: './images/cycles/09_atelier_hiver_doorway.jpg?v=11', desc: 'Four-season ochre plaster, rustic cabin planks & cylindrical cast-iron wood stove.' },
-};
-const ARCH_ORDER = ['10','11','01','02','03','04','05','06','07','08','09'];
-let curArch = '10';
-function selectArchive(key, btn) {
-  curArch = key;
-  const c = ARCHIVE_CONCEPTS[key];
-  document.querySelectorAll('#archive-tabs .tab').forEach(t => t.classList.remove('active'));
-  const target = btn || document.querySelector(`#archive-tabs .tab[data-key="${key}"]`);
-  if (target) target.classList.add('active');
-  document.getElementById('a-title').textContent = c.title;
-  document.getElementById('a-desc').textContent = c.desc;
-  document.getElementById('a-img').src = c.img;
-  document.getElementById('a-fly').href = './walkthrough/archive.html?concept=' + key + '&view=inside';
-  document.getElementById('a-360').href = './tour/archive_360.html?room=' + key;
+// URL Deep-Link Support (?mode=plans&sheet=floor or ?mode=360&room=bar or ?light=day)
+const qs = new URLSearchParams(location.search);
+if (qs.get('light') === 'day') { isDusk = false; applyLightingMode(); }
+const initMode = qs.get('mode');
+if (initMode && ['3d', 'views', '360', 'plans'].includes(initMode)) {
+  setMode(initMode, qs.get('sheet') || qs.get('room') || undefined);
+} else {
+  syncSubBar();
+  syncRailStates();
+  syncBodyTheme();
 }
-function stepArchiveTab(delta) {
-  const idx = (ARCH_ORDER.indexOf(curArch) + delta + ARCH_ORDER.length) % ARCH_ORDER.length;
-  selectArchive(ARCH_ORDER[idx]);
-}
-
-function openLightbox(src) {
-  document.getElementById('lb-img').src = src;
-  document.getElementById('lightbox').classList.add('open');
-}
-function closeLightbox() {
-  document.getElementById('lightbox').classList.remove('open');
-}
-document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeLightbox(); });
-
-selectFinal('01');
-selectArchive('10');
+requestAnimationFrame(animate);
 </script>
 </body>
 </html>
