@@ -1497,8 +1497,8 @@ const VIEWS_PLATES = [
   { id: 'front',      label: 'Daylight',   title: 'Golden Afternoon · 3-Panel Black Bi-Folds & 1.32 m Clock',        src: './images/final_plan/final_00_hero_golden_editorial.jpg?v=17' },
   { id: 'rain_dusk',  label: 'Rain Eve',   title: 'Rain Canopy Evening · 1.84 m Dry Cover, Café Table & 1 Post',     src: './images/final_plan/v3_rain_canopy_dusk.jpg?v=17' },
   { id: 'rain_day',   label: 'Rain Day',   title: 'Rain Canopy Afternoon · Sheltered Decking & Café Table',          src: './images/final_plan/v3_rain_canopy_golden.jpg?v=17' },
-  { id: 'bar',        label: 'Ricard Bar', title: 'Inside · Ricard Blue & Yellow Bar & Electric Radiator',           src: './images/final_plan/final_01_hero_ricard_optics_editorial.jpg?v=17' },
-  { id: 'optics',     label: 'Optics',     title: 'Bar Detail · 8 Hanging Glasses Up & 4 Ricard Optics Down',        src: './images/final_plan/final_01b_ricard_optics_closeup.jpg?v=17' },
+  { id: 'bar',        label: 'Ricard Bar', title: 'Inside · Ricard Blue & Yellow Bar & Electric Radiator',           src: './images/final_plan/final_01_hero_ricard_optics_editorial.jpg?v=21' },
+  { id: 'optics',     label: 'Optics',     title: 'Bar Detail · 8 Hanging Glasses Up & 4 Ricard Optics Down',        src: './images/final_plan/final_01b_ricard_optics_closeup.jpg?v=21' },
   { id: 'warmer_a',   label: 'Brass Rails',title: 'Boule Warmer · Open Brass Rails + Jack Cup above Radiator',       src: './images/final_plan/v3_warmer_a_brass_rails.jpg?v=17' },
   { id: 'warmer_b',   label: 'Oak Shelf',  title: 'Boule Warmer · Honey-Oak Shelf with 6 Brass-Lined Air Vents',     src: './images/final_plan/v3_warmer_b_oak_tray.jpg?v=17' },
   { id: 'warmer_c',   label: 'Rad Grille', title: 'Boule Warmer · Matte-Black Slotted Steel Radiator-Top Grille',    src: './images/final_plan/v3_warmer_c_radiator_grille.jpg?v=17' },
@@ -1507,23 +1507,23 @@ const VIEWS_PLATES = [
   { id: 'riviera',    label: 'Riviera',    title: 'Garden · Riviera (Blue Agapanthus, Gold Achillea & Salvia)',      src: './images/final_plan/v3_plants_riviera.jpg?v=17' },
   { id: 'kitchen',    label: 'Kitchen',    title: 'Garden · Evergreen & Kitchen (Bay Trees, Borage & Dwarf Pines)',  src: './images/final_plan/v3_plants_kitchen.jpg?v=17' },
   { id: 'cantilever', label: 'Side Angle', title: 'Side View · Sloping Black Roof & Extended Cedar Wing Wall',       src: './images/final_plan/final_00_cantilever_slope_profile.jpg?v=17' },
-  { id: 'cutaway',    label: 'Roof off',   title: 'Roof-Off View · Black Oak Floor & Ricard Bar Layout',             src: './images/final_plan/final_01_cutaway_ricard_optics.jpg?v=17' },
+  { id: 'cutaway',    label: 'Roof off',   title: 'Roof-Off View · Black Oak Floor & Ricard Bar Layout',             src: './images/final_plan/final_01_cutaway_ricard_optics.jpg?v=21' },
 ];
 
 function getPlansPlates() {
   const isRain = (roofMode === 'rain');
   return [
-    { id: 'floor',   label: 'Floor plan', title: isRain ? 'Floor Plan · Extended 1840 mm Rain Canopy Dashed Footprint' : 'Furnished Floor Plan · Exact Millimeters & Dashed 770 mm Overhang', src: './images/plans/plan_floor.jpg?v=15', hasSvg: true },
+    { id: 'floor',   label: 'Floor plan', title: isRain ? 'Floor Plan · Extended 1840 mm Rain Canopy Dashed Footprint' : 'Furnished Floor Plan · Exact Millimeters & Dashed 770 mm Overhang', src: './images/plans/plan_floor.jpg?v=21', hasSvg: true },
     { id: 'site',    label: 'Site plan',  title: 'Measured Garden Site Plan · All 6 Outer Dimensions Verified', src: './images/plans/plan_site.jpg?v=15', hasSvg: true },
     { id: 'front',   label: 'Front',      title: isRain ? 'Rain Canopy Front Elevation · 1840 mm Cover, 1 Post & Café Table' : 'Front Elevation · Bi-Folds, Ø 1320 mm Clock & Zero Posts', src: isRain ? './images/plans/plan_rain_front_elevation.jpg?v=15' : './images/plans/plan_front_elevation.jpg?v=15', hasSvg: true },
     { id: 'side',    label: 'Side slope', title: isRain ? 'Rain Canopy Side Profile · 1840 mm Shelter & Matte-Black Steel Post' : 'Side Elevation · 340 mm EPDM Roof Slope & 770 mm Cantilever', src: isRain ? './images/plans/plan_rain_side_elevation.jpg?v=15' : './images/plans/plan_side_elevation.jpg?v=15', hasSvg: true },
-    { id: 'roofoff', label: 'Roof off',   title: 'Isometric Cutaway · Interior Joinery & Sheltered Bi-Fold Alcove', src: './images/final_plan/final_01_cutaway_ricard_optics.jpg?v=15', hasSvg: false },
+    { id: 'roofoff', label: 'Roof off',   title: 'Isometric Cutaway · Interior Joinery & Sheltered Bi-Fold Alcove', src: './images/final_plan/final_01_cutaway_ricard_optics.jpg?v=21', hasSvg: false },
   ];
 }
 
 const PANO_NODES = [
   { id: 'decking', label: 'Black Decking', title: 'Black Decking · Uniform Overhang, Bi-Folds & 1.32 m Clock', file: './tour/pano_360_final_decking.jpg?v=15',            thumb: './images/final_plan/final_00_front_bifold_clock.jpg?v=15',        yaw: 0.14, pitch: -0.02 },
-  { id: 'bar',     label: 'Ricard Bar',    title: 'Inside · Far-Back Ricard Optics Bar & Electric Radiator',   file: './tour/pano_360_final_01_ricard_optics.jpg?v=15',  thumb: './images/final_plan/final_01_ricard_optics_bar_interior.jpg?v=15', yaw: 0.34, pitch: -0.05 },
+  { id: 'bar',     label: 'Ricard Bar',    title: 'Inside · Far-Back Ricard Optics Bar & Electric Radiator',   file: './tour/pano_360_final_01_ricard_optics.jpg?v=21',  thumb: './images/final_plan/final_01_ricard_optics_bar_interior.jpg?v=21', yaw: 0.34, pitch: -0.05 },
 ];
 
 let activeViewId = 'dusk';
@@ -1539,7 +1539,7 @@ const PLAN_COORDS = {
     ROOF:[[867.0,51.0],[1158.6,270.4],[1158.6,718.4],[798.6,718.4],[469.2,500.0]],
     RAIN_ROOF:[[867.0,50.9],[1158.5,270.4],[1166.9,891.2],[746.1,891.2],[380.9,607.7]],
     RAIN_POST:[1153.0,880.8],
-    BAR:[991.3,204.3], RAD:[1121.7,432.2], SOFA:[730.4,273.9], SCALE_PX:173.9
+    BAR:[1006.4,195.6], RAD:[1121.7,432.2], SOFA:[724.2,325.1], SCALE_PX:173.9
   },
   site: {
     A:[745.1,367.4], B:[1028.6,367.4], C:[1028.6,15.4], E:[575.5,198.7], F:[772.8,237.8],
@@ -2220,7 +2220,7 @@ function getPreset(name) {
     pavilion_rain: { pos: port ? [3.45, 2.04, 10.15] : [3.05, 1.96, 10.05], tgt: [4.75, 1.22, 4.10], fov: port ? 64 : 50, roof: true, interior: false },
     decking_table: { pos: port ? [3.20, 1.78, 9.30]  : [3.22, 1.66, 8.30], tgt: [4.95, 0.92, 4.95], fov: port ? 52 : 46, roof: true, interior: false },
     garden:        { pos: port ? [-0.25, 6.20, 16.5] : [0.35, 5.45, 15.8], tgt: [4.55, 0.72, 6.00], fov: port ? 56 : 48, roof: true, interior: false },
-    inside:        interiorPreset([4.30, 1.44, 3.06], [5.56, 1.22, 1.90], port ? 76 : 64),
+    inside:        interiorPreset([4.40, 1.44, 3.02], [5.62, 1.22, 1.94], port ? 76 : 64),
     warmer:        interiorPreset(port ? [4.62, 1.26, 3.14] : [4.54, 1.26, 3.14], [6.32, 0.96, 3.14], port ? 70 : 56),
     storage:       interiorPreset([4.84, 1.28, 2.34], [5.52, 1.06, 3.86], port ? 74 : 60),
     roofoff:       { pos: [4.25, 5.15, 6.18], tgt: [4.72, 0.92, 2.75], fov: port ? 56 : 48, roof: false, interior: false },
@@ -2549,7 +2549,7 @@ const loaderEl = document.getElementById('loader');
 const loaderFill = document.getElementById('loader-fill');
 const loaderSub = document.getElementById('loader-sub');
 const loaderFallback = document.getElementById('loader-fallback');
-const GLB_UNCOMPRESSED_BYTES = 11620512; // Exact byte size of marks_pavilion.glb?v=20 (avoids gzip Content-Length mismatch!)
+const GLB_UNCOMPRESSED_BYTES = 11633744; // Exact byte size of marks_pavilion.glb?v=21 (avoids gzip Content-Length mismatch!)
 let glbDone = false;
 const slowTimer = setTimeout(() => {
   if (!glbDone && loaderFallback) loaderFallback.style.display = 'inline-flex';
@@ -2594,7 +2594,7 @@ function attachFoliageWindShader(mat) {
 }
 
 new GLTFLoader().load(
-  './marks_pavilion.glb?v=20',
+  './marks_pavilion.glb?v=21',
   (gltf) => {
     loaderFill.style.width = '94%';
     loaderSub.textContent = 'Preparing 3D scene…';
