@@ -169,7 +169,136 @@
   }
 
   .header-center { justify-self: center; pointer-events: auto; display: flex; flex-direction: column; align-items: center; gap: 8px; }
+  #roof-toggle.hidden { opacity: 0; pointer-events: none; visibility: hidden; }
+  #roof-toggle .pbtn { padding: 7px 14px; font-size: 13px; }
   #modes { justify-self: end; pointer-events: auto; }
+
+  /* Translucent Floating Options Configurator Popover */
+  #options-panel {
+    position: fixed;
+    top: calc(max(18px, env(safe-area-inset-top)) + 102px);
+    left: 50%; transform: translateX(-50%) translateY(-6px);
+    width: min(378px, calc(100vw - 24px));
+    max-height: calc(100vh - 210px);
+    overflow-y: auto;
+    background: var(--surface-strong);
+    backdrop-filter: blur(22px); -webkit-backdrop-filter: blur(22px);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    box-shadow: 0 18px 48px rgba(6, 12, 20, 0.36);
+    padding: 14px 16px 15px;
+    z-index: 28;
+    opacity: 0; pointer-events: none; visibility: hidden;
+    transition: opacity .18s ease, transform .18s ease, visibility .18s ease;
+  }
+  #options-panel.open {
+    opacity: 1; pointer-events: auto; visibility: visible;
+    transform: translateX(-50%) translateY(0);
+  }
+  .opt-head {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 10px;
+  }
+  .opt-head-title {
+    font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase;
+    color: var(--ink-muted);
+  }
+  .opt-close {
+    width: 26px; height: 26px; border-radius: 50%; border: none;
+    background: transparent; color: var(--ink-muted); font-size: 15px;
+    cursor: pointer; display: flex; align-items: center; justify-content: center;
+  }
+  .opt-close:hover { background: var(--hover-bg); color: var(--ink); }
+  .opt-section { padding: 9px 0; border-top: 1px solid var(--border); }
+  .opt-section:first-of-type { border-top: none; padding-top: 2px; }
+  .opt-section:last-of-type { padding-bottom: 2px; }
+  .opt-row-head {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    margin-bottom: 7px;
+  }
+  .opt-label { font-size: 12.5px; font-weight: 600; color: var(--ink); }
+  .opt-jump {
+    border: none; background: transparent; color: var(--ink-muted);
+    font-family: var(--sans); font-size: 11.5px; font-weight: 600;
+    cursor: pointer; padding: 2px 6px; border-radius: 999px;
+    transition: background .14s, color .14s;
+  }
+  .opt-jump:hover { background: var(--hover-bg); color: var(--ink); }
+  .opt-seg {
+    display: flex; gap: 3px; padding: 3px;
+    background: rgba(128, 146, 164, 0.14);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+  }
+  .opt-seg .obtn {
+    flex: 1; border: none; background: transparent; color: var(--ink);
+    font-family: var(--sans); font-size: 12px; font-weight: 500;
+    padding: 6px 8px; border-radius: 999px; cursor: pointer;
+    white-space: nowrap; transition: background .14s, color .14s;
+  }
+  .opt-seg .obtn:hover { background: var(--hover-bg); }
+  .opt-seg .obtn.on { background: var(--active-bg); color: var(--active-ink); font-weight: 600; }
+  .opt-note {
+    margin: 7px 2px 0; font-size: 11.4px; line-height: 1.42; color: var(--ink-muted);
+  }
+  .opt-plant-foot {
+    margin-top: 8px; display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  }
+  .opt-chip-toggle {
+    display: inline-flex; align-items: center; gap: 6px;
+    border: 1px solid var(--border); background: transparent; color: var(--ink);
+    font-family: var(--sans); font-size: 11.5px; font-weight: 600;
+    padding: 5px 10px; border-radius: 999px; cursor: pointer;
+    transition: background .15s, color .15s, border-color .15s;
+  }
+  .opt-chip-toggle:hover { background: var(--hover-bg); }
+  .opt-chip-toggle.on { background: var(--active-bg); color: var(--active-ink); border-color: var(--active-bg); }
+  .opt-chip-toggle svg { width: 13px; height: 13px; stroke: currentColor; fill: none; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+
+  /* 3D World-Anchored Botanical Species Pins + Info Card */
+  #plant-pins {
+    position: fixed; inset: 0; pointer-events: none; z-index: 18; display: none;
+  }
+  #plant-pins.active { display: block; }
+  .plant-pin {
+    position: absolute; transform: translate(-50%, -100%);
+    pointer-events: auto;
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 5px 11px 5px 8px; border-radius: 999px;
+    background: var(--surface-strong); color: var(--ink);
+    backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+    border: 1px solid var(--border); box-shadow: 0 6px 18px rgba(6, 12, 20, 0.28);
+    font-family: var(--sans); font-size: 11.5px; font-weight: 600;
+    cursor: pointer; white-space: nowrap;
+    transition: transform .14s, background .14s, color .14s;
+  }
+  .plant-pin:hover, .plant-pin.on {
+    background: var(--active-bg); color: var(--active-ink);
+    transform: translate(-50%, -108%) scale(1.04);
+  }
+  .plant-pin-dot {
+    width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0;
+    border: 1.5px solid rgba(255, 255, 255, 0.85);
+  }
+  #species-card {
+    position: fixed; left: 50%; transform: translateX(-50%);
+    bottom: calc(max(18px, env(safe-area-inset-bottom)) + 78px);
+    width: min(390px, calc(100vw - 24px));
+    background: var(--surface-strong); color: var(--ink);
+    backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+    border: 1px solid var(--border); border-radius: 18px;
+    box-shadow: 0 16px 40px rgba(6, 12, 20, 0.34);
+    padding: 13px 15px 14px; z-index: 27;
+    display: none;
+  }
+  #species-card.open { display: block; }
+  .sp-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; margin-bottom: 6px; }
+  .sp-zone { font-size: 10px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-muted); }
+  .sp-title { font-family: var(--serif); font-size: 1.28rem; font-weight: 600; line-height: 1.1; margin: 2px 0 0; }
+  .sp-list { margin: 8px 0 0; padding: 0; list-style: none; display: grid; gap: 5px; }
+  .sp-item { font-size: 12px; line-height: 1.38; color: var(--ink); }
+  .sp-item em { color: var(--ink-muted); font-style: italic; }
+  .sp-meta { margin-top: 8px; font-size: 11.2px; color: var(--ink-muted); }
 
   /* Upper-center contextual sub-pill */
   #sub-bar {
@@ -312,6 +441,9 @@
   #btn-show-controls svg { width: 19px; height: 19px; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
   body.controls-hidden #hud-header,
   body.controls-hidden #sub-bar,
+  body.controls-hidden #options-panel,
+  body.controls-hidden #plant-pins,
+  body.controls-hidden #species-card,
   body.controls-hidden #compass,
   body.controls-hidden #control-rail,
   body.controls-hidden #bottom-dock-wrap,
@@ -327,6 +459,9 @@
   body.walk-active #walk-hud { display: block; }
   body.walk-active #hud-header,
   body.walk-active #sub-bar,
+  body.walk-active #options-panel,
+  body.walk-active #plant-pins,
+  body.walk-active #species-card,
   body.walk-active #compass,
   body.walk-active #control-rail,
   body.walk-active #bottom-dock-wrap,
@@ -458,15 +593,19 @@
   @media (max-width: 768px) {
     #hud-header {
       top: max(10px, env(safe-area-inset-top)); left: 12px; right: 12px;
-      grid-template-columns: 1fr; gap: 8px;
+      grid-template-columns: 1fr auto; gap: 8px;
     }
-    .brand { justify-self: start; }
+    .brand { justify-self: start; min-width: 0; }
     .brand-emblem { display: none; }
-    .brand-text h1 { font-size: 1.48rem; }
-    .brand-text .place { font-size: 9.5px; letter-spacing: .13em; }
-    .header-center { display: none; }
+    .brand-text h1 { font-size: 1.24rem; white-space: nowrap; }
+    .brand-text .place { font-size: 8.8px; letter-spacing: .11em; }
+    .header-center { display: flex; justify-self: end; }
+    #roof-toggle { padding: 3px; }
+    #roof-toggle .pbtn { padding: 5px 8.5px; font-size: 11px; }
+    #roof-toggle .roof-long { display: none; }
 
     #modes {
+      grid-column: 1 / -1;
       justify-self: start; width: calc(100% - 50px);
       justify-content: space-between; padding: 3px;
     }
@@ -483,8 +622,18 @@
       top: calc(max(10px, env(safe-area-inset-top)) + 92px);
       width: calc(100vw - 24px); justify-content: center;
     }
-    #sub-bar .pbtn { padding: 6px 12px; font-size: 12px; }
+    #sub-bar .pbtn { padding: 6px 10.5px; font-size: 11.8px; gap: 5px; }
     #btn-fullscreen-mob { display: inline-flex; }
+
+    #options-panel {
+      top: calc(max(10px, env(safe-area-inset-top)) + 136px);
+      max-height: calc(100vh - 296px);
+      padding: 12px 13px 13px;
+    }
+    .opt-seg .obtn { font-size: 11.2px; padding: 6px 5px; }
+    #species-card {
+      bottom: calc(max(10px, env(safe-area-inset-bottom)) + 162px);
+    }
 
     /* Right vertical rail -> Centered horizontal floating pill above bottom dock */
     #control-rail {
@@ -566,7 +715,7 @@
 <div id="stage-plate" class="viewport">
   <div id="plate-transform">
     <div id="plate-frame">
-      <img id="plate-img" src="./images/final_plan/final_00_hero_dusk_editorial.jpg?v=14" alt="Mark’s Boules Pavilion" />
+      <img id="plate-img" src="./images/final_plan/final_00_hero_dusk_editorial.jpg?v=15" alt="Mark’s Boules Pavilion" />
       <svg id="plan-svg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg"></svg>
     </div>
   </div>
@@ -597,7 +746,12 @@
       <div class="place">Cedar &amp; Black &nbsp;/&nbsp; Ricard Clubhouse</div>
     </div>
   </div>
-  <div class="header-center"></div>
+  <div class="header-center">
+    <div id="roof-toggle" class="glass pill-group" role="group" aria-label="Roof shelter option">
+      <button class="pbtn on" id="roof-std" data-roof="standard" aria-pressed="true" onclick="setRoofMode('standard')">770 mm<span class="roof-long"> Roof</span></button>
+      <button class="pbtn" id="roof-rain" data-roof="rain" aria-pressed="false" onclick="setRoofMode('rain')"><span class="roof-long">Rain </span>Canopy</button>
+    </div>
+  </div>
   <nav id="modes" class="glass pill-group" aria-label="View type">
     <button class="pbtn on" data-mode="3d" aria-pressed="true" onclick="setMode('3d')">
       <svg viewBox="0 0 24 24"><path d="M12 3 4 7.5v9L12 21l8-4.5v-9L12 3Z"/><path d="M12 12 4 7.5M12 12l8-4.5M12 12v9"/></svg>
@@ -621,6 +775,10 @@
 <!-- UPPER-CENTER CONTEXTUAL SUB-PILL -->
 <div id="sub-bar">
   <div id="sub-3d-orbit" class="glass pill-group">
+    <button class="pbtn" id="btn-options" aria-pressed="false" onclick="toggleOptionsPanel()">
+      <svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>
+      <span>Options</span>
+    </button>
     <button class="pbtn" id="btn-dims" aria-pressed="false" onclick="toggleDims()">
       <svg viewBox="0 0 24 24"><path d="M3 12h18M6 9v6M18 9v6M12 10.5v3"/></svg>
       <span>Dims</span>
@@ -664,6 +822,72 @@
     <span>Full screen</span>
   </button>
 </div>
+
+<!-- TRANSLUCENT OPTIONS CONFIGURATOR POPOVER -->
+<section id="options-panel" aria-label="Pavilion live options">
+  <div class="opt-head">
+    <span class="opt-head-title">Live 3D Options</span>
+    <button class="opt-close" onclick="toggleOptionsPanel(false)" aria-label="Close options">✕</button>
+  </div>
+
+  <div class="opt-section">
+    <div class="opt-row-head">
+      <span class="opt-label">Boule Warmer (above radiator)</span>
+      <button class="opt-jump" onclick="inspectArea('warmer')">Inspect →</button>
+    </div>
+    <div class="opt-seg" role="group" aria-label="Boule warming rack options">
+      <button class="obtn on" data-warmer="A" onclick="setWarmer('A')">A · Brass Rails</button>
+      <button class="obtn" data-warmer="B" onclick="setWarmer('B')">B · Oak Tray</button>
+      <button class="obtn" data-warmer="C" onclick="setWarmer('C')">C · Rad Grille</button>
+    </div>
+    <p class="opt-note" id="warmer-note">Recommended · 100% open convective airflow 16 cm above the electric radiator + turned brass &amp; oak jack dish.</p>
+  </div>
+
+  <div class="opt-section">
+    <div class="opt-row-head">
+      <span class="opt-label">Fold-Up Table &amp; Circle Hook</span>
+      <button class="opt-jump" onclick="inspectArea('storage')">Inspect wall →</button>
+    </div>
+    <div class="opt-seg" role="group" aria-label="Outdoor table placement">
+      <button class="obtn on" data-table="stored" onclick="setTableState('stored')">Stored on Wall</button>
+      <button class="obtn" data-table="outside" onclick="setTableState('outside')">Set Up Outside</button>
+    </div>
+    <p class="opt-note" id="table-note">Flat-folded café table &amp; 2 stacked chairs on wall rail; 2 × 50 cm pétanque circles stay on the brass doorway hook.</p>
+  </div>
+
+  <div class="opt-section">
+    <div class="opt-row-head">
+      <span class="opt-label">Garden Planting Scheme</span>
+      <button class="opt-jump" onclick="inspectArea('garden')">View garden →</button>
+    </div>
+    <div class="opt-seg" role="group" aria-label="Garden planting variations">
+      <button class="obtn on" data-plant="provence" onclick="setPlanting('provence')">Provence</button>
+      <button class="obtn" data-plant="riviera" onclick="setPlanting('riviera')">Riviera</button>
+      <button class="obtn" data-plant="kitchen" onclick="setPlanting('kitchen')">Kitchen</button>
+    </div>
+    <div class="opt-plant-foot">
+      <span class="opt-note" id="plant-note" style="margin:0;">Terracotta olives, Hidcote lavender, Stipa &amp; rosemary</span>
+      <button class="opt-chip-toggle" id="btn-species-pins" aria-pressed="false" onclick="toggleSpeciesPins()">
+        <svg viewBox="0 0 24 24"><path d="M12 21s-6-5.4-6-10a6 6 0 1 1 12 0c0 4.6-6 10-6 10Z"/><circle cx="12" cy="11" r="2.2"/></svg>
+        <span>Species pins</span>
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- CLICKABLE 3D BOTANICAL SPECIES PINS & POPUP CARD -->
+<div id="plant-pins" aria-label="Garden planting zones"></div>
+<aside id="species-card" aria-live="polite">
+  <div class="sp-head">
+    <div>
+      <div class="sp-zone" id="sp-zone">Zone</div>
+      <h3 class="sp-title" id="sp-title">Species</h3>
+    </div>
+    <button class="opt-close" onclick="closeSpeciesCard()" aria-label="Close species details">✕</button>
+  </div>
+  <ul class="sp-list" id="sp-list"></ul>
+  <div class="sp-meta" id="sp-meta"></div>
+</aside>
 
 <!-- LIVE ROTATING COMPASS ROSE -->
 <button id="compass" title="Reset north orientation" aria-label="Compass rose" onclick="resetCurrentView()">
@@ -813,27 +1037,28 @@
       </div>
 
       <dl class="guide-list">
+        <div class="guide-row"><dt>Roof compare</dt><dd>Use the top-centre <strong>770 mm Roof | Rain Canopy</strong> switch to compare the zero-post uniform cantilever against the ~1.84 m extended dry rain shelter (with one slim front-right matte-black steel post) in both <strong>3D model</strong> and <strong>Plans</strong>.</dd></div>
+        <div class="guide-row"><dt>Live Options</dt><dd>Tap <strong>Options</strong> to compare 3 boule-warming racks above the electric radiator (<strong>A · Brass Rails</strong>, <strong>B · Oak Tray</strong>, <strong>C · Rad Grille</strong>), toggle the fold-up outdoor café table between <strong>Stored on Wall</strong> and <strong>Set Up Outside</strong>, and switch 3 UK-hardy planting schemes (<strong>Provence</strong>, <strong>Riviera</strong>, <strong>Kitchen</strong>) with clickable <strong>Species pins</strong>.</dd></div>
         <div class="guide-row"><dt>3D model</dt><dd>Drag to orbit, pinch or scroll to zoom, two fingers to pan. Use the bottom bar for Pavilion, Garden, Inside, Roof off, Plan, and Day / Dusk lighting.</dd></div>
-        <div class="guide-row"><dt>Measurements</dt><dd>Tap <strong>Dims</strong> to inspect exact millimeter wall &amp; cantilever spans in 3D, or switch to <strong>Plan → Measure</strong> and tap or drag any two points to measure live in metres and millimetres.</dd></div>
+        <div class="guide-row"><dt>Measurements</dt><dd>Tap <strong>Dims</strong> to inspect exact millimeter spans in 3D, or switch to <strong>Plan → Measure</strong> and tap or drag any two points to measure live in metres and millimetres.</dd></div>
         <div class="guide-row"><dt>Bi-folds &amp; roof</dt><dd>Use the side icon rail to fold the 3-panel black bi-folds open or closed, lift off the sloping roof at any angle, or hide surrounding garden context.</dd></div>
         <div class="guide-row"><dt>Walk</dt><dd>Step down to eye level with a thumb pad (or WASD / arrow keys) and tap <strong>Walk inside</strong> for a guided stroll through the open bi-folds to the Ricard bar.</dd></div>
-        <div class="guide-row"><dt>Views &amp; 360°</dt><dd>Browse high-resolution golden-hour, dusk, and bar close-up visuals, or look around in 3200×1600 360° from the black decking and inside the Ricard bar.</dd></div>
-        <div class="guide-row"><dt>Plans</dt><dd>Inspect true orthographic floor plan, garden site plan, front elevation, and side roof-slope profile with toggleable vector millimeter dimensions.</dd></div>
+        <div class="guide-row"><dt>Views &amp; 360°</dt><dd>Browse high-resolution golden-hour, dusk, Rain Canopy, boule-warmer, storage-wall, and planting visuals, or look around in 3200×1600 360° from the decking and inside the Ricard bar.</dd></div>
       </dl>
 
       <div class="spec-box">
         <h3>Confirmed Build Specification</h3>
         <div class="spec-grid">
-          <div>• Uniform ~770 mm cantilever (0 posts)</div>
-          <div>• +800 mm cedar wing wall (3295 mm left)</div>
+          <div>• 770 mm cantilever (0 posts) or 1.84 m Rain Canopy</div>
+          <div>• Extended vertical cedar wing wall (zero windows)</div>
           <div>• 3-panel black bi-folds (1620 × 2040 mm)</div>
           <div>• Flush Ø 1320 mm single-hand clock</div>
-          <div>• Sloping black EPDM roof (340 mm fall)</div>
-          <div>• Vertical cedar cladding · Zero windows</div>
+          <div>• Sloping black EPDM roof (5.1° fall)</div>
           <div>• Black decking front &amp; black oak floor</div>
-          <div>• Matte-black electric radiator (no stove)</div>
-          <div>• Ricard blue &amp; yellow far-back bar</div>
-          <div>• 8 hanging glasses &amp; 4 Ricard optics</div>
+          <div>• Matte-black electric radiator + 3 warmer options</div>
+          <div>• 2 × 50 cm pétanque circles hook + fold-up table</div>
+          <div>• Ricard blue &amp; yellow bar · 8 glasses · 4 optics</div>
+          <div>• 3 live garden planting palettes + wind foliage</div>
         </div>
       </div>
     </div>
@@ -860,7 +1085,7 @@
             <button class="mbtn" id="btn-copy-link" onclick="copyShareLink()">Copy link</button>
           </div>
           <div style="margin-top:12px;">
-            <a class="qr-dl" href="./ar/marks_final_plan.glb" download>Download 3D .GLB (Android / CAD)</a>
+            <a class="qr-dl" href="./marks_pavilion.glb?v=15" download>Download 3D .GLB (Android / CAD)</a>
           </div>
         </div>
       </div>
@@ -880,6 +1105,13 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 let activeMode = '3d';          // '3d' | 'views' | '360' | 'plans'
 let active3dPreset = 'pavilion';
 let isDusk = true;              // Opens in dramatic blue-hour Dusk (matches The Summer House!)
+let roofMode = 'standard';      // 'standard' (770 mm) | 'rain' (~1.84 m Rain Canopy)
+let warmerOpt = 'A';            // 'A' (Brass Rails) | 'B' (Oak Tray) | 'C' (Rad Grille)
+let tableOpt = 'stored';        // 'stored' (Wall) | 'outside' (Black Decking)
+let plantOpt = 'provence';      // 'provence' | 'riviera' | 'kitchen'
+let optionsOpen = false;
+let speciesPinsVisible = false;
+let activePinZone = null;
 let roofVisible = true;
 let surrVisible = true;
 let savedSurrBeforePlan = true;
@@ -892,27 +1124,155 @@ let measureActive = false;
 let walkActive = false;
 let planDimsVisible = true;
 
+const WARMER_NOTES = {
+  A: 'Recommended · 100% open convective airflow 16 cm above the electric radiator + turned brass & oak jack dish.',
+  B: 'Honey-oak shelf matching bar joinery, milled with 6 open brass-lined convection vents for 6 boules & 2 jacks.',
+  C: 'Matte-black slotted steel grille clipped onto radiator top — strongest contact heat (keep radiator thermostat uncovered).',
+};
+const TABLE_NOTES = {
+  stored: 'Flat-folded café table & 2 stacked chairs on wall rail; 2 × 50 cm pétanque circles stay on the brass doorway hook.',
+  outside: 'Slatted-oak café table, 2 French bistro chairs & chilled Ricard service set up on the matte-black front decking.',
+};
+const PLANTING_DATA = {
+  provence: {
+    tag: 'Terracotta olives, Hidcote lavender, Stipa & rosemary',
+    zones: [
+      { id: 'pots',   zone: 'Decking Pots',      label: 'Olive Trees',      color: '#6b8c52', pos: [3.82, 1.38, 5.94],
+        title: 'Gnarled Olive Trees (Terracotta)',
+        items: [
+          '<strong>Olea europaea ‘Frantoio’</strong> · <em>Silver-sage evergreen crown in ribbed terracotta</em>',
+          '<strong>Cotswold grit top-dressing</strong> · <em>Sharp drainage for UK winters</em>',
+        ],
+        meta: 'Full sun · Frost-hardy to −8 °C · 1.5–1.8 m container height' },
+      { id: 'border', zone: 'Dry-Stone Border',  label: 'Lavender & Stipa', color: '#7b5ac2', pos: [7.42, 1.04, 6.20],
+        title: 'Provençal Sun Border',
+        items: [
+          '<strong>Lavandula angustifolia ‘Hidcote’</strong> · <em>Deep royal-violet fragrant spikes</em>',
+          '<strong>Stipa tenuissima</strong> · <em>Silky blonde feather grass swaying in breeze</em>',
+          '<strong>Salvia rosmarinus &amp; Thymus</strong> · <em>Aromatic evergreen edge cushions</em>',
+        ],
+        meta: 'Free-draining dry-stone soil · Peak June–Sept · Pollinator magnet' },
+      { id: 'beds',   zone: '4 Raised Beds',     label: 'French Herbs',     color: '#57874b', pos: [2.45, 0.94, 5.95],
+        title: 'Aromatic Herb & Aperitif Beds',
+        items: [
+          '<strong>Salvia rosmarinus ‘Miss Jessopp’s’</strong> · <em>Upright culinary rosemary</em>',
+          '<strong>Allium ‘Purple Sensation’</strong> · <em>Starry architectural violet globes</em>',
+          '<strong>Thymus vulgaris &amp; French Sorrel</strong> · <em>Carpeting evergreen herbs</em>',
+        ],
+        meta: 'Warm timber sleeper beds · Low water once established · Year-round foliage' },
+      { id: 'stream', zone: 'Shaded Stream Bank', label: 'Ferns & Hostas',  color: '#3c8577', pos: [-0.45, 0.88, 2.38],
+        title: 'Cool Woodland Stream Margin',
+        items: [
+          '<strong>Dryopteris filix-mas</strong> · <em>Architectural native woodland ferns</em>',
+          '<strong>Hosta ‘Halcyon’</strong> · <em>Chalky steel-blue broad foliage clumps</em>',
+        ],
+        meta: 'Dappled shade & moist bank · Lush contrast behind black railings' },
+    ],
+  },
+  riviera: {
+    tag: 'Ricard-blue Agapanthus, golden Achillea & cobalt Salvia',
+    zones: [
+      { id: 'pots',   zone: 'Decking Pots',      label: 'Agapanthus Blue',  color: '#2e6ee0', pos: [3.82, 1.38, 5.94],
+        title: 'Ricard-Blue Agapanthus & Olive',
+        items: [
+          '<strong>Agapanthus ‘Northern Star’</strong> · <em>Electric cobalt spherical umbels in charcoal pots</em>',
+          '<strong>Olea europaea</strong> · <em>Statement terracotta olive balancing the right decking corner</em>',
+        ],
+        meta: 'Full sun · Hardy deciduous Agapanthus (RHS AGM) · July–Sept drama' },
+      { id: 'border', zone: 'Dry-Stone Border',  label: 'Gold & Cobalt',    color: '#e0b024', pos: [7.42, 1.04, 6.20],
+        title: 'Ricard Blue & Gold Border',
+        items: [
+          '<strong>Achillea ‘Moonshine’</strong> · <em>Sunburst Ricard-gold flat flower plates</em>',
+          '<strong>Salvia nemorosa ‘Caradonna’</strong> · <em>Deep indigo-blue vertical spires</em>',
+          '<strong>Gazania &amp; Allium</strong> · <em>Warm sun-baked Mediterranean accents</em>',
+        ],
+        meta: 'Echoes the Ricard blue & yellow bar palette right along the piste' },
+      { id: 'beds',   zone: '4 Raised Beds',     label: 'Riviera Colour',   color: '#4664d6', pos: [2.45, 0.94, 5.95],
+        title: 'Bold Blue, Gold & Allium Beds',
+        items: [
+          '<strong>Salvia ‘Caradonna’ &amp; Achillea</strong> · <em>Continuous June–October colour</em>',
+          '<strong>Allium ‘Purple Sensation’</strong> · <em>Sculptural starry spheres above grasses</em>',
+          '<strong>Stipa tenuissima</strong> · <em>Soft movement softening the crisp timber corners</em>',
+        ],
+        meta: 'High visual impact from patio & clubhouse bi-fold view' },
+      { id: 'stream', zone: 'Shaded Stream Bank', label: 'Blue Iris & Ferns', color: '#3b6db8', pos: [-0.45, 0.88, 2.38],
+        title: 'Damp-Loving Blue & Emerald Bank',
+        items: [
+          '<strong>Iris sibirica &amp; Salvia drifts</strong> · <em>Cool cobalt accents beside water</em>',
+          '<strong>Dryopteris ferns &amp; Hosta ‘Halcyon’</strong> · <em>Thriving in cool damp soil</em>',
+        ],
+        meta: 'Naturalises along the stream bank without spreading into the piste' },
+    ],
+  },
+  kitchen: {
+    tag: 'Clipped Bay standards, star-blue Borage, herbs & veg',
+    zones: [
+      { id: 'pots',   zone: 'Decking Pots',      label: 'Bay Standards',    color: '#2e6b34', pos: [3.82, 1.38, 5.94],
+        title: 'Clipped Evergreen Bay Standards',
+        items: [
+          '<strong>Laurus nobilis (Bay Laurel)</strong> · <em>Formal glossy evergreen lollipops in charcoal planters</em>',
+          '<strong>Culinary harvest</strong> · <em>Fresh aromatic bay leaves year-round beside the doors</em>',
+        ],
+        meta: 'Crisp winter structure · Clip twice a year · Hardy to −10 °C' },
+      { id: 'border', zone: 'Dry-Stone Border',  label: 'Evergreen Pines',  color: '#3b7344', pos: [7.42, 1.04, 6.20],
+        title: 'Year-Round Evergreen Border',
+        items: [
+          '<strong>Pinus mugo ‘Mops’</strong> · <em>Compact sculptural dwarf mountain pines</em>',
+          '<strong>Lavandula ‘Munstead’ &amp; Rosemary</strong> · <em>Neat low-maintenance fragrant edges</em>',
+          '<strong>Evergreen Mediterranean shrubs</strong> · <em>Full structure even in January matches</em>',
+        ],
+        meta: 'Zero winter die-back · Ultra-low upkeep along the stone wall' },
+      { id: 'beds',   zone: '4 Raised Beds',     label: 'Kitchen Beds',     color: '#3482d1', pos: [2.45, 0.94, 5.95],
+        title: 'Practical French Kitchen & Pastis Beds',
+        items: [
+          '<strong>Borago officinalis (Borage)</strong> · <em>Edible star-blue flowers for summer Ricard ice cubes</em>',
+          '<strong>Rosemary, Thyme &amp; French Sorrel</strong> · <em>Cut-and-come-again culinary rows</em>',
+          '<strong>Leafy greens &amp; edible marigolds</strong> · <em>Companion-planted for pest control</em>',
+        ],
+        meta: 'Productive raised beds within 3 steps of the bar & decking' },
+      { id: 'stream', zone: 'Shaded Stream Bank', label: 'Evergreen Ferns', color: '#397d68', pos: [-0.45, 0.88, 2.38],
+        title: 'Shade-Tolerant Evergreen Margin',
+        items: [
+          '<strong>Polystichum &amp; Dryopteris ferns</strong> · <em>Lush green texture through winter</em>',
+          '<strong>Hosta ‘Halcyon’</strong> · <em>Bold cool-blue understorey foliage</em>',
+        ],
+        meta: 'Zero watering required · Thrives naturally beside the garden stream' },
+    ],
+  },
+};
+
 const VIEWS_PLATES = [
-  { id: 'dusk',       label: 'Dusk',       title: 'Blue-Hour Dusk · Uniform Overhang, Recessed Clock & Cedar Wing', src: './images/final_plan/final_00_hero_dusk_editorial.jpg?v=14' },
-  { id: 'front',      label: 'Front',      title: 'Golden-Hour Front · Sheltered 3-Panel Bi-Folds & 1.32 m Clock',  src: './images/final_plan/final_00_hero_golden_editorial.jpg?v=14' },
-  { id: 'bar',        label: 'Ricard Bar', title: 'Inside · Ricard Blue & Yellow Far-Back Bar & Electric Radiator', src: './images/final_plan/final_01_hero_ricard_optics_editorial.jpg?v=14' },
-  { id: 'optics',     label: 'Optics',     title: 'Bar Detail · 8 Hanging Glasses Up & 4 Ricard Optics Down',       src: './images/final_plan/final_01b_ricard_optics_closeup.jpg?v=14' },
-  { id: 'cantilever', label: 'Cantilever', title: '3/4 Elevation · Sloping Black EPDM Roof & +800 mm Cedar Wing',   src: './images/final_plan/final_00_cantilever_slope_profile.jpg?v=14' },
-  { id: 'cutaway',    label: 'Roof off',   title: 'Roof-Off Cutaway · Black Oak Floor & Ricard Bar Layout',         src: './images/final_plan/final_01_cutaway_ricard_optics.jpg?v=14' },
-  { id: 'garden',     label: 'Garden',     title: 'Full Garden · Boules Piste, Stream, Raised Beds & Patio',        src: './images/final_plan/final_00_exterior_golden.jpg?v=14' },
+  { id: 'dusk',       label: 'Dusk',       title: 'Blue-Hour Dusk · 770 mm Cantilever, Recessed Clock & Cedar Wing', src: './images/final_plan/final_00_hero_dusk_editorial.jpg?v=15' },
+  { id: 'front',      label: 'Front',      title: 'Golden-Hour Front · Sheltered 3-Panel Bi-Folds & 1.32 m Clock',   src: './images/final_plan/final_00_hero_golden_editorial.jpg?v=15' },
+  { id: 'rain_dusk',  label: 'Rain Dusk',  title: 'Rain Canopy Dusk · 1.84 m Dry Cover, Outdoor Table & 1 Post',     src: './images/final_plan/v3_rain_canopy_dusk.jpg?v=15' },
+  { id: 'rain_day',   label: 'Rain Day',   title: 'Rain Canopy Golden · Sheltered Decking & Unfolded Bistro Table',  src: './images/final_plan/v3_rain_canopy_golden.jpg?v=15' },
+  { id: 'bar',        label: 'Ricard Bar', title: 'Inside · Ricard Blue & Yellow Far-Back Bar & Electric Radiator',  src: './images/final_plan/final_01_hero_ricard_optics_editorial.jpg?v=15' },
+  { id: 'optics',     label: 'Optics',     title: 'Bar Detail · 8 Hanging Glasses Up & 4 Ricard Optics Down',        src: './images/final_plan/final_01b_ricard_optics_closeup.jpg?v=15' },
+  { id: 'warmer_a',   label: 'Warmer A',   title: 'Boule Warmer A · Open Brushed-Brass Convection Rails + Jack Cup', src: './images/final_plan/v3_warmer_a_brass_rails.jpg?v=15' },
+  { id: 'warmer_b',   label: 'Warmer B',   title: 'Boule Warmer B · Honey-Oak Tray with 6 Brass-Lined Air Vents',    src: './images/final_plan/v3_warmer_b_oak_tray.jpg?v=15' },
+  { id: 'warmer_c',   label: 'Warmer C',   title: 'Boule Warmer C · Slotted Matte-Black Radiator-Top Steel Grille',  src: './images/final_plan/v3_warmer_c_radiator_grille.jpg?v=15' },
+  { id: 'storage',    label: 'Storage',    title: 'Match-Day Wall · 50 cm Pétanque Circles Hook & Folded Bistro Set', src: './images/final_plan/v3_storage_wall_circles_table.jpg?v=15' },
+  { id: 'provence',   label: 'Provence',   title: 'Planting · Classic Provence (Olives, Lavender, Stipa & Herbs)',   src: './images/final_plan/v3_plants_provence.jpg?v=15' },
+  { id: 'riviera',    label: 'Riviera',    title: 'Planting · Ricard Riviera (Blue Agapanthus, Gold Achillea)',      src: './images/final_plan/v3_plants_riviera.jpg?v=15' },
+  { id: 'kitchen',    label: 'Kitchen',    title: 'Planting · Evergreen & Kitchen (Bay Standards, Borage & Pines)',  src: './images/final_plan/v3_plants_kitchen.jpg?v=15' },
+  { id: 'cantilever', label: 'Cantilever', title: '3/4 Elevation · Sloping Black EPDM Roof & +800 mm Cedar Wing',    src: './images/final_plan/final_00_cantilever_slope_profile.jpg?v=15' },
+  { id: 'cutaway',    label: 'Roof off',   title: 'Roof-Off Cutaway · Black Oak Floor & Ricard Bar Layout',          src: './images/final_plan/final_01_cutaway_ricard_optics.jpg?v=15' },
 ];
 
-const PLANS_PLATES = [
-  { id: 'floor',   label: 'Floor plan', title: 'Furnished Floor Plan · Exact Millimeters & Dashed Roof Overhang', src: './images/plans/plan_floor.jpg?v=14',           hasSvg: true },
-  { id: 'site',    label: 'Site plan',  title: 'Measured Garden Site Plan · All 6 Outer Dimensions Verified',      src: './images/plans/plan_site.jpg?v=14',            hasSvg: true },
-  { id: 'front',   label: 'Front',      title: 'Front Elevation · Bi-Folds, Ø 1320 mm Clock & Zero Posts',         src: './images/plans/plan_front_elevation.jpg?v=14', hasSvg: true },
-  { id: 'side',    label: 'Side slope', title: 'Side Elevation · 340 mm EPDM Roof Slope & 770 mm Cantilever',      src: './images/plans/plan_side_elevation.jpg?v=14',  hasSvg: true },
-  { id: 'roofoff', label: 'Roof off',   title: 'Isometric Cutaway · Interior Joinery & Sheltered Bi-Fold Alcove',  src: './images/final_plan/final_01_cutaway_ricard_optics.jpg?v=14', hasSvg: false },
-];
+function getPlansPlates() {
+  const isRain = (roofMode === 'rain');
+  return [
+    { id: 'floor',   label: 'Floor plan', title: isRain ? 'Floor Plan · Extended 1840 mm Rain Canopy Dashed Footprint' : 'Furnished Floor Plan · Exact Millimeters & Dashed 770 mm Overhang', src: './images/plans/plan_floor.jpg?v=15', hasSvg: true },
+    { id: 'site',    label: 'Site plan',  title: 'Measured Garden Site Plan · All 6 Outer Dimensions Verified', src: './images/plans/plan_site.jpg?v=15', hasSvg: true },
+    { id: 'front',   label: 'Front',      title: isRain ? 'Rain Canopy Front Elevation · 1840 mm Cover, 1 Post & Café Table' : 'Front Elevation · Bi-Folds, Ø 1320 mm Clock & Zero Posts', src: isRain ? './images/plans/plan_rain_front_elevation.jpg?v=15' : './images/plans/plan_front_elevation.jpg?v=15', hasSvg: true },
+    { id: 'side',    label: 'Side slope', title: isRain ? 'Rain Canopy Side Profile · 1840 mm Shelter & Matte-Black Steel Post' : 'Side Elevation · 340 mm EPDM Roof Slope & 770 mm Cantilever', src: isRain ? './images/plans/plan_rain_side_elevation.jpg?v=15' : './images/plans/plan_side_elevation.jpg?v=15', hasSvg: true },
+    { id: 'roofoff', label: 'Roof off',   title: 'Isometric Cutaway · Interior Joinery & Sheltered Bi-Fold Alcove', src: './images/final_plan/final_01_cutaway_ricard_optics.jpg?v=15', hasSvg: false },
+  ];
+}
 
 const PANO_NODES = [
-  { id: 'decking', label: 'Black Decking', title: 'Black Decking · Uniform Overhang, Bi-Folds & 1.32 m Clock', file: './tour/pano_360_final_decking.jpg?v=14',            thumb: './images/final_plan/final_00_front_bifold_clock.jpg?v=14',        yaw: 0.0,  pitch: -0.02 },
-  { id: 'bar',     label: 'Ricard Bar',    title: 'Inside · Far-Back Ricard Optics Bar & Electric Radiator',   file: './tour/pano_360_final_01_ricard_optics.jpg?v=14',  thumb: './images/final_plan/final_01_ricard_optics_bar_interior.jpg?v=14', yaw: 0.34, pitch: -0.05 },
+  { id: 'decking', label: 'Black Decking', title: 'Black Decking · Uniform Overhang, Bi-Folds & 1.32 m Clock', file: './tour/pano_360_final_decking.jpg?v=15',            thumb: './images/final_plan/final_00_front_bifold_clock.jpg?v=15',        yaw: 0.0,  pitch: -0.02 },
+  { id: 'bar',     label: 'Ricard Bar',    title: 'Inside · Far-Back Ricard Optics Bar & Electric Radiator',   file: './tour/pano_360_final_01_ricard_optics.jpg?v=15',  thumb: './images/final_plan/final_01_ricard_optics_bar_interior.jpg?v=15', yaw: 0.34, pitch: -0.05 },
 ];
 
 let activeViewId = 'dusk';
@@ -926,6 +1286,8 @@ const PLAN_COORDS = {
     Dp:[867.0,67.7], R0:[1145.5,277.5], P3:[1145.5,571.4], P2:[832.5,571.4], P1:[576.6,390.1],
     V_fl:[483.5,493.5], V_fm:[802.9,705.3], V_fr:[1145.5,705.3],
     ROOF:[[867.0,51.0],[1158.6,270.4],[1158.6,718.4],[798.6,718.4],[469.2,500.0]],
+    RAIN_ROOF:[[867.0,50.9],[1158.5,270.4],[1166.9,891.2],[746.1,891.2],[380.9,607.7]],
+    RAIN_POST:[1153.0,880.8],
     BAR:[991.3,204.3], RAD:[1121.7,432.2], SOFA:[730.4,273.9], SCALE_PX:173.9
   },
   site: {
@@ -943,6 +1305,16 @@ const PLAN_COORDS = {
     BACK_BOT:[1358.3,824.3], BACK_TOP:[1358.3,266.5],
     FRONT_BOT:[528.4,824.3], FRONT_TOP:[528.4,193.0],
     WALL_FRONT:[711.1,193.0], WALL_BOT:[711.1,785.4], DECK_END:[227.0,785.4]
+  },
+  rain_front: {
+    DECK_L:[272.0,842.9], DECK_R:[1305.1,842.9],
+    EAVE_R:[1305.1,155.3], EAVE_L:[272.0,188.3],
+    POST_MID:[1286.9,538.9], CLK_L:[920.5,486.3], CLK_R:[1222.2,486.3]
+  },
+  rain_side: {
+    BACK_BOT:[1329.6,807.7], BACK_TOP:[1329.6,278.5],
+    FRONT_BOT:[338.5,807.7], FRONT_TOP:[338.5,190.7],
+    WALL_FRONT:[715.7,190.7], POST_MID:[350.8,514.4]
   }
 };
 
@@ -1097,12 +1469,28 @@ function applyLightingMode() {
 
 window.toggleDaylight = () => { isDusk = !isDusk; applyLightingMode(); };
 
-// 3D Scene Handles & Live Bi-Fold Quaternion Animation
-let roofGroup = null, surrGroup = null;
+// 3D Scene Handles, Live Configurator Groups & Bi-Fold Quaternion Animation
+let roofStdGroup = null, roofRainGroup = null, surrGroup = null;
+const warmerGroups = { A: null, B: null, C: null };
+let furnStoredGroup = null, furnOutsideGroup = null;
+const plantGroups = { provence: null, riviera: null, kitchen: null };
+const windUniforms = { uWindTime: { value: 0 } };
 let bfH1 = null, bfH2 = null, bfH3 = null;
 const qClosed = new THREE.Quaternion();
 const bfQ1 = new THREE.Quaternion(), bfQ2 = new THREE.Quaternion(), bfQ3 = new THREE.Quaternion();
 const bfAnim = { cur: 1.0, tgt: 1.0 };
+
+function syncSceneVisibility() {
+  if (roofStdGroup)  roofStdGroup.visible  = roofVisible && (roofMode === 'standard');
+  if (roofRainGroup) roofRainGroup.visible = roofVisible && (roofMode === 'rain');
+  if (surrGroup)     surrGroup.visible     = surrVisible;
+  Object.entries(warmerGroups).forEach(([k, g]) => { if (g) g.visible = (warmerOpt === k); });
+  if (furnStoredGroup)  furnStoredGroup.visible  = (tableOpt === 'stored');
+  if (furnOutsideGroup) furnOutsideGroup.visible = (tableOpt === 'outside');
+  Object.entries(plantGroups).forEach(([k, g]) => { if (g) g.visible = surrVisible && (plantOpt === k); });
+  if (typeof dimsStdGroup !== 'undefined')  dimsStdGroup.visible  = (roofMode === 'standard');
+  if (typeof dimsRainGroup !== 'undefined') dimsRainGroup.visible = (roofMode === 'rain');
+}
 
 function syncRailStates() {
   const isPlan = (activeMode === '3d' && active3dPreset === 'plan');
@@ -1124,19 +1512,161 @@ function syncRailStates() {
   document.getElementById('r-auto').setAttribute('aria-pressed', String(autoRotate));
 
   document.getElementById('compass').classList.toggle('hidden', !is3d);
+  document.getElementById('roof-toggle')?.classList.toggle('hidden', !(is3d || activeMode === 'plans'));
 }
+
+window.setRoofMode = (mode) => {
+  roofMode = (mode === 'rain') ? 'rain' : 'standard';
+  document.querySelectorAll('#roof-toggle .pbtn').forEach(b => {
+    const on = b.dataset.roof === roofMode;
+    b.classList.toggle('on', on);
+    b.setAttribute('aria-pressed', String(on));
+  });
+  if (activeMode === '3d' && !roofVisible && active3dPreset !== 'plan' && active3dPreset !== 'roofoff') {
+    roofVisible = true;
+  }
+  syncSceneVisibility();
+  syncRailStates();
+  if (activeMode === 'plans') {
+    renderThumbDock(getPlansPlates(), activePlanId, selectPlate);
+    selectPlate(activePlanId);
+  }
+  showToast(roofMode === 'rain' ? 'Extended 1.84 m Rain Canopy (+1 slim front-right post)' : 'Standard 770 mm cantilevered roof (0 posts)');
+};
+
+window.toggleOptionsPanel = (force) => {
+  optionsOpen = typeof force === 'boolean' ? force : !optionsOpen;
+  document.getElementById('options-panel')?.classList.toggle('open', optionsOpen);
+  const b = document.getElementById('btn-options');
+  if (b) { b.classList.toggle('on', optionsOpen); b.setAttribute('aria-pressed', String(optionsOpen)); }
+};
+
+window.setWarmer = (opt) => {
+  if (!['A', 'B', 'C'].includes(opt)) return;
+  warmerOpt = opt;
+  document.querySelectorAll('#options-panel [data-warmer]').forEach(b => b.classList.toggle('on', b.dataset.warmer === opt));
+  const note = document.getElementById('warmer-note');
+  if (note) note.textContent = WARMER_NOTES[opt];
+  syncSceneVisibility();
+  const labels = { A: 'Boule Warmer A · Brushed-Brass Rails', B: 'Boule Warmer B · Perforated Oak Tray', C: 'Boule Warmer C · Radiator-Top Grille' };
+  showToast(labels[opt]);
+};
+
+window.setTableState = (st) => {
+  tableOpt = (st === 'outside') ? 'outside' : 'stored';
+  document.querySelectorAll('#options-panel [data-table]').forEach(b => b.classList.toggle('on', b.dataset.table === tableOpt));
+  const note = document.getElementById('table-note');
+  if (note) note.textContent = TABLE_NOTES[tableOpt];
+  syncSceneVisibility();
+  showToast(tableOpt === 'outside' ? 'Outdoor café table & chairs set up on black decking' : 'Folded table & chairs stored flat on interior wall');
+};
+
+window.setPlanting = (scheme) => {
+  if (!PLANTING_DATA[scheme]) return;
+  plantOpt = scheme;
+  document.querySelectorAll('#options-panel [data-plant]').forEach(b => b.classList.toggle('on', b.dataset.plant === scheme));
+  const note = document.getElementById('plant-note');
+  if (note) note.textContent = PLANTING_DATA[scheme].tag;
+  if (!surrVisible) { surrVisible = true; syncRailStates(); }
+  syncSceneVisibility();
+  rebuildPlantPins();
+  if (activePinZone) openSpeciesCard(activePinZone);
+  const titles = { provence: 'Planting · Classic Provence Boulodrome', riviera: 'Planting · Ricard Riviera Blue & Gold', kitchen: 'Planting · Evergreen & Kitchen Beds' };
+  showToast(titles[scheme]);
+};
+
+window.toggleSpeciesPins = (force) => {
+  speciesPinsVisible = typeof force === 'boolean' ? force : !speciesPinsVisible;
+  const b = document.getElementById('btn-species-pins');
+  if (b) { b.classList.toggle('on', speciesPinsVisible); b.setAttribute('aria-pressed', String(speciesPinsVisible)); }
+  if (speciesPinsVisible && !surrVisible) { surrVisible = true; syncSceneVisibility(); syncRailStates(); }
+  if (!speciesPinsVisible) closeSpeciesCard();
+  rebuildPlantPins();
+  showToast(speciesPinsVisible ? 'Tap any garden pin to inspect plant species' : 'Species labels hidden');
+};
+
+const plantPinsEl = document.getElementById('plant-pins');
+const speciesCardEl = document.getElementById('species-card');
+let activePinObjs = [];
+
+function rebuildPlantPins() {
+  plantPinsEl.innerHTML = '';
+  activePinObjs = [];
+  const show = speciesPinsVisible && activeMode === '3d' && surrVisible && !walkActive;
+  plantPinsEl.classList.toggle('active', show);
+  if (!show) return;
+  const zones = PLANTING_DATA[plantOpt].zones;
+  zones.forEach((z) => {
+    const btn = document.createElement('button');
+    btn.className = 'plant-pin' + (activePinZone === z.id ? ' on' : '');
+    btn.dataset.zone = z.id;
+    btn.innerHTML = `<span class="plant-pin-dot" style="background:${z.color};"></span><span>${z.label}</span>`;
+    btn.onclick = (e) => { e.stopPropagation(); openSpeciesCard(z.id); };
+    plantPinsEl.appendChild(btn);
+    activePinObjs.push({ el: btn, v: new THREE.Vector3(...z.pos), id: z.id });
+  });
+  updatePlantPins();
+}
+
+function updatePlantPins() {
+  if (!speciesPinsVisible || activeMode !== '3d' || !surrVisible || walkActive || !activePinObjs.length) return;
+  const w = window.innerWidth, h = window.innerHeight;
+  activePinObjs.forEach((item) => {
+    const p = item.v.clone().project(camera);
+    const inFront = p.z >= -1 && p.z <= 1;
+    const x = (p.x * 0.5 + 0.5) * w;
+    const y = (-p.y * 0.5 + 0.5) * h;
+    const vis = inFront && x > 24 && x < w - 24 && y > 68 && y < h - 96;
+    item.el.style.display = vis ? 'inline-flex' : 'none';
+    if (vis) {
+      item.el.style.left = x.toFixed(1) + 'px';
+      item.el.style.top = y.toFixed(1) + 'px';
+    }
+  });
+}
+
+window.openSpeciesCard = (zoneId) => {
+  const z = PLANTING_DATA[plantOpt].zones.find(x => x.id === zoneId);
+  if (!z) return;
+  activePinZone = zoneId;
+  document.getElementById('sp-zone').textContent = `${z.zone} · ${plantOpt.toUpperCase()}`;
+  document.getElementById('sp-title').textContent = z.title;
+  document.getElementById('sp-list').innerHTML = z.items.map(t => `<li class="sp-item">${t}</li>`).join('');
+  document.getElementById('sp-meta').textContent = z.meta;
+  speciesCardEl.classList.add('open');
+  document.querySelectorAll('#plant-pins .plant-pin').forEach(b => b.classList.toggle('on', b.dataset.zone === zoneId));
+  if (window.innerWidth <= 768 && optionsOpen) toggleOptionsPanel(false);
+};
+window.closeSpeciesCard = () => {
+  activePinZone = null;
+  speciesCardEl.classList.remove('open');
+  document.querySelectorAll('#plant-pins .plant-pin').forEach(b => b.classList.remove('on'));
+};
+
+window.inspectArea = (where) => {
+  if (activeMode !== '3d') setMode('3d');
+  if (where === 'warmer') {
+    flyTo('warmer');
+  } else if (where === 'storage') {
+    flyTo('storage');
+  } else if (where === 'garden') {
+    flyTo('garden');
+  }
+  if (window.innerWidth <= 768) toggleOptionsPanel(false);
+};
 
 window.toggleSurroundings = () => {
   surrVisible = !surrVisible;
-  if (surrGroup) surrGroup.visible = surrVisible;
+  syncSceneVisibility();
   syncRailStates();
+  rebuildPlantPins();
   showToast(surrVisible ? 'Garden surroundings shown' : 'Pavilion & black decking isolated');
 };
 window.toggleRoof = () => {
   roofVisible = !roofVisible;
-  if (roofGroup) roofGroup.visible = roofVisible;
+  syncSceneVisibility();
   syncRailStates();
-  showToast(roofVisible ? 'Sloping black EPDM roof on' : 'Roof removed — interior cutaway');
+  showToast(roofVisible ? (roofMode === 'rain' ? 'Extended Rain Canopy on' : 'Sloping black EPDM roof on') : 'Roof removed — interior cutaway');
 };
 window.toggleBiFold = () => {
   biFoldOpen = !biFoldOpen;
@@ -1151,10 +1681,15 @@ window.toggleAutoRotate = () => {
   syncRailStates();
 };
 
-// 3D Millimeter Dimensions Group
+// 3D Millimeter Dimensions Group (with live Standard vs Rain Canopy sub-groups!)
 const dimsGroup = new THREE.Group();
 dimsGroup.visible = false;
 scene.add(dimsGroup);
+const dimsStdGroup = new THREE.Group();
+const dimsRainGroup = new THREE.Group();
+dimsRainGroup.visible = false;
+dimsGroup.add(dimsStdGroup);
+dimsGroup.add(dimsRainGroup);
 
 function makeDimBadge(text, bgColor, textColor) {
   const c = document.createElement('canvas');
@@ -1170,13 +1705,13 @@ function makeDimBadge(text, bgColor, textColor) {
   sp.scale.set(0.62, 0.13, 1); sp.renderOrder = 999;
   return sp;
 }
-function addDimSpan(p1, p2, y, label, lineHex, bgHex, txtHex) {
+function addDimSpan(p1, p2, y, label, lineHex, bgHex, txtHex, parent = dimsGroup) {
   const v1 = new THREE.Vector3(p1[0], y, p1[1]), v2 = new THREE.Vector3(p2[0], y, p2[1]);
   const line = new THREE.Line(new THREE.BufferGeometry().setFromPoints([v1, v2]), new THREE.LineBasicMaterial({ color: lineHex, depthTest: false, transparent: true, opacity: 0.92 }));
-  line.renderOrder = 998; dimsGroup.add(line);
+  line.renderOrder = 998; parent.add(line);
   const badge = makeDimBadge(label, bgHex, txtHex);
   badge.position.copy(v1.clone().add(v2).multiplyScalar(0.5)); badge.position.y += 0.12;
-  dimsGroup.add(badge);
+  parent.add(badge);
 }
 
 addDimSpan([3.600, 6.200], [6.700, 6.200], 0.28, '3100 mm Black Deck', 0xf2c94c, 'rgba(18,30,42,0.92)', '#f7e5a0');
@@ -1188,8 +1723,10 @@ addDimSpan([3.166, 2.918], [2.630, 3.513], 1.48, '+800 mm Cedar Wing', 0xf2c94c,
 addDimSpan([3.166, 2.918], [4.637, 3.961], 2.66, '1803 mm 3-Bi-Fold', 0xffffff, 'rgba(22,42,68,0.94)', '#ffffff');
 addDimSpan([4.637, 3.961], [6.437, 3.961], 2.66, '1800 mm Clock Wall', 0xffffff, 'rgba(22,42,68,0.94)', '#ffffff');
 addDimSpan([6.437, 2.271], [6.437, 3.961], 2.58, '1690 mm Right Wall', 0xffffff, 'rgba(22,42,68,0.94)', '#ffffff');
-addDimSpan([6.437, 3.961], [6.437, 4.731], 3.02, '770 mm Overhang', 0x7ae8da, 'rgba(14,64,66,0.94)', '#c4fff6');
-addDimSpan([6.437, 4.731], [4.467, 4.731], 3.16, 'EPDM 2.74m → 2.40m', 0x7ae8da, 'rgba(14,64,66,0.94)', '#c4fff6');
+addDimSpan([6.437, 3.961], [6.437, 4.731], 3.02, '770 mm Overhang', 0x7ae8da, 'rgba(14,64,66,0.94)', '#c4fff6', dimsStdGroup);
+addDimSpan([6.437, 4.731], [4.467, 4.731], 3.16, 'EPDM 2.74m → 2.40m', 0x7ae8da, 'rgba(14,64,66,0.94)', '#c4fff6', dimsStdGroup);
+addDimSpan([6.480, 3.961], [6.480, 5.800], 3.08, '1840 mm Rain Canopy', 0x7ae8da, 'rgba(14,64,66,0.94)', '#c4fff6', dimsRainGroup);
+addDimSpan([6.560, 5.800], [4.140, 5.800], 3.24, 'EPDM 2.83m → 2.40m · 1 Post', 0x7ae8da, 'rgba(14,64,66,0.94)', '#c4fff6', dimsRainGroup);
 const clkBadge = makeDimBadge('Ø 1320 mm Clock', 'rgba(150,62,32,0.94)', '#fff5e4');
 clkBadge.position.set(5.54, 1.58, 4.24);
 dimsGroup.add(clkBadge);
@@ -1218,6 +1755,8 @@ function getPreset(name) {
     pavilion: { pos: port ? [3.65, 2.02, 11.45] : [3.45, 1.88, 9.05], tgt: [4.55, 1.34, 3.55], fov: port ? 50 : 46, roof: true },
     garden:   { pos: port ? [-0.25, 6.20, 16.5] : [0.35, 5.45, 15.8], tgt: [4.55, 0.85, 6.00], fov: port ? 56 : 48, roof: true },
     inside:   { pos: port ? [3.84, 1.44, 3.44]  : [3.82, 1.44, 3.34], tgt: [5.52, 1.28, 1.86], fov: port ? 74 : 62, roof: true },
+    warmer:   { pos: port ? [4.72, 1.24, 3.14]  : [4.62, 1.24, 3.14], tgt: [6.32, 1.06, 3.14], fov: port ? 68 : 54, roof: true },
+    storage:  { pos: port ? [4.75, 1.28, 2.22]  : [4.80, 1.26, 2.18], tgt: [5.52, 1.18, 3.86], fov: port ? 72 : 58, roof: true },
     roofoff:  { pos: [4.25, 5.15, 6.18], tgt: [4.72, 0.92, 2.75], fov: port ? 56 : 48, roof: false },
   };
   return map[name] || map.pavilion;
@@ -1237,24 +1776,23 @@ window.flyTo = (name) => {
   const isPlan = (name === 'plan');
   active3dPreset = name;
   document.querySelectorAll('#dock-3d [id^="v-"]').forEach(b => b.classList.remove('on'));
-  document.getElementById('v-' + name)?.classList.add('on');
+  const dockKey = (name === 'warmer' || name === 'storage') ? 'inside' : name;
+  document.getElementById('v-' + dockKey)?.classList.add('on');
 
   if (!isPlan && measureActive) setMeasureActive(false);
   if (isPlan && !wasPlan) {
     savedSurrBeforePlan = surrVisible;
     surrVisible = false;
-    if (surrGroup) surrGroup.visible = false;
+    if (optionsOpen) toggleOptionsPanel(false);
     if (autoRotate) { autoRotate = false; controls.autoRotate = false; }
   } else if (!isPlan && wasPlan) {
     surrVisible = savedSurrBeforePlan;
-    if (surrGroup) surrGroup.visible = surrVisible;
   }
 
   const v = getPreset(name);
-  if (typeof v.roof === 'boolean') {
-    roofVisible = v.roof;
-    if (roofGroup) roofGroup.visible = roofVisible;
-  }
+  if (typeof v.roof === 'boolean') roofVisible = v.roof;
+  syncSceneVisibility();
+  rebuildPlantPins();
   flyAnim = {
     t0: performance.now(), dur: 720,
     p0: camera.position.clone(), tStart: controls.target.clone(), f0: camera.fov,
@@ -1403,9 +1941,13 @@ function applyWalkCamera() {
 window.enterWalkMode = () => {
   if (activeMode !== '3d') setMode('3d');
   if (measureActive) setMeasureActive(false);
-  if (!roofVisible) { roofVisible = true; if (roofGroup) roofGroup.visible = true; }
-  if (!surrVisible) { surrVisible = true; if (surrGroup) surrGroup.visible = true; }
+  if (optionsOpen) toggleOptionsPanel(false);
+  closeSpeciesCard();
+  if (!roofVisible) roofVisible = true;
+  if (!surrVisible) surrVisible = true;
+  syncSceneVisibility();
   walkActive = true;
+  rebuildPlantPins();
   flyAnim = null; walkPathAnim = null;
   controls.enabled = false;
   controls.autoRotate = false;
@@ -1487,6 +2029,8 @@ joyEl.addEventListener('pointercancel', endJoy);
 window.addEventListener('keydown', (e) => {
   if (e.key === 'Escape') {
     if (walkActive) exitWalkMode();
+    if (optionsOpen) toggleOptionsPanel(false);
+    closeSpeciesCard();
     closeModal('guide'); closeModal('share');
     if (controlsHidden) toggleControlsHidden(false);
   }
@@ -1507,40 +2051,93 @@ window.addEventListener('keyup', (e) => {
 });
 
 // =========================================================================
-// 6. LOAD MARK'S LEAN SINGLE-DESIGN 3D GLB
+// 6. LOAD MARK'S INTERACTIVE V3 CONFIGURATOR GLB (+ LIVE FOLIAGE SHADER)
 // =========================================================================
 const loaderEl = document.getElementById('loader');
 const loaderFill = document.getElementById('loader-fill');
 const loaderSub = document.getElementById('loader-sub');
 
+function attachFoliageWindShader(mat) {
+  if (!mat || mat.userData._windPatched) return;
+  mat.userData._windPatched = true;
+  mat.side = THREE.DoubleSide;
+  if (mat.alphaMap || mat.transparent) {
+    mat.alphaTest = 0.38;
+    mat.transparent = false;
+  }
+  mat.onBeforeCompile = (shader) => {
+    shader.uniforms.uWindTime = windUniforms.uWindTime;
+    shader.vertexShader = shader.vertexShader
+      .replace('#include <common>', `#include <common>\nuniform float uWindTime;\nvarying vec3 vBotanWorldPos;`)
+      .replace('#include <begin_vertex>', `
+        #include <begin_vertex>
+        vec4 bWPos = modelMatrix * vec4(transformed, 1.0);
+        float hMask = clamp(max(0.0, position.y) * 1.15, 0.0, 1.25);
+        float phase = bWPos.x * 1.65 + bWPos.z * 1.95;
+        float sway = sin(uWindTime * 1.45 + phase) * 0.016 + sin(uWindTime * 2.9 + phase * 1.7) * 0.005;
+        transformed.x += sway * hMask * hMask;
+        transformed.z += sway * 0.65 * hMask * hMask;
+        vBotanWorldPos = (modelMatrix * vec4(transformed, 1.0)).xyz;
+      `);
+    shader.fragmentShader = shader.fragmentShader
+      .replace('#include <common>', `#include <common>\nvarying vec3 vBotanWorldPos;`)
+      .replace('#include <dithering_fragment>', `
+        vec3 bViewDir = normalize(cameraPosition - vBotanWorldPos);
+        vec3 bSunDir = normalize(vec3(0.58, 0.62, 0.52));
+        float bBacklit = pow(clamp(dot(-bViewDir, bSunDir), 0.0, 1.0), 3.0);
+        gl_FragColor.rgb += gl_FragColor.rgb * vec3(0.32, 0.36, 0.14) * bBacklit;
+        #include <dithering_fragment>
+      `);
+  };
+  mat.needsUpdate = true;
+}
+
 new GLTFLoader().load(
-  './marks_pavilion.glb?v=14',
+  './marks_pavilion.glb?v=15',
   (gltf) => {
     const root = gltf.scene;
     scene.add(root);
+    const patchedMats = new Set();
     root.traverse((obj) => {
-      if (obj.name === '00_Clubhouse_Roof') roofGroup = obj;
-      if (obj.name === '00_Garden_Surroundings') surrGroup = obj;
+      if (obj.name === '00_Clubhouse_Roof')            roofStdGroup = obj;
+      if (obj.name === '00_Clubhouse_Roof_RainCanopy') roofRainGroup = obj;
+      if (obj.name === '00_Garden_Surroundings')       surrGroup = obj;
+      if (obj.name === '02_Warmer_A_BrassRails')       warmerGroups.A = obj;
+      if (obj.name === '02_Warmer_B_OakPerforated')    warmerGroups.B = obj;
+      if (obj.name === '02_Warmer_C_RadiatorTop')      warmerGroups.C = obj;
+      if (obj.name === '03_Furniture_Stored')          furnStoredGroup = obj;
+      if (obj.name === '03_Furniture_Outside')         furnOutsideGroup = obj;
+      if (obj.name === '04_Plants_Provence')           plantGroups.provence = obj;
+      if (obj.name === '04_Plants_Riviera')            plantGroups.riviera = obj;
+      if (obj.name === '04_Plants_Kitchen')            plantGroups.kitchen = obj;
       if (obj.name === 'BiFold_Hinge1') { bfH1 = obj; bfQ1.copy(obj.quaternion); }
       if (obj.name === 'BiFold_Hinge2') { bfH2 = obj; bfQ2.copy(obj.quaternion); }
       if (obj.name === 'BiFold_Hinge3') { bfH3 = obj; bfQ3.copy(obj.quaternion); }
 
       if (obj.isMesh) {
-        const m = obj.material;
-        const isGlass = m && (m.transparent || (m.name && (m.name.includes('StreamWater') || m.name.includes('ClearGlass'))));
-        obj.castShadow = !isGlass;
+        const mats = Array.isArray(obj.material) ? obj.material : [obj.material];
+        let hasGlass = false;
+        mats.forEach((m) => {
+          if (!m) return;
+          if (m.transparent || (m.name && (m.name.includes('StreamWater') || m.name.includes('ClearGlass')))) hasGlass = true;
+          if (m.name && !patchedMats.has(m)) {
+            patchedMats.add(m);
+            if (m.name.includes('ClockDialGlow'))      { m.emissive = new THREE.Color(0xf7dfb4); m.emissiveIntensity = 0.84; }
+            else if (m.name.includes('BulbGlow'))      { m.emissive = new THREE.Color(0xffcf6b); m.emissiveIntensity = 2.8; }
+            else if (m.name.includes('WarmLED'))       { m.emissive = new THREE.Color(0xffd280); m.emissiveIntensity = 1.9; }
+            else if (m.name.includes('FridgeLED'))     { m.emissive = new THREE.Color(0xd2ebff); m.emissiveIntensity = 1.8; }
+            else if (m.name.includes('StreamWater'))   { m.color = new THREE.Color(0x2d6e78); m.roughness = 0.06; m.metalness = 0.12; m.transparent = true; m.opacity = 0.78; }
+            else if (m.name.startsWith('BotanWind_'))  { attachFoliageWindShader(m); }
+          }
+        });
+        obj.castShadow = !hasGlass;
         obj.receiveShadow = true;
-        if (m && m.name) {
-          if (m.name.includes('ClockDialGlow')) { m.emissive = new THREE.Color(0xf7dfb4); m.emissiveIntensity = 0.84; }
-          else if (m.name.includes('BulbGlow'))  { m.emissive = new THREE.Color(0xffcf6b); m.emissiveIntensity = 2.8; }
-          else if (m.name.includes('WarmLED'))   { m.emissive = new THREE.Color(0xffd280); m.emissiveIntensity = 1.9; }
-          else if (m.name.includes('FridgeLED')) { m.emissive = new THREE.Color(0xd2ebff); m.emissiveIntensity = 1.8; }
-          else if (m.name.includes('StreamWater')) { m.color = new THREE.Color(0x2d6e78); m.roughness = 0.06; m.metalness = 0.12; m.transparent = true; m.opacity = 0.78; }
-        }
       }
     });
+    syncSceneVisibility();
     applyLightingMode();
     syncRailStates();
+    rebuildPlantPins();
     loaderFill.style.width = '100%';
     setTimeout(() => loaderEl.classList.add('done'), 180);
   },
@@ -1626,23 +2223,33 @@ function svgScaleBar(pxPerM, stepM) {
 }
 
 function buildPlanSvg(planId) {
-  const c = PLAN_COORDS[planId];
+  const isRain = (roofMode === 'rain');
+  const coordKey = (isRain && (planId === 'front' || planId === 'side')) ? ('rain_' + planId) : planId;
+  const c = PLAN_COORDS[coordKey];
   if (!c) return '';
   let out = '';
   if (planId === 'floor') {
-    const pts = c.ROOF.map(p => p.map(v => v.toFixed(1)).join(',')).join(' ');
-    out += `<polygon points="${pts}" fill="none" stroke="#1b4d8f" stroke-width="2.4" stroke-dasharray="10 7"/>`;
+    const poly = isRain ? c.RAIN_ROOF : c.ROOF;
+    const pts = poly.map(p => p.map(v => v.toFixed(1)).join(',')).join(' ');
+    out += `<polygon points="${pts}" fill="${isRain ? 'rgba(20,108,116,0.06)' : 'none'}" stroke="${isRain ? '#146c74' : '#1b4d8f'}" stroke-width="2.5" stroke-dasharray="10 7"/>`;
+    if (isRain) {
+      out += `<circle cx="${c.RAIN_POST[0].toFixed(1)}" cy="${c.RAIN_POST[1].toFixed(1)}" r="7" fill="#182938" stroke="#faf9f5" stroke-width="2.2"/>`;
+      out += svgDimLine(c.P3, [c.P3[0], c.RAIN_ROOF[2][1]], '1840 mm Rain Canopy', -96, '#146c74', '#e8f7f7');
+      out += svgTag([c.RAIN_POST[0] - 115, c.RAIN_POST[1] - 28], '1 Slim Steel Post', '#146c74', '#e8f7f7');
+      out += svgTag([950, 922], 'Dashed: Extended 1840 mm Dry Rain Shelter', '#146c74', '#e8f7f7');
+    } else {
+      out += svgDimLine(c.P3, c.V_fr, '770 mm Overhang', -88, '#1b4d8f', '#eef4fb');
+      out += svgTag([(c.V_fm[0]+c.V_fr[0])/2, c.V_fr[1] + 34], 'Dashed: Cantilevered Roof Edge (0 Posts)', '#1b4d8f', '#eef4fb');
+    }
     out += svgDimLine(c.Dp, c.V_fl, '3295 mm Extended Cedar Left', 68);
     out += svgDimLine(c.P1, c.V_fl, '+800 mm Wing', -48, '#9d5324', '#fdf4eb');
     out += svgDimLine(c.Dp, c.R0, '1996 mm Far-Back Bar', -54);
     out += svgDimLine(c.R0, c.P3, '1690 mm Right Wall', -86);
-    out += svgDimLine(c.P3, c.V_fr, '770 mm Overhang', -88, '#1b4d8f', '#eef4fb');
     out += svgDimLine(c.P2, c.P3, '1800 mm Clock Wall', -34);
     out += svgDimLine(c.P1, c.P2, '1803 mm 3-Bi-Folds', -38);
     out += svgDimLine(c.A, c.B, '3100 mm Black Decking', -34);
     out += svgTag([c.BAR[0], c.BAR[1] - 6], 'Ricard Bar · 8 Glasses · 4 Optics', '#1b4d8f', '#fff9e6');
-    out += svgTag([c.RAD[0] + 92, c.RAD[1]], 'Electric Radiator (No Stove)', '#182938', '#faf9f5');
-    out += svgTag([(c.V_fm[0]+c.V_fr[0])/2, c.V_fr[1] + 34], 'Dashed: Cantilevered Roof Edge (0 Posts)', '#1b4d8f', '#eef4fb');
+    out += svgTag([c.RAD[0] + 92, c.RAD[1]], 'Electric Radiator + Boule Warmer', '#182938', '#faf9f5');
     out += svgScaleBar(c.SCALE_PX, 1);
   } else if (planId === 'site') {
     out += svgDimLine(c.C, c.B, '3850 mm Stone Wall', -82);
@@ -1653,23 +2260,37 @@ function buildPlanSvg(planId) {
     out += svgTag(c.BEDS, '4 Polygonal Raised Beds');
     out += svgTag(c.PATIO, 'Cotswold Flagstone Patio');
     out += svgTag(c.STREAM, 'Garden Stream & Fern Bank', '#185c6b', '#ebf7f9');
-    out += svgTag(c.FLOWER, 'Lavender Border');
-    out += svgTag([895, 115], 'Cantilevered Black EPDM Roof · 4600 × 2350 mm Corner', '#1b4d8f', '#eef4fb');
+    out += svgTag(c.FLOWER, 'Lavender & Herb Border');
+    out += svgTag([895, 115], isRain ? 'Extended 1840 mm Rain Canopy · 1 Front-Right Post' : 'Cantilevered Black EPDM Roof · 4600 × 2350 mm Corner', isRain ? '#146c74' : '#1b4d8f', isRain ? '#e8f7f7' : '#eef4fb');
     out += svgScaleBar(c.SCALE_2M_PX / 2, 2);
-  } else if (planId === 'front') {
+  } else if (planId === 'front' && !isRain) {
     out += svgDimLine(c.DECK_R, c.EAVE_R, '2740 mm Front Eave', 112);
     out += svgDimLine(c.DECK_L, c.EAVE_L, '2580 mm Soffit', -108, '#566876');
     out += svgDimLine(c.CLK_L, c.CLK_R, 'Ø 1320 mm Recessed Clock', 0, '#1b4d8f', '#eef4fb');
     out += svgDimLine(c.DECK_L, c.DECK_R, '3964 mm Overall Cantilevered Span (Zero Posts)', 56);
     out += svgTag([c.WING_L[0] + 62, c.EAVE_L[1] - 34], '+800 mm Cedar Wing Wall', '#9d5324', '#fdf4eb');
     out += svgTag([(c.DOOR_L[0]+c.DOOR_R[0])/2, c.DOOR_TOP[1] - 30], '3-Panel Black Bi-Folds (1620 × 2040 mm)');
-  } else if (planId === 'side') {
+  } else if (planId === 'front' && isRain) {
+    out += svgDimLine(c.DECK_R, c.EAVE_R, '2830 mm Rain Canopy Eave', 118, '#146c74', '#e8f7f7');
+    out += svgDimLine(c.DECK_L, c.EAVE_L, '2685 mm Left Eave', -112, '#566876');
+    out += svgDimLine(c.CLK_L, c.CLK_R, 'Ø 1320 mm Recessed Clock', 0, '#1b4d8f', '#eef4fb');
+    out += svgDimLine(c.DECK_L, c.DECK_R, '4520 mm Extended Rain Canopy Span (1 Slim Corner Post)', 58, '#146c74', '#e8f7f7');
+    out += svgTag([c.POST_MID[0] - 110, c.POST_MID[1] + 95], 'Single 72 mm Steel Corner Post', '#146c74', '#e8f7f7');
+    out += svgTag([760, 120], '6 Soffit Downlights · Edison Festoons · Unfolded Bistro Table', '#182938', '#faf9f5');
+  } else if (planId === 'side' && !isRain) {
     out += svgDimLine(c.BACK_BOT, c.BACK_TOP, '2400 mm Rear Roof', 102);
     out += svgDimLine(c.FRONT_BOT, c.FRONT_TOP, '2740 mm Front Roof', -86);
     out += svgDimLine(c.WALL_FRONT, c.FRONT_TOP, '770 mm Cantilever (0 Posts)', 42, '#1b4d8f', '#eef4fb');
     out += svgTag([(c.BACK_TOP[0]+c.FRONT_TOP[0])/2 + 30, 124], '340 mm Mono-Pitch Black EPDM Fall (Front → Back · 5.1°)', '#1b4d8f', '#eef4fb');
     out += svgTag([1030, 520], 'Vertical Western Red Cedar · Zero Windows', '#9d5324', '#fdf4eb');
     out += svgTag([380, 868], 'Matte-Black Grooved Decking');
+  } else if (planId === 'side' && isRain) {
+    out += svgDimLine(c.BACK_BOT, c.BACK_TOP, '2400 mm Rear Roof', 102);
+    out += svgDimLine(c.FRONT_BOT, c.FRONT_TOP, '2830 mm Front Canopy', -102, '#146c74', '#e8f7f7');
+    out += svgDimLine(c.WALL_FRONT, c.FRONT_TOP, '1840 mm Dry Rain Shelter', 44, '#146c74', '#e8f7f7');
+    out += svgTag([c.POST_MID[0] + 150, c.POST_MID[1] - 42], 'Single Matte-Black Steel Column (72 mm)', '#146c74', '#e8f7f7');
+    out += svgTag([530, 864], 'Dry Standing & Seated Area · Bench + Café Table Sheltered', '#182938', '#faf9f5');
+    out += svgTag([1040, 520], 'Same 5.1° Mono-Pitch Black EPDM Slope', '#9d5324', '#fdf4eb');
   }
   return out;
 }
@@ -1682,7 +2303,7 @@ window.togglePlanDims = () => {
   updatePlanSvgVisibility();
 };
 function updatePlanSvgVisibility() {
-  const item = PLANS_PLATES.find(x => x.id === activePlanId);
+  const item = getPlansPlates().find(x => x.id === activePlanId);
   const show = (activeMode === 'plans' && planDimsVisible && item && item.hasSvg);
   planSvg.classList.toggle('visible', Boolean(show));
   if (show) planSvg.innerHTML = buildPlanSvg(activePlanId);
@@ -1699,7 +2320,8 @@ function selectPlate(id) {
     document.getElementById('sub-caption').textContent = item.title;
   } else if (activeMode === 'plans') {
     activePlanId = id;
-    const item = PLANS_PLATES.find(x => x.id === id) || PLANS_PLATES[0];
+    const plates = getPlansPlates();
+    const item = plates.find(x => x.id === id) || plates[0];
     plateImg.src = item.src;
     plateImg.alt = item.title;
     updatePlanSvgVisibility();
@@ -1841,6 +2463,8 @@ function renderThumbDock(items, activeId, onPick) {
 window.setMode = (mode, subId) => {
   if (walkActive && mode !== '3d') exitWalkMode();
   if (measureActive && mode !== '3d') setMeasureActive(false);
+  if (optionsOpen && mode !== '3d') toggleOptionsPanel(false);
+  if (mode !== '3d') closeSpeciesCard();
   activeMode = mode;
 
   document.querySelectorAll('#modes .pbtn').forEach(b => {
@@ -1864,7 +2488,7 @@ window.setMode = (mode, subId) => {
     selectPlate(id);
   } else if (mode === 'plans') {
     const id = subId || activePlanId;
-    renderThumbDock(PLANS_PLATES, id, selectPlate);
+    renderThumbDock(getPlansPlates(), id, selectPlate);
     selectPlate(id);
   } else if (mode === '360') {
     const id = subId || activePanoId;
@@ -1876,6 +2500,7 @@ window.setMode = (mode, subId) => {
   syncSubBar();
   syncRailStates();
   syncBodyTheme();
+  rebuildPlantPins();
 };
 
 window.zoomStep = (dir) => {
@@ -1905,7 +2530,18 @@ window.resetCurrentView = () => {
   }
 };
 
-controls.addEventListener('start', () => { flyAnim = null; });
+controls.addEventListener('start', () => {
+  flyAnim = null;
+  if (optionsOpen && window.innerWidth <= 768) toggleOptionsPanel(false);
+});
+document.addEventListener('pointerdown', (e) => {
+  if (!optionsOpen) return;
+  const panel = document.getElementById('options-panel');
+  const btn = document.getElementById('btn-options');
+  if (panel && !panel.contains(e.target) && btn && !btn.contains(e.target)) {
+    toggleOptionsPanel(false);
+  }
+});
 
 window.addEventListener('resize', () => {
   camera.aspect = window.innerWidth / window.innerHeight;
@@ -1925,7 +2561,8 @@ function animate(now) {
   const dt = Math.min(0.05, (now - lastT) / 1000);
   lastT = now;
 
-  // Smooth 3-panel concertina bi-fold quaternion slerp (0 gimbal flip!)
+  // Advance shared foliage breeze shader clock + smooth 3-panel bi-fold slerp
+  windUniforms.uWindTime.value = now * 0.001;
   const k = Math.min(1, dt * 6.0);
   bfAnim.cur += (bfAnim.tgt - bfAnim.cur) * k;
   if (bfH1) bfH1.quaternion.slerpQuaternions(qClosed, bfQ1, bfAnim.cur);
@@ -1979,6 +2616,7 @@ function animate(now) {
 
     renderer.render(scene, camera);
     if (measureActive) renderMeasureOverlay();
+    if (speciesPinsVisible) updatePlantPins();
   } else if (activeMode === '360' && gl && pReady) {
     if (autoRotate && !pDrag) pYaw += dt * 0.14;
     gl.uniform1f(pUYaw, pYaw);
@@ -1989,9 +2627,13 @@ function animate(now) {
   }
 }
 
-// URL Deep-Link Support (?mode=plans&sheet=floor or ?mode=360&room=bar or ?light=day)
+// URL Deep-Link Support (?mode=plans&sheet=floor&roof=rain&warmer=B&table=outside&plants=riviera&light=day)
 const qs = new URLSearchParams(location.search);
 if (qs.get('light') === 'day') { isDusk = false; applyLightingMode(); }
+if (qs.get('roof') === 'rain') setRoofMode('rain');
+if (['A', 'B', 'C'].includes(qs.get('warmer'))) setWarmer(qs.get('warmer'));
+if (qs.get('table') === 'outside') setTableState('outside');
+if (['provence', 'riviera', 'kitchen'].includes(qs.get('plants'))) setPlanting(qs.get('plants'));
 const initMode = qs.get('mode');
 if (initMode && ['3d', 'views', '360', 'plans'].includes(initMode)) {
   setMode(initMode, qs.get('sheet') || qs.get('room') || undefined);
