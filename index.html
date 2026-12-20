@@ -84,7 +84,8 @@
   #plate-frame {
     position: relative;
     max-width: min(86vw, 1180px);
-    max-height: calc(100vh - 240px);
+    max-height: calc(100vh - 252px);
+    margin-bottom: 16px;
     aspect-ratio: 16 / 10;
     border-radius: 6px;
     overflow: hidden;
@@ -184,7 +185,11 @@
     font-size: 13px; font-weight: 600; color: var(--ink);
     padding: 7px 16px; letter-spacing: -.005em;
   }
-  #btn-fullscreen-mob { display: none; }
+  #btn-fullscreen-mob {
+    display: none;
+    background: var(--surface);
+    border: 1px solid var(--border);
+  }
 
   /* Compass Rose (top-right under modes) */
   #compass {
@@ -255,31 +260,31 @@
 
   /* Thumbnail strip dock (Views / 360° / Plans) */
   #dock-thumbs {
-    display: none; align-items: center; gap: 8px;
+    display: none; align-items: center; gap: 6px;
     background: var(--dock-dark);
     backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
     border: 1px solid rgba(255, 255, 255, 0.14);
-    border-radius: 18px; padding: 8px 10px;
+    border-radius: 16px; padding: 6px 8px;
     box-shadow: 0 14px 36px rgba(10, 18, 28, 0.28);
     overflow-x: auto; scrollbar-width: none;
-    max-width: min(860px, calc(100vw - 28px));
+    max-width: min(720px, calc(100vw - 28px));
   }
   #dock-thumbs::-webkit-scrollbar { display: none; }
   .thumb-btn {
-    flex-shrink: 0; width: 102px; padding: 4px 4px 6px;
-    border-radius: 11px; border: 1.5px solid transparent;
+    flex-shrink: 0; width: 84px; padding: 4px 4px 5px;
+    border-radius: 10px; border: 1.5px solid transparent;
     background: transparent; color: rgba(235, 242, 248, 0.84);
     cursor: pointer; text-align: center;
-    display: flex; flex-direction: column; align-items: center; gap: 5px;
+    display: flex; flex-direction: column; align-items: center; gap: 4px;
     transition: background .15s, border-color .15s, color .15s;
   }
   .thumb-btn:hover { background: rgba(255, 255, 255, 0.08); color: #fff; }
   .thumb-btn.on { background: #f6f5f0; color: #162836; border-color: #f6f5f0; font-weight: 600; }
   .thumb-btn img {
-    width: 94px; height: 54px; border-radius: 7px; object-fit: cover;
+    width: 76px; height: 44px; border-radius: 6px; object-fit: cover;
     display: block; background: #162230;
   }
-  .thumb-btn span { font-size: 11px; line-height: 1.15; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 94px; }
+  .thumb-btn span { font-size: 10.5px; line-height: 1.15; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 76px; }
 
   /* FOOTER (bottom-left Guide/Share/AR + bottom-right subtle note) */
   #hud-footer {
@@ -488,6 +493,9 @@
       flex-direction: row; padding: 4px 6px; gap: 2px;
       max-width: calc(100vw - 20px);
     }
+    body:not(.mode-3d) #control-rail {
+      bottom: calc(max(10px, env(safe-area-inset-bottom)) + 136px);
+    }
     .rbtn { width: 36px; height: 36px; }
 
     /* Bottom primary dock -> Full-width icon-over-label 6-button bar */
@@ -514,7 +522,8 @@
     }
     .footer-tools .lbl { display: none; }
     .footer-tools .pbtn { padding: 7px 10px; }
-    .footer-note { padding: 7px 12px; font-size: 10.8px; }
+    .footer-note { padding: 7px 12px; font-size: 10.8px; white-space: nowrap; }
+    .note-long { display: none; }
 
     #plate-frame {
       max-width: 96vw;
@@ -756,7 +765,7 @@
       <span class="lbl">1:1 AR</span>
     </a>
   </div>
-  <div class="glass footer-note">Exact-scale build plan · Subject to site check</div>
+  <div class="glass footer-note">Exact-scale build plan<span class="note-long"> · Subject to site check</span></div>
 </footer>
 
 <!-- FIRST-PERSON WALK MODE HUD -->
@@ -952,6 +961,7 @@ function showToast(msg) {
 function syncBodyTheme() {
   const isPaper = (activeMode === 'views' || activeMode === 'plans');
   const useLightHud = isPaper || (activeMode === '3d' && !isDusk);
+  document.body.classList.toggle('mode-3d', activeMode === '3d');
   document.body.classList.toggle('mode-paper', isPaper);
   document.body.classList.toggle('mode-plans', activeMode === 'plans');
   document.body.classList.toggle('light-hud', useLightHud);
@@ -1205,7 +1215,7 @@ function getPreset(name) {
     return { pos: [4.55 + Math.sin(a) * r, h, 3.55 + Math.cos(a) * r], tgt: [4.55, 0.20, 3.55], fov: 38, roof: false };
   }
   const map = {
-    pavilion: { pos: port ? [3.95, 1.90, 9.15]  : [3.65, 1.72, 7.95], tgt: [4.55, 1.38, 3.55], fov: port ? 54 : 46, roof: true },
+    pavilion: { pos: port ? [3.65, 2.02, 11.45] : [3.45, 1.88, 9.05], tgt: [4.55, 1.34, 3.55], fov: port ? 50 : 46, roof: true },
     garden:   { pos: port ? [-0.25, 6.20, 16.5] : [0.35, 5.45, 15.8], tgt: [4.55, 0.85, 6.00], fov: port ? 56 : 48, roof: true },
     inside:   { pos: port ? [3.84, 1.44, 3.44]  : [3.82, 1.44, 3.34], tgt: [5.52, 1.28, 1.86], fov: port ? 74 : 62, roof: true },
     roofoff:  { pos: [4.25, 5.15, 6.18], tgt: [4.72, 0.92, 2.75], fov: port ? 56 : 48, roof: false },
@@ -1647,17 +1657,17 @@ function buildPlanSvg(planId) {
     out += svgTag([895, 115], 'Cantilevered Black EPDM Roof · 4600 × 2350 mm Corner', '#1b4d8f', '#eef4fb');
     out += svgScaleBar(c.SCALE_2M_PX / 2, 2);
   } else if (planId === 'front') {
-    out += svgDimLine(c.DECK_R, c.EAVE_R, '2740 mm Front Eave', -78);
-    out += svgDimLine(c.DECK_TOP_R, c.SOFFIT_R, '2580 mm Soffit', -184, '#566876');
+    out += svgDimLine(c.DECK_R, c.EAVE_R, '2740 mm Front Eave', 112);
+    out += svgDimLine(c.DECK_L, c.EAVE_L, '2580 mm Soffit', -108, '#566876');
     out += svgDimLine(c.CLK_L, c.CLK_R, 'Ø 1320 mm Recessed Clock', 0, '#1b4d8f', '#eef4fb');
     out += svgDimLine(c.DECK_L, c.DECK_R, '3964 mm Overall Cantilevered Span (Zero Posts)', 56);
     out += svgTag([c.WING_L[0] + 62, c.EAVE_L[1] - 34], '+800 mm Cedar Wing Wall', '#9d5324', '#fdf4eb');
     out += svgTag([(c.DOOR_L[0]+c.DOOR_R[0])/2, c.DOOR_TOP[1] - 30], '3-Panel Black Bi-Folds (1620 × 2040 mm)');
   } else if (planId === 'side') {
-    out += svgDimLine(c.BACK_BOT, c.BACK_TOP, '2400 mm Rear Roof', -88);
-    out += svgDimLine(c.FRONT_BOT, c.FRONT_TOP, '2740 mm Front Roof', 92);
-    out += svgDimLine(c.WALL_FRONT, c.FRONT_TOP, '770 mm Cantilever (0 Posts)', -52, '#1b4d8f', '#eef4fb');
-    out += svgTag([(c.BACK_TOP[0]+c.FRONT_TOP[0])/2, 134], '340 mm Mono-Pitch Black EPDM Fall (Front → Back · 5.1°)', '#1b4d8f', '#eef4fb');
+    out += svgDimLine(c.BACK_BOT, c.BACK_TOP, '2400 mm Rear Roof', 102);
+    out += svgDimLine(c.FRONT_BOT, c.FRONT_TOP, '2740 mm Front Roof', -86);
+    out += svgDimLine(c.WALL_FRONT, c.FRONT_TOP, '770 mm Cantilever (0 Posts)', 42, '#1b4d8f', '#eef4fb');
+    out += svgTag([(c.BACK_TOP[0]+c.FRONT_TOP[0])/2 + 30, 124], '340 mm Mono-Pitch Black EPDM Fall (Front → Back · 5.1°)', '#1b4d8f', '#eef4fb');
     out += svgTag([1030, 520], 'Vertical Western Red Cedar · Zero Windows', '#9d5324', '#fdf4eb');
     out += svgTag([380, 868], 'Matte-Black Grooved Decking');
   }
