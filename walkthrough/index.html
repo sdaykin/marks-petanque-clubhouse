@@ -259,7 +259,7 @@
 <div id="loader">
   <div class="loader-title">Loading Mark's Cedar &amp; Black Pavilion…</div>
   <div class="bar-wrap"><div class="bar-fill" id="bar"></div></div>
-  <div class="loader-sub" id="loader-sub">Preparing cantilevered EPDM roof, 3-panel bi-folds, recessed clock &amp; 5 interiors</div>
+  <div class="loader-sub" id="loader-sub">Preparing uniform cantilevered roof, cedar wing wall, 3-panel bi-folds, Ricard optics bar &amp; electric radiator</div>
 </div>
 
 <div id="stage"></div>
@@ -283,10 +283,10 @@
   </div>
 </div>
 
-<div class="hint-chip" id="hint">1 finger: orbit · Tap Bi-Folds to open/close · Switch 5 black-floor interiors below</div>
+<div class="hint-chip" id="hint">1 finger: orbit · Tap Bi-Folds to open/close · Far-back Ricard optics bar &amp; electric radiator inside</div>
 
 <div id="smart-bar">
-  <button class="smart-btn" id="btn-smart" onclick="cycleSmartMode()">⚙ Yacht Bar &amp; Cooler ↻</button>
+  <button class="smart-btn" id="btn-smart" onclick="cycleSmartMode()">🍽️ Lagun: Dining ↻</button>
 </div>
 
 <div class="walk-wrap">
@@ -308,7 +308,7 @@
       <button class="picker-trigger" onclick="openConceptSheet()" aria-label="Choose from all 5 interiors">
         <span class="picker-main">
           <span class="picker-count" id="picker-count">1 / 5</span>
-          <span class="picker-name" id="picker-name">★ La Maison Ricard</span>
+          <span class="picker-name" id="picker-name">★ Ricard Optics Bar</span>
         </span>
         <span class="picker-all">All 5 ▴</span>
       </button>
@@ -317,11 +317,11 @@
     <div class="dock-dots" id="dock-dots"></div>
   </div>
   <div class="desktop-strip" id="concept-strip">
-    <button class="concept-btn on" id="c-01" onclick="setInterior('01_Ricard_Yacht', this)">1. ★ Ricard Yacht</button>
-    <button class="concept-btn" id="c-02" onclick="setInterior('02_Lagun_Lounge', this)">2. ★ Lagun L-Lounge</button>
-    <button class="concept-btn" id="c-03" onclick="setInterior('03_Atelier_Bar', this)">3. Atelier Zinc Bar</button>
+    <button class="concept-btn on" id="c-01" onclick="setInterior('01_Ricard_Optics_Bar', this)">1. ★ Ricard Optics Bar</button>
+    <button class="concept-btn" id="c-02" onclick="setInterior('02_Ricard_Lagun_Bar', this)">2. ★ Ricard Lagun Bar</button>
+    <button class="concept-btn" id="c-03" onclick="setInterior('03_Ricard_Zinc_Bar', this)">3. Ricard Zinc Bar</button>
     <button class="concept-btn" id="c-04" onclick="setInterior('04_Club_Boulistes', this)">4. Club Boulistes</button>
-    <button class="concept-btn" id="c-05" onclick="setInterior('05_Atelier_Hiver', this)">5. Atelier d'Hiver</button>
+    <button class="concept-btn" id="c-05" onclick="setInterior('05_Riviera_Lounge', this)">5. Riviera Lounge</button>
     <button class="concept-btn" onclick="openConceptSheet()" style="border-color:var(--gold);color:#ffe07a;">Gallery ⊞</button>
   </div>
 </div>
@@ -331,8 +331,8 @@
   <div class="sheet-grab"></div>
   <div class="sheet-head">
     <div>
-      <strong>Mark's Pavilion — 5 Updated Interiors</strong>
-      <span>All built on the 4K matte-black oak floor inside the extended windowless cedar shell</span>
+      <strong>Mark's Pavilion — 5 Interiors (Far-Back Ricard Bar &amp; Electric Radiator)</strong>
+      <span>Zero wood burners · hanging glasses &amp; inverted Ricard optics on the far back wall · black oak floor</span>
     </div>
     <button class="sheet-close" onclick="closeConceptSheet()" aria-label="Close">✕</button>
   </div>
@@ -361,11 +361,11 @@ function showToast(msg) {
 }
 
 const CONCEPTS = [
-  { id: '01', key: '01_Ricard_Yacht',   name: '★ La Maison Ricard',    tag: 'Black Oak Floor · Wall Bar · Hobbit Stove',  thumb: '../images/final_plan/final_01_ricard_yacht_interior.jpg?v=12' },
-  { id: '02', key: '02_Lagun_Lounge',   name: '★ Le Salon Lagun',      tag: 'Black Oak Floor · 5-Seat L · Lagun 360°',    thumb: '../images/final_plan/final_02_lagun_lounge_interior.jpg?v=12' },
-  { id: '03', key: '03_Atelier_Bar',    name: 'L\'Atelier Zinc Bar',   tag: 'Black Oak Floor · Parisian Zinc · Stools',   thumb: '../images/final_plan/final_03_atelier_bar_interior.jpg?v=12' },
-  { id: '04', key: '04_Club_Boulistes', name: 'Le Club des Boulistes', tag: 'Black Oak Floor · Heritage Green · Leather', thumb: '../images/final_plan/final_04_club_boulistes_interior.jpg?v=12' },
-  { id: '05', key: '05_Atelier_Hiver',  name: 'L\'Atelier d\'Hiver',   tag: 'Black Oak Floor · Stone Wine Cellar · Fire', thumb: '../images/final_plan/final_05_atelier_hiver_interior.jpg?v=12' },
+  { id: '01', key: '01_Ricard_Optics_Bar', name: '★ Ricard Optics Bar',   tag: 'Blue & Yellow · Far-Back Bar · Electric Rad', thumb: '../images/final_plan/final_01_ricard_optics_bar_interior.jpg?v=13' },
+  { id: '02', key: '02_Ricard_Lagun_Bar',  name: '★ Ricard Lagun Bar',    tag: 'Blue & Yellow · Lagun 360° · Optics Bar',     thumb: '../images/final_plan/final_02_ricard_lagun_bar_interior.jpg?v=13' },
+  { id: '03', key: '03_Ricard_Zinc_Bar',   name: 'Ricard Zinc Bar',       tag: 'Parisian Zinc · Stools · Optics & Glasses',   thumb: '../images/final_plan/final_03_ricard_zinc_bar_interior.jpg?v=13' },
+  { id: '04', key: '04_Club_Boulistes',    name: 'Le Club des Boulistes', tag: 'Racing Green · Optics Bar · Electric Rad',    thumb: '../images/final_plan/final_04_club_boulistes_interior.jpg?v=13' },
+  { id: '05', key: '05_Riviera_Lounge',    name: 'La Cabane Riviera',     tag: 'Lime & Blue · Optics Bar · Electric Rad',     thumb: '../images/final_plan/final_05_riviera_lounge_interior.jpg?v=13' },
 ];
 const CONCEPT_BY_KEY = Object.fromEntries(CONCEPTS.map((c, i) => [c.key, { ...c, idx: i }]));
 
@@ -457,9 +457,10 @@ scene.add(clockGlow);
 const festoonLight = new THREE.PointLight(0xffbe5e, 0.5, 11.0, 1.5);
 festoonLight.position.set(4.60, 2.60, 5.20);
 scene.add(festoonLight);
-const stoveLight = new THREE.PointLight(0xff6b24, 3.0, 4.5, 1.6);
-stoveLight.position.set(5.76, 0.78, 2.62);
-scene.add(stoveLight);
+// Warm downward bar accent lighting the hanging glasses & chrome Ricard optics on the far back wall (NO wood burner!)
+const barOpticLight = new THREE.PointLight(0xffe1a8, 2.4, 4.2, 1.4);
+barOpticLight.position.set(5.42, 2.02, 1.88);
+scene.add(barOpticLight);
 
 function applyLightingMode() {
   if (isDusk) {
@@ -469,7 +470,7 @@ function applyLightingMode() {
     scene.environmentIntensity = 0.36;
     hemi.color.setHex(0x526b9c); hemi.groundColor.setHex(0x28211b); hemi.intensity = 0.44;
     sun.intensity = 0.24; sun.color.setHex(0x9fb8e8);
-    hutLight.intensity = 5.2; clockGlow.intensity = 4.2; festoonLight.intensity = 4.2;
+    hutLight.intensity = 5.2; clockGlow.intensity = 4.2; festoonLight.intensity = 4.2; barOpticLight.intensity = 3.2;
     renderer.toneMappingExposure = 1.15;
   } else {
     if (daySkyTex) { scene.background = daySkyTex; scene.backgroundBlurriness = 0.03; scene.backgroundIntensity = 0.92; scene.environment = dayEnvTex; }
@@ -478,7 +479,7 @@ function applyLightingMode() {
     scene.environmentIntensity = 0.78;
     hemi.color.setHex(0xf2f7ff); hemi.groundColor.setHex(0x7b6b52); hemi.intensity = 0.88;
     sun.intensity = 2.35; sun.color.setHex(0xfff1d6);
-    hutLight.intensity = 3.0; clockGlow.intensity = 1.5; festoonLight.intensity = 0.5;
+    hutLight.intensity = 3.0; clockGlow.intensity = 1.5; festoonLight.intensity = 0.5; barOpticLight.intensity = 2.4;
     renderer.toneMappingExposure = 1.08;
   }
   const btn = document.getElementById('btn-dusk');
@@ -492,10 +493,10 @@ function getView(name) {
   const port = isPortraitPhone();
   const base = {
     aerial:    { pos: port ? [-0.35, 6.20, 16.5] : [0.40, 5.50, 15.8], tgt: port ? [4.20, 0.85, 5.80] : [4.65, 0.90, 6.20], fov: port ? 56 : 48, roof: true },
-    front:     { pos: port ? [4.15, 1.56, 8.85]  : [3.95, 1.52, 7.65], tgt: [4.60, 1.44, 3.68], fov: port ? 56 : 48, roof: true },
-    inside:    { pos: port ? [3.62, 1.44, 3.92]  : [3.60, 1.44, 3.80], tgt: [5.05, 1.24, 2.24], fov: port ? 74 : 62, roof: true },
-    slope:     { pos: port ? [1.00, 2.65, 8.85]  : [1.30, 2.45, 7.95], tgt: [4.65, 1.72, 3.20], fov: port ? 56 : 48, roof: true },
-    dollhouse: { pos: [4.35, 5.10, 6.05], tgt: [4.65, 0.92, 2.75], fov: port ? 56 : 48, roof: false },
+    front:     { pos: port ? [4.05, 1.54, 8.75]  : [3.75, 1.50, 7.65], tgt: [4.55, 1.46, 3.55], fov: port ? 56 : 48, roof: true },
+    inside:    { pos: port ? [3.84, 1.44, 3.44]  : [3.82, 1.44, 3.34], tgt: [5.52, 1.28, 1.86], fov: port ? 74 : 62, roof: true },
+    slope:     { pos: port ? [1.00, 2.65, 8.85]  : [1.30, 2.35, 7.85], tgt: [4.50, 1.65, 3.20], fov: port ? 56 : 48, roof: true },
+    dollhouse: { pos: [4.35, 5.10, 6.05], tgt: [4.70, 0.96, 2.65], fov: port ? 56 : 48, roof: false },
   };
   return base[name] || base.front;
 }
@@ -511,7 +512,7 @@ window.toggleWalkPad = () => {
 };
 
 let roofGroup = null, roofVisible = true, dimsVisible = false;
-let activeInterior = '01_Ricard_Yacht';
+let activeInterior = '01_Ricard_Optics_Bar';
 const iterGroups = {};
 
 // Live 3-Panel Black Concertina Bi-Fold Door Animation (quaternion slerp -> exact 3-leaf closed flush, zero Euler flip!)
@@ -538,42 +539,27 @@ window.toggleBiFold = () => {
   showToast(biFoldOpen ? '3-Panel Black Bi-Folds Folded Open onto Black Decking' : '3-Panel Black Bi-Folds Closed Flush (Weathertight)');
 };
 
-// Smart furniture animations for Concept 1 (Yacht Bar & Cooler) & Concept 2 (Lagun 360° Table)
-let f01CoolerLid = null, f01BarFlap = null;
-const f01FlapProps = [];
-let smart01Idx = 0;
-const SMART01_MODES = [
-  { label: '⚙ Yacht Bar & Cooler ↻', toast: 'Bar Open · Lift-Top Cooler & Wall Bar Open (+100 mm Clear)', coolerX: 0.78, flapX: 0.0 },
-  { label: '✨ Fold Bar & Cooler ↻',  toast: 'Compact Mode · Wall Bar & Corner Cooler Closed Flush',       coolerX: 0.0,  flapX: 1.52 },
-];
-const anim01 = { curCooler: 0.78, tgtCooler: 0.78, curFlap: 0.0, tgtFlap: 0.0 };
-
-let f02CoolerLid = null, f02LagArm = null, f02LagTop = null;
+// Smart furniture animation for Concept 2 (Bolted Lagun 360° Table in Ricard Lagun Bar)
+let f02LagArm = null, f02LagTop = null;
 let smart02Idx = 0;
 const SMART02_MODES = [
-  { label: '🍽️ Lagun: L-Dining ↻',   toast: 'Lagun L-Dining · Bolted 360° Table Centered in L-Lounge', armY: 0.26,  topY: -0.26, coolerX: 0.88 },
-  { label: '🥂 Lagun: Bi-Fold Bar ↻', toast: 'Lagun Bi-Fold Bar · Swiveled Toward Open Black Bi-Folds', armY: 0.88,  topY: -0.42, coolerX: 0.88 },
-  { label: '✨ Stow Lagun Flush ↻',   toast: 'Stowed Flush · Clear Open Matte-Black Oak Floor',         armY: -1.45, topY: 1.45,  coolerX: 0.0 },
+  { label: '🍽️ Lagun: Dining ↻',     toast: 'Lagun Dining · Bolted 360° Oak Table Ready by Left Banquette', armY: -0.18, topY: 0.18 },
+  { label: '🥂 Lagun: Bi-Fold Bar ↻', toast: 'Lagun Bi-Fold Bar · Swiveled Toward Open Black Bi-Folds',     armY:  0.62, topY: -0.42 },
+  { label: '✨ Stow Lagun Flush ↻',   toast: 'Stowed Flush · Clear Open Matte-Black Oak Floor to Ricard Bar', armY: -1.42, topY:  1.42 },
 ];
-const anim02 = { curArm: 0.26, tgtArm: 0.26, curTop: -0.26, tgtTop: -0.26, curCooler: 0.88, tgtCooler: 0.88 };
+const anim02 = { curArm: -0.18, tgtArm: -0.18, curTop: 0.18, tgtTop: 0.18 };
 
 function syncSmartButtonLabel() {
   const b = document.getElementById('btn-smart');
   if (!b) return;
-  if (activeInterior === '01_Ricard_Yacht') b.textContent = SMART01_MODES[smart01Idx].label;
-  else if (activeInterior === '02_Lagun_Lounge') b.textContent = SMART02_MODES[smart02Idx].label;
+  if (activeInterior === '02_Ricard_Lagun_Bar') b.textContent = SMART02_MODES[smart02Idx].label;
 }
 window.cycleSmartMode = () => {
   dismissHint();
-  if (activeInterior === '01_Ricard_Yacht') {
-    smart01Idx = (smart01Idx + 1) % SMART01_MODES.length;
-    const m = SMART01_MODES[smart01Idx];
-    anim01.tgtCooler = m.coolerX; anim01.tgtFlap = m.flapX;
-    syncSmartButtonLabel(); showToast(m.toast);
-  } else if (activeInterior === '02_Lagun_Lounge') {
+  if (activeInterior === '02_Ricard_Lagun_Bar') {
     smart02Idx = (smart02Idx + 1) % SMART02_MODES.length;
     const m = SMART02_MODES[smart02Idx];
-    anim02.tgtArm = m.armY; anim02.tgtTop = m.topY; anim02.tgtCooler = m.coolerX;
+    anim02.tgtArm = m.armY; anim02.tgtTop = m.topY;
     syncSmartButtonLabel(); showToast(m.toast);
   }
 };
@@ -613,14 +599,16 @@ addDimSpan([1.745, 4.354], [3.903, 4.782], 0.28, '2200 mm', 0xf2b705, 'rgba(18,2
 addDimSpan([3.903, 4.782], [3.600, 6.200], 0.28, '1450 mm', 0xf2b705, 'rgba(18,28,46,0.92)', '#ffd24a');
 
 // Amended Pavilion walls (sky blue-white)
-addDimSpan([4.835, 1.064], [2.630, 3.513], 2.55, '3295 mm Ext. Left', 0xffffff, 'rgba(20,52,110,0.94)', '#ffffff');
-addDimSpan([2.630, 3.513], [4.637, 3.961], 2.68, '2056 mm 3-Bi-Fold', 0xffffff, 'rgba(20,52,110,0.94)', '#ffffff');
-addDimSpan([4.637, 3.961], [6.437, 3.961], 2.68, '1800 mm Clock Wall', 0xffffff, 'rgba(20,52,110,0.94)', '#ffffff');
+addDimSpan([4.835, 1.064], [2.630, 3.513], 2.55, '3295 mm Cedar Left', 0xffffff, 'rgba(20,52,110,0.94)', '#ffffff');
+addDimSpan([3.166, 2.918], [2.630, 3.513], 1.48, '+800 mm Cedar Wing', 0xffd24a, 'rgba(130,72,14,0.94)', '#ffe699');
+addDimSpan([3.166, 2.918], [4.637, 3.961], 2.66, '1803 mm 3-Bi-Fold', 0xffffff, 'rgba(20,52,110,0.94)', '#ffffff');
+addDimSpan([4.637, 3.961], [6.437, 3.961], 2.66, '1800 mm Clock Wall', 0xffffff, 'rgba(20,52,110,0.94)', '#ffffff');
 addDimSpan([6.437, 2.271], [6.437, 3.961], 2.58, '1690 mm', 0xffffff, 'rgba(20,52,110,0.94)', '#ffffff');
 
-// Cantilevered sloping black EPDM roof (teal — ZERO posts!)
-addDimSpan([6.437, 3.961], [6.437, 4.731], 3.02, '770 mm Cantilever', 0x5be3d0, 'rgba(12,68,66,0.94)', '#a8fff2');
-addDimSpan([6.437, 4.731], [4.467, 4.731], 3.02, 'EPDM +2.74m -> 2.40m', 0x5be3d0, 'rgba(12,68,66,0.94)', '#a8fff2');
+// Uniform Cantilevered sloping black EPDM roof over BOTH doors & clock (teal — ZERO posts!)
+addDimSpan([6.437, 3.961], [6.437, 4.731], 3.02, '770 mm Clock Overhang', 0x5be3d0, 'rgba(12,68,66,0.94)', '#a8fff2');
+addDimSpan([4.637, 3.961], [4.467, 4.731], 3.02, '770 mm Door Overhang', 0x5be3d0, 'rgba(12,68,66,0.94)', '#a8fff2');
+addDimSpan([6.437, 4.731], [4.467, 4.731], 3.16, 'EPDM +2.74m -> 2.40m', 0x5be3d0, 'rgba(12,68,66,0.94)', '#a8fff2');
 
 // Front-Right Recessed Clock badge
 const clkBadge = makeDimBadge('Ø 1320 mm Recessed Clock', 'rgba(176,72,32,0.94)', '#fff5e0');
@@ -675,9 +663,7 @@ window.setInterior = (key, btn, silent = false) => {
   document.getElementById('sc-' + meta.id)?.classList.add('on');
 
   Object.entries(iterGroups).forEach(([k, grp]) => { grp.visible = (k === key); });
-  const hasStove = (key !== '03_Atelier_Bar');
-  stoveLight.intensity = hasStove ? 3.2 : 0.0;
-  const isSmart = (key === '01_Ricard_Yacht' || key === '02_Lagun_Lounge');
+  const isSmart = (key === '02_Ricard_Lagun_Bar');
   const sb = document.getElementById('smart-bar');
   if (sb) sb.classList.toggle('show', isSmart);
   if (isSmart) { syncSmartButtonLabel(); dismissHint(); }
@@ -710,7 +696,7 @@ window.addEventListener('keyup', (e) => {
 
 const gltfLoader = new GLTFLoader();
 gltfLoader.load(
-  './marks_final_plan.glb?v=12',
+  './marks_final_plan.glb?v=13',
   (gltf) => {
     const root = gltf.scene;
     scene.add(root);
@@ -721,10 +707,6 @@ gltfLoader.load(
       if (obj.name === 'BiFold_Hinge1') { bfH1 = obj; bfQ1.copy(obj.quaternion); }
       if (obj.name === 'BiFold_Hinge2') { bfH2 = obj; bfQ2.copy(obj.quaternion); }
       if (obj.name === 'BiFold_Hinge3') { bfH3 = obj; bfQ3.copy(obj.quaternion); }
-      if (obj.name === 'F01_CoolerLidPivot') f01CoolerLid = obj;
-      if (obj.name === 'F01_BarFlapPivot')   f01BarFlap = obj;
-      if (/^F01_BarFlapG/.test(obj.name))    f01FlapProps.push(obj);
-      if (obj.name === 'F02_CoolerLidPivot') f02CoolerLid = obj;
       if (obj.name === 'F02_LagunArmPivot')  f02LagArm = obj;
       if (obj.name === 'F02_LagunTopPivot')  f02LagTop = obj;
 
@@ -735,19 +717,18 @@ gltfLoader.load(
         obj.receiveShadow = true;
         if (m && m.name) {
           if (m.name.includes('ClockDialGlow')) { m.emissive = new THREE.Color(0xf7dfb4); m.emissiveIntensity = 0.78; }
-          else if (m.name.includes('BulbGlow')) { m.emissive = new THREE.Color(0xffcf6b); m.emissiveIntensity = 2.8; }
-          else if (m.name.includes('WarmLED'))  { m.emissive = new THREE.Color(0xffd280); m.emissiveIntensity = 1.9; }
-          else if (m.name.includes('FireFlameGlow')) { m.emissive = new THREE.Color(0xff7e18); m.emissiveIntensity = 3.8; }
-          else if (m.name.includes('FireEmber'))     { m.emissive = new THREE.Color(0xff3e08); m.emissiveIntensity = 3.2; }
+          else if (m.name.includes('BulbGlow'))  { m.emissive = new THREE.Color(0xffcf6b); m.emissiveIntensity = 2.8; }
+          else if (m.name.includes('WarmLED'))   { m.emissive = new THREE.Color(0xffd280); m.emissiveIntensity = 1.9; }
+          else if (m.name.includes('FridgeLED')) { m.emissive = new THREE.Color(0xd2ebff); m.emissiveIntensity = 1.8; }
           else if (m.name.includes('StreamWater')) { m.color = new THREE.Color(0x2d6e78); m.roughness = 0.06; m.metalness = 0.12; m.transparent = true; m.opacity = 0.78; }
         }
       }
     });
 
     const qs = new URLSearchParams(location.search);
-    const mapC = { '01': '01_Ricard_Yacht', '02': '02_Lagun_Lounge', '03': '03_Atelier_Bar', '04': '04_Club_Boulistes', '05': '05_Atelier_Hiver' };
+    const mapC = { '01': '01_Ricard_Optics_Bar', '02': '02_Ricard_Lagun_Bar', '03': '03_Ricard_Zinc_Bar', '04': '04_Club_Boulistes', '05': '05_Riviera_Lounge' };
     const initC = qs.get('concept');
-    window.setInterior((initC && mapC[initC]) ? mapC[initC] : '01_Ricard_Yacht', document.getElementById('c-' + ((initC && mapC[initC]) ? initC : '01')), true);
+    window.setInterior((initC && mapC[initC]) ? mapC[initC] : '01_Ricard_Optics_Bar', document.getElementById('c-' + ((initC && mapC[initC]) ? initC : '01')), true);
 
     const initV = qs.get('view') || 'front';
     const v = getView(initV);
@@ -790,10 +771,6 @@ function animate(now) {
   const dt = Math.min(0.05, (now - lastT) / 1000);
   lastT = now;
 
-  if (activeInterior !== '03_Atelier_Bar') {
-    stoveLight.intensity = 2.9 + Math.sin(now * 0.009) * 0.35 + Math.sin(now * 0.023) * 0.20;
-  }
-
   const k = Math.min(1, dt * 6.0);
   // Smooth 3-panel concertina bi-fold door animation (quaternion slerp spans all 3 leaves cleanly edge-to-edge!)
   bfAnim.cur += (bfAnim.tgt - bfAnim.cur) * k;
@@ -801,21 +778,11 @@ function animate(now) {
   if (bfH2) bfH2.quaternion.slerpQuaternions(qClosed, bfQ2, bfAnim.cur);
   if (bfH3) bfH3.quaternion.slerpQuaternions(qClosed, bfQ3, bfAnim.cur);
 
-  // Smart furniture animations
-  anim01.curCooler += (anim01.tgtCooler - anim01.curCooler) * k;
-  anim01.curFlap   += (anim01.tgtFlap   - anim01.curFlap)   * k;
-  if (f01CoolerLid) f01CoolerLid.rotation.x = anim01.curCooler;
-  if (f01BarFlap) {
-    f01BarFlap.rotation.x = anim01.curFlap;
-    const showG = Math.abs(anim01.curFlap) < 0.22;
-    for (let i = 0; i < f01FlapProps.length; i++) f01FlapProps[i].visible = showG;
-  }
-  anim02.curArm    += (anim02.tgtArm    - anim02.curArm)    * k;
-  anim02.curTop    += (anim02.tgtTop    - anim02.curTop)    * k;
-  anim02.curCooler += (anim02.tgtCooler - anim02.curCooler) * k;
-  if (f02LagArm)    f02LagArm.rotation.y    = anim02.curArm;
-  if (f02LagTop)    f02LagTop.rotation.y    = anim02.curTop;
-  if (f02CoolerLid) f02CoolerLid.rotation.x = anim02.curCooler;
+  // Smart Lagun 360° table animation for Concept 2
+  anim02.curArm += (anim02.tgtArm - anim02.curArm) * k;
+  anim02.curTop += (anim02.tgtTop - anim02.curTop) * k;
+  if (f02LagArm) f02LagArm.rotation.y = anim02.curArm;
+  if (f02LagTop) f02LagTop.rotation.y = anim02.curTop;
 
   if (flyAnim) {
     const raw = Math.min(1, (now - flyAnim.t0) / flyAnim.dur);

@@ -160,7 +160,7 @@
   <div class="sheet-head">
     <div>
       <strong>Mark's Final Pavilion — 360° Panoramas (6 Views)</strong>
-      <span>Black decking exterior + all 5 updated interiors inside the extended black-floor shell</span>
+      <span>Black decking &amp; uniform overhang + all 5 zero-stove interiors with far-back Ricard bar &amp; electric radiator</span>
     </div>
     <button class="sheet-close" onclick="closeSheet()" aria-label="Close">✕</button>
   </div>
@@ -169,12 +169,12 @@
 
 <script>
 const ROOMS = [
-  { id: 'dk', name: 'Black Decking & Clock',  tag: '3-Panel Bi-Folds · Cantilever Roof',  file: './pano_360_final_decking.jpg?v=12',         thumb: '../images/final_plan/final_00_front_bifold_clock.jpg?v=12',        yaw: 0.0,   pitch: -0.02 },
-  { id: '01', name: '★ La Maison Ricard',     tag: 'Black Floor · Wall Bar · Hobbit Stove', file: './pano_360_final_01_ricard_yacht.jpg?v=12', thumb: '../images/final_plan/final_01_ricard_yacht_interior.jpg?v=12',     yaw: 0.32,  pitch: -0.06 },
-  { id: '02', name: '★ Le Salon Lagun',       tag: 'Black Floor · 5-Seat L · Lagun 360°',  file: './pano_360_final_02_lagun_lounge.jpg?v=12', thumb: '../images/final_plan/final_02_lagun_lounge_interior.jpg?v=12',     yaw: 0.32,  pitch: -0.06 },
-  { id: '03', name: 'L\'Atelier Zinc Bar',    tag: 'Black Floor · Parisian Zinc · Stools', file: './pano_360_final_03_atelier_bar.jpg?v=12',  thumb: '../images/final_plan/final_03_atelier_bar_interior.jpg?v=12',      yaw: 0.28,  pitch: -0.06 },
-  { id: '04', name: 'Le Club des Boulistes',  tag: 'Black Floor · Heritage Green · Leather', file: './pano_360_final_04_club_boulistes.jpg?v=12', thumb: '../images/final_plan/final_04_club_boulistes_interior.jpg?v=12', yaw: 0.32,  pitch: -0.06 },
-  { id: '05', name: 'L\'Atelier d\'Hiver',    tag: 'Black Floor · Stone Wine Cellar · Fire', file: './pano_360_final_05_atelier_hiver.jpg?v=12',  thumb: '../images/final_plan/final_05_atelier_hiver_interior.jpg?v=12',  yaw: 0.32,  pitch: -0.06 },
+  { id: 'dk', name: 'Black Decking & Clock',  tag: 'Uniform Overhang · Bi-Folds · Wing',   file: './pano_360_final_decking.jpg?v=13',           thumb: '../images/final_plan/final_00_front_bifold_clock.jpg?v=13',         yaw: 0.0,   pitch: -0.02 },
+  { id: '01', name: '★ Ricard Optics Bar',    tag: 'Blue & Yellow · Far-Back Bar · Elec',  file: './pano_360_final_01_ricard_optics.jpg?v=13',  thumb: '../images/final_plan/final_01_ricard_optics_bar_interior.jpg?v=13', yaw: 0.34,  pitch: -0.05 },
+  { id: '02', name: '★ Ricard Lagun Bar',     tag: 'Blue & Yellow · Lagun 360° · Optics',  file: './pano_360_final_02_ricard_lagun.jpg?v=13',   thumb: '../images/final_plan/final_02_ricard_lagun_bar_interior.jpg?v=13',  yaw: 0.34,  pitch: -0.05 },
+  { id: '03', name: 'Ricard Zinc Bar',        tag: 'Parisian Zinc · Stools · Optics',      file: './pano_360_final_03_ricard_zinc.jpg?v=13',    thumb: '../images/final_plan/final_03_ricard_zinc_bar_interior.jpg?v=13',   yaw: 0.30,  pitch: -0.05 },
+  { id: '04', name: 'Le Club des Boulistes',  tag: 'Racing Green · Optics Bar · Elec Rad', file: './pano_360_final_04_club_boulistes.jpg?v=13', thumb: '../images/final_plan/final_04_club_boulistes_interior.jpg?v=13',    yaw: 0.34,  pitch: -0.05 },
+  { id: '05', name: 'La Cabane Riviera',      tag: 'Lime & Blue · Optics Bar · Elec Rad',  file: './pano_360_final_05_riviera_lounge.jpg?v=13', thumb: '../images/final_plan/final_05_riviera_lounge_interior.jpg?v=13',    yaw: 0.34,  pitch: -0.05 },
 ];
 const ROOM_BY_ID = Object.fromEntries(ROOMS.map((r, i) => [r.id, { ...r, idx: i }]));
 let activeId = 'dk';
