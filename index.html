@@ -846,7 +846,8 @@
 <div id="loader">
   <div class="loader-title">Mark’s Boules Pavilion</div>
   <div class="loader-bar"><div class="loader-fill" id="loader-fill"></div></div>
-  <div class="loader-sub" id="loader-sub">Loading exact-scale 3D model…</div>
+  <div class="loader-sub" id="loader-sub">Connecting to 3D pavilion…</div>
+  <button id="loader-fallback" class="mbtn soft" style="display:none; margin-top:6px; font-size:12.5px; padding:8px 16px;" onclick="document.getElementById('loader').classList.add('done'); setMode('views');">Slow connection? View Photos &amp; Plans</button>
 </div>
 
 <!-- 1. FULL-BLEED 3D VIEWPORT -->
@@ -1329,7 +1330,7 @@
             <button class="mbtn" id="btn-copy-link" onclick="copyShareLink()">Copy link</button>
           </div>
           <div style="margin-top:12px;">
-            <a class="qr-dl" href="./marks_pavilion.glb?v=15" download>Download 3D .GLB (Android / CAD)</a>
+            <a class="qr-dl" href="./marks_pavilion.glb?v=20" download>Download 3D .GLB (Android / CAD)</a>
           </div>
         </div>
       </div>
@@ -1724,9 +1725,10 @@ window.toggleControlsHidden = (hide) => {
 // =========================================================================
 // 3. THREE.JS 3D SCENE (MARK'S SINGLE FINAL PAVILION)
 // =========================================================================
+const isMobileDevice = window.matchMedia('(max-width: 768px)').matches || /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
 const stage3d = document.getElementById('stage-3d');
-const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
-renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+const renderer = new THREE.WebGLRenderer({ antialias: !isMobileDevice || (window.devicePixelRatio || 1) < 2, powerPreference: 'high-performance' });
+renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isMobileDevice ? 1.5 : 2));
 renderer.setSize(window.innerWidth, window.innerHeight);
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
 renderer.toneMappingExposure = 1.14;
@@ -1766,7 +1768,7 @@ const hemi = new THREE.HemisphereLight(0x526b9c, 0x26211c, 0.48);
 scene.add(hemi);
 const sun = new THREE.DirectionalLight(0x9fb8e8, 0.28);
 sun.position.set(14, 15, 11);
-sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048);
+sun.castShadow = true; sun.shadow.mapSize.set(isMobileDevice ? 1024 : 2048, isMobileDevice ? 1024 : 2048);
 sun.shadow.camera.near = 2; sun.shadow.camera.far = 42;
 sun.shadow.camera.left = -12; sun.shadow.camera.right = 12; sun.shadow.camera.top = 12; sun.shadow.camera.bottom = -12;
 sun.shadow.bias = -0.0004;
@@ -2489,6 +2491,12 @@ window.addEventListener('keyup', (e) => {
 const loaderEl = document.getElementById('loader');
 const loaderFill = document.getElementById('loader-fill');
 const loaderSub = document.getElementById('loader-sub');
+const loaderFallback = document.getElementById('loader-fallback');
+const GLB_UNCOMPRESSED_BYTES = 11620512; // Exact byte size of marks_pavilion.glb?v=20 (avoids gzip Content-Length mismatch!)
+let glbDone = false;
+const slowTimer = setTimeout(() => {
+  if (!glbDone && loaderFallback) loaderFallback.style.display = 'inline-flex';
+}, 9000);
 
 function attachFoliageWindShader(mat) {
   if (!mat || mat.userData._windPatched) return;
@@ -2498,6 +2506,9 @@ function attachFoliageWindShader(mat) {
     mat.alphaTest = 0.38;
     mat.transparent = false;
   }
+  // Skip custom GLSL recompilation on mobile GPUs so iOS Safari opens instantly with zero stall
+  if (isMobileDevice) return;
+  mat.customProgramCacheKey = () => 'botan_wind_v1';
   mat.onBeforeCompile = (shader) => {
     shader.uniforms.uWindTime = windUniforms.uWindTime;
     shader.vertexShader = shader.vertexShader
@@ -2526,8 +2537,10 @@ function attachFoliageWindShader(mat) {
 }
 
 new GLTFLoader().load(
-  './marks_pavilion.glb?v=15',
+  './marks_pavilion.glb?v=20',
   (gltf) => {
+    loaderFill.style.width = '94%';
+    loaderSub.textContent = 'Preparing 3D scene…';
     const root = gltf.scene;
     scene.add(root);
     const patchedMats = new Set();
@@ -2550,9 +2563,11 @@ new GLTFLoader().load(
       if (obj.isMesh) {
         const mats = Array.isArray(obj.material) ? obj.material : [obj.material];
         let hasGlass = false;
+        let isBotanFoliage = false;
         mats.forEach((m) => {
           if (!m) return;
           if (m.transparent || (m.name && (m.name.includes('StreamWater') || m.name.includes('ClearGlass')))) hasGlass = true;
+          if (m.name && m.name.startsWith('BotanWind_')) isBotanFoliage = true;
           if (m.name && !patchedMats.has(m)) {
             patchedMats.add(m);
             if (m.name.includes('ClockDialGlow'))      { m.emissive = new THREE.Color(0xf7dfb4); m.emissiveIntensity = 0.84; }
@@ -2563,7 +2578,7 @@ new GLTFLoader().load(
             else if (m.name.startsWith('BotanWind_'))  { attachFoliageWindShader(m); }
           }
         });
-        obj.castShadow = !hasGlass;
+        obj.castShadow = !hasGlass && !(isMobileDevice && isBotanFoliage);
         obj.receiveShadow = true;
       }
     });
@@ -2571,17 +2586,38 @@ new GLTFLoader().load(
     applyLightingMode();
     syncRailStates();
     rebuildPlantPins();
-    loaderFill.style.width = '100%';
-    setTimeout(() => { loaderEl.classList.add('done'); showWelcomeOnce(); }, 180);
+    // Wait one animation frame so first WebGL draw finishes cleanly before fading out curtain
+    requestAnimationFrame(() => {
+      glbDone = true;
+      clearTimeout(slowTimer);
+      loaderFill.style.width = '100%';
+      loaderSub.textContent = 'Ready';
+      setTimeout(() => { loaderEl.classList.add('done'); showWelcomeOnce(); }, 160);
+    });
   },
   (xhr) => {
-    if (xhr.total) {
-      const pct = Math.min(96, Math.round((xhr.loaded / xhr.total) * 100));
-      loaderFill.style.width = pct + '%';
-      loaderSub.textContent = `Loading exact-scale 3D model (${(xhr.loaded / 1e6).toFixed(1)} / ${(xhr.total / 1e6).toFixed(1)} MB)`;
+    const totalBytes = Math.max(xhr.total || 0, GLB_UNCOMPRESSED_BYTES);
+    const loadedBytes = Math.min(xhr.loaded || 0, totalBytes);
+    const ratio = totalBytes > 0 ? Math.min(1, loadedBytes / totalBytes) : 0;
+    if (ratio >= 0.99) {
+      loaderFill.style.width = '90%';
+      loaderSub.textContent = 'Preparing 3D scene…';
+    } else {
+      const barPct = Math.round(5 + ratio * 83);
+      const dispPct = Math.max(1, Math.min(99, Math.round(ratio * 100)));
+      loaderFill.style.width = barPct + '%';
+      loaderSub.textContent = `Downloading 3D pavilion… ${dispPct}%`;
     }
   },
-  (err) => { console.error(err); loaderSub.textContent = 'Could not load 3D scene — please refresh.'; }
+  (err) => {
+    console.error(err);
+    clearTimeout(slowTimer);
+    loaderSub.textContent = '3D could not load on this device — Photos & Plans are ready below.';
+    if (loaderFallback) {
+      loaderFallback.textContent = 'Open Photos & Plans';
+      loaderFallback.style.display = 'inline-flex';
+    }
+  }
 );
 
 // =========================================================================
