@@ -147,24 +147,28 @@
     transition: opacity .22s ease;
   }
   .brand {
-    display: inline-flex; align-items: center; gap: 13px;
+    display: inline-flex; align-items: center; gap: 11px;
     pointer-events: auto; justify-self: start;
+    background: var(--surface);
+    backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 6px 14px 6px 10px;
+    box-shadow: var(--shadow);
   }
   .brand-emblem {
-    width: 38px; height: 38px; flex-shrink: 0;
-    color: var(--brand-ink); opacity: .9;
-    filter: drop-shadow(0 1px 6px rgba(0,0,0,.18));
+    width: 34px; height: 34px; flex-shrink: 0;
+    color: var(--ink); opacity: .92;
   }
   .brand-text h1 {
-    margin: 0; font-family: var(--serif); font-weight: 500;
-    font-size: clamp(1.45rem, 2.2vw, 1.88rem); line-height: 1.02;
-    color: var(--brand-ink); letter-spacing: -.01em;
-    text-shadow: var(--brand-shadow);
+    margin: 0; font-family: var(--serif); font-weight: 600;
+    font-size: clamp(1.32rem, 1.9vw, 1.66rem); line-height: 1.04;
+    color: var(--ink); letter-spacing: -.01em;
   }
   .brand-text .place {
-    margin-top: 3px; font-size: 10.5px; font-weight: 600;
-    letter-spacing: .16em; text-transform: uppercase;
-    color: var(--brand-sub); text-shadow: var(--brand-shadow);
+    margin-top: 2px; font-size: 10px; font-weight: 600;
+    letter-spacing: .14em; text-transform: uppercase;
+    color: var(--ink-muted);
     white-space: nowrap;
   }
 
@@ -304,14 +308,15 @@
     .sum-v { font-size: 12px; }
   }
 
-  /* Friendly First-Open Welcome Hint (auto-hides on first interaction) */
+  /* Friendly First-Open Welcome Hint (single crisp line, auto-hides on first interaction) */
   #welcome-tip {
     position: fixed; left: 50%; transform: translateX(-50%);
     bottom: calc(max(18px, env(safe-area-inset-bottom)) + 78px);
     display: inline-flex; align-items: center; gap: 10px;
-    padding: 9px 12px 9px 16px;
+    padding: 8px 10px 8px 15px;
     font-size: 13px; font-weight: 500; color: var(--ink);
-    z-index: 26; max-width: calc(100vw - 24px);
+    white-space: nowrap; width: max-content; max-width: calc(100vw - 20px);
+    z-index: 26;
     opacity: 0; pointer-events: none; transition: opacity .28s ease;
   }
   #welcome-tip.show { opacity: 1; pointer-events: auto; }
@@ -469,7 +474,11 @@
     border-radius: 16px; padding: 6px 8px;
     box-shadow: 0 14px 36px rgba(10, 18, 28, 0.28);
     overflow-x: auto; scrollbar-width: none;
-    max-width: min(620px, calc(100vw - 560px));
+    max-width: min(600px, calc(100vw - 680px));
+  }
+  @media (min-width: 769px) and (max-width: 1220px) {
+    body:not(.mode-3d) #bottom-dock-wrap { bottom: 68px; }
+    #dock-thumbs { max-width: min(680px, calc(100vw - 40px)); }
   }
   #dock-thumbs::-webkit-scrollbar { display: none; }
   .thumb-btn {
@@ -717,10 +726,10 @@
       top: max(10px, env(safe-area-inset-top)); left: 12px; right: 12px;
       grid-template-columns: 1fr auto; gap: 8px;
     }
-    .brand { justify-self: start; min-width: 0; }
+    .brand { justify-self: start; min-width: 0; padding: 5px 10px; border-radius: 13px; }
     .brand-emblem { display: none; }
-    .brand-text h1 { font-size: 1.24rem; white-space: nowrap; }
-    .brand-text .place { font-size: 8.8px; letter-spacing: .11em; }
+    .brand-text h1 { font-size: 1.15rem; white-space: nowrap; }
+    .brand-text .place { font-size: 8.2px; letter-spacing: .10em; }
     .header-center { display: flex; justify-self: end; }
     #roof-toggle { padding: 3px; }
     #roof-toggle .pbtn { padding: 5px 8.5px; font-size: 11px; }
@@ -750,16 +759,18 @@
 
     #ideas-card {
       bottom: calc(max(10px, env(safe-area-inset-bottom)) + 110px);
-      padding: 11px 13px 12px;
+      padding: 11px 12px 12px;
     }
-    .itab { font-size: 11.5px; padding: 5px 8px; }
+    .ideas-tabs { gap: 2px; }
+    .itab { font-size: 11.4px; padding: 5px 7px; }
     .idea-q { font-size: 13.4px; }
     .opt-seg .obtn { font-size: 12.4px; padding: 6px 6px; min-height: 38px; }
     .opt-note { font-size: 12px; }
     #welcome-tip {
       bottom: calc(max(10px, env(safe-area-inset-bottom)) + 112px);
-      font-size: 12.2px; padding: 8px 10px 8px 13px; gap: 8px;
+      font-size: 11.8px; padding: 7px 9px 7px 12px; gap: 7px;
     }
+    #welcome-tip .wt-cta { font-size: 11.5px; padding: 5px 10px; }
     .wt-long { display: none; }
     #species-card {
       bottom: calc(max(10px, env(safe-area-inset-bottom)) + 114px);
@@ -794,12 +805,14 @@
 
     #measure-hint { bottom: calc(max(10px, env(safe-area-inset-bottom)) + 112px); font-size: 12px; }
     #toast { bottom: calc(max(10px, env(safe-area-inset-bottom)) + 114px); }
+    body:not(.mode-3d) #toast { bottom: calc(max(10px, env(safe-area-inset-bottom)) + 186px); }
 
     #hud-footer {
       bottom: max(10px, env(safe-area-inset-bottom)); left: 10px; right: 10px;
     }
     .footer-tools .lbl { display: none; }
-    .footer-tools .pbtn { padding: 7px 10px; }
+    #btn-spec-footer .lbl { display: inline; font-size: 11.5px; }
+    .footer-tools .pbtn { padding: 7px 9px; }
     .footer-note { padding: 7px 12px; font-size: 10.8px; white-space: nowrap; }
     .note-long { display: none; }
 
@@ -961,10 +974,10 @@
 <section id="ideas-card" aria-label="Try clubhouse ideas">
   <div class="ideas-top">
     <div class="ideas-tabs" role="tablist">
-      <button class="itab on" data-step="0" role="tab" aria-selected="true" onclick="goIdeaStep(0)">1. Roof</button>
-      <button class="itab" data-step="1" role="tab" aria-selected="false" onclick="goIdeaStep(1)">2. Warmer</button>
-      <button class="itab" data-step="2" role="tab" aria-selected="false" onclick="goIdeaStep(2)">3. Table</button>
-      <button class="itab" data-step="3" role="tab" aria-selected="false" onclick="goIdeaStep(3)">4. Plants</button>
+      <button class="itab on" data-step="0" role="tab" aria-selected="true" onclick="goIdeaStep(0)">Roof</button>
+      <button class="itab" data-step="1" role="tab" aria-selected="false" onclick="goIdeaStep(1)">Warmer</button>
+      <button class="itab" data-step="2" role="tab" aria-selected="false" onclick="goIdeaStep(2)">Table</button>
+      <button class="itab" data-step="3" role="tab" aria-selected="false" onclick="goIdeaStep(3)">Plants</button>
       <button class="itab" data-step="4" role="tab" aria-selected="false" onclick="goIdeaStep(4)">Summary</button>
     </div>
     <button class="opt-close" onclick="toggleIdeasCard(false)" aria-label="Close">✕</button>
@@ -1134,7 +1147,7 @@
   <div class="glass pill-group footer-tools">
     <button class="pbtn" id="btn-spec-footer" onclick="openModal('spec')" aria-label="Build Spec and Materials">
       <svg viewBox="0 0 24 24"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 12h6M9 16h6"/></svg>
-      <span class="lbl">Build spec</span>
+      <span class="lbl">Spec</span>
     </button>
     <span class="footer-sep"></span>
     <button class="pbtn" onclick="openModal('guide')" aria-label="Help">
@@ -1508,7 +1521,7 @@ function getPlansPlates() {
 }
 
 const PANO_NODES = [
-  { id: 'decking', label: 'Black Decking', title: 'Black Decking · Uniform Overhang, Bi-Folds & 1.32 m Clock', file: './tour/pano_360_final_decking.jpg?v=15',            thumb: './images/final_plan/final_00_front_bifold_clock.jpg?v=15',        yaw: 0.0,  pitch: -0.02 },
+  { id: 'decking', label: 'Black Decking', title: 'Black Decking · Uniform Overhang, Bi-Folds & 1.32 m Clock', file: './tour/pano_360_final_decking.jpg?v=15',            thumb: './images/final_plan/final_00_front_bifold_clock.jpg?v=15',        yaw: 0.14, pitch: -0.02 },
   { id: 'bar',     label: 'Ricard Bar',    title: 'Inside · Far-Back Ricard Optics Bar & Electric Radiator',   file: './tour/pano_360_final_01_ricard_optics.jpg?v=15',  thumb: './images/final_plan/final_01_ricard_optics_bar_interior.jpg?v=15', yaw: 0.34, pitch: -0.05 },
 ];
 
@@ -1889,6 +1902,10 @@ window.setRoofMode = (mode) => {
   syncSceneVisibility();
   syncRailStates();
   syncSummaryUi();
+  // When toggling Roof while looking at the front pavilion, frame the full canopy & corner post cleanly!
+  if (activeMode === '3d' && (active3dPreset === 'pavilion' || active3dPreset === 'pavilion_rain')) {
+    flyTo(roofMode === 'rain' ? 'pavilion_rain' : 'pavilion');
+  }
   if (activeMode === 'plans') {
     renderThumbDock(getPlansPlates(), activePlanId, selectPlate);
     selectPlate(activePlanId);
@@ -1931,7 +1948,7 @@ window.goIdeaStep = (step) => {
   // Automatically glide the 3D camera right to what Mark is choosing!
   if (activeMode !== '3d') return;
   if (activeIdeaStep === 0) {
-    flyTo('pavilion');
+    flyTo(roofMode === 'rain' ? 'pavilion_rain' : 'pavilion');
   } else if (activeIdeaStep === 1) {
     if (!biFoldOpen) { biFoldOpen = true; bfAnim.tgt = 1.0; syncRailStates(); }
     flyTo('warmer');
@@ -1945,7 +1962,7 @@ window.goIdeaStep = (step) => {
     if (isDusk && !userPickedLighting) { isDusk = false; applyLightingMode(); }
     flyTo('garden');
   } else if (activeIdeaStep === 4) {
-    flyTo('pavilion');
+    flyTo(roofMode === 'rain' ? 'pavilion_rain' : 'pavilion');
   }
 };
 
@@ -2149,6 +2166,7 @@ function getPreset(name) {
   }
   const map = {
     pavilion:      { pos: port ? [3.65, 2.02, 11.45] : [3.45, 1.88, 9.05], tgt: [4.55, 1.18, 3.55], fov: port ? 50 : 46, roof: true },
+    pavilion_rain: { pos: port ? [2.85, 2.18, 13.45] : [2.80, 1.98, 10.65], tgt: [4.68, 1.12, 3.90], fov: port ? 52 : 48, roof: true },
     decking_table: { pos: port ? [3.20, 1.78, 9.30]  : [3.22, 1.66, 8.30], tgt: [4.95, 0.92, 4.95], fov: port ? 52 : 46, roof: true },
     garden:        { pos: port ? [-0.25, 6.20, 16.5] : [0.35, 5.45, 15.8], tgt: [4.55, 0.72, 6.00], fov: port ? 56 : 48, roof: true },
     inside:        { pos: port ? [3.84, 1.44, 3.44]  : [3.82, 1.44, 3.34], tgt: [5.52, 1.24, 1.86], fov: port ? 74 : 62, roof: true },
@@ -2173,7 +2191,7 @@ window.flyTo = (name) => {
   const isPlan = (name === 'plan');
   active3dPreset = name;
   document.querySelectorAll('#dock-3d [id^="v-"]').forEach(b => b.classList.remove('on'));
-  const dockKey = (name === 'warmer' || name === 'storage') ? 'inside' : (name === 'decking_table' ? 'pavilion' : name);
+  const dockKey = (name === 'warmer' || name === 'storage') ? 'inside' : ((name === 'decking_table' || name === 'pavilion_rain') ? 'pavilion' : name);
   document.getElementById('v-' + dockKey)?.classList.add('on');
 
   if (!isPlan && measureActive) setMeasureActive(false);
@@ -2906,7 +2924,7 @@ resizePano();
 function loadPano(id) {
   const cfg = PANO_NODES.find(n => n.id === id) || PANO_NODES[0];
   activePanoId = cfg.id;
-  pYaw = cfg.yaw; pPitch = cfg.pitch; pFov = isPortraitPhone() ? 86 : 72;
+  pYaw = cfg.yaw; pPitch = cfg.pitch; pFov = isPortraitPhone() ? 94 : 80;
   document.getElementById('sub-caption').textContent = cfg.title;
   document.querySelectorAll('#dock-thumbs .thumb-btn').forEach(b => b.classList.toggle('on', b.dataset.id === cfg.id));
   if (!gl) return;
