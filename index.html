@@ -2158,29 +2158,80 @@ window.toggleDims = () => {
 // Camera Presets & Smooth Flight
 function isPortraitPhone() { return window.innerWidth / Math.max(1, window.innerHeight) < 0.78; }
 
+let isInteriorView = false;
+let insideTipShown = false;
+
+function interiorPreset(standPos, lookAt, fov) {
+  const dx = lookAt[0] - standPos[0], dy = lookAt[1] - standPos[1], dz = lookAt[2] - standPos[2];
+  const len = Math.hypot(dx, dy, dz) || 1;
+  const r = 0.05;
+  return {
+    pos: [standPos[0] - (dx / len) * r, standPos[1] - (dy / len) * r, standPos[2] - (dz / len) * r],
+    tgt: standPos,
+    fov,
+    roof: true,
+    interior: true
+  };
+}
+
+function applyControlsProfile(interior, isFlying = false) {
+  if (interior) {
+    controls.rotateSpeed = isPortraitPhone() ? -0.82 : -0.48;
+    controls.enablePan = false;
+    controls.enableZoom = false;
+  } else {
+    controls.rotateSpeed = 0.72;
+    controls.enablePan = !measureActive;
+    controls.enableZoom = true;
+  }
+  if (isFlying) {
+    controls.minDistance = 0.03;
+    controls.maxDistance = 26.0;
+    controls.minPolarAngle = 0;
+    controls.maxPolarAngle = Math.PI - 0.05;
+  } else if (interior) {
+    controls.minDistance = 0.03;
+    controls.maxDistance = 0.08;
+    controls.minPolarAngle = 0.45;
+    controls.maxPolarAngle = Math.PI - 0.55;
+  } else {
+    controls.minDistance = 0.25;
+    controls.maxDistance = 26.0;
+    controls.minPolarAngle = 0;
+    controls.maxPolarAngle = Math.PI * 0.495;
+  }
+}
+
+function setInteriorFov(nextFov) {
+  camera.fov = Math.max(36, Math.min(86, nextFov));
+  camera.updateProjectionMatrix();
+}
+
 function getPreset(name) {
   const port = isPortraitPhone();
   if (name === 'plan') {
     const a = planRotStep * (Math.PI / 2);
     const r = 0.04;
     const h = port ? 11.4 : 9.8;
-    return { pos: [4.55 + Math.sin(a) * r, h, 3.55 + Math.cos(a) * r], tgt: [4.55, 0.20, 3.55], fov: 38, roof: false };
+    return { pos: [4.55 + Math.sin(a) * r, h, 3.55 + Math.cos(a) * r], tgt: [4.55, 0.20, 3.55], fov: 38, roof: false, interior: false };
   }
   const map = {
-    pavilion:      { pos: port ? [3.65, 2.02, 11.45] : [3.45, 1.88, 9.05], tgt: [4.55, 1.18, 3.55], fov: port ? 50 : 46, roof: true },
-    pavilion_rain: { pos: port ? [3.45, 2.04, 10.15] : [3.05, 1.96, 10.05], tgt: [4.75, 1.22, 4.10], fov: port ? 64 : 50, roof: true },
-    decking_table: { pos: port ? [3.20, 1.78, 9.30]  : [3.22, 1.66, 8.30], tgt: [4.95, 0.92, 4.95], fov: port ? 52 : 46, roof: true },
-    garden:        { pos: port ? [-0.25, 6.20, 16.5] : [0.35, 5.45, 15.8], tgt: [4.55, 0.72, 6.00], fov: port ? 56 : 48, roof: true },
-    inside:        { pos: port ? [3.84, 1.44, 3.44]  : [3.82, 1.44, 3.34], tgt: [5.52, 1.24, 1.86], fov: port ? 74 : 62, roof: true },
-    warmer:        { pos: port ? [4.62, 1.26, 3.14]  : [4.54, 1.26, 3.14], tgt: [6.32, 0.94, 3.14], fov: port ? 70 : 56, roof: true },
-    storage:       { pos: port ? [4.72, 1.32, 2.16]  : [4.78, 1.28, 2.12], tgt: [5.52, 1.04, 3.86], fov: port ? 74 : 60, roof: true },
-    roofoff:       { pos: [4.25, 5.15, 6.18], tgt: [4.72, 0.92, 2.75], fov: port ? 56 : 48, roof: false },
+    pavilion:      { pos: port ? [3.65, 2.02, 11.45] : [3.45, 1.88, 9.05], tgt: [4.55, 1.18, 3.55], fov: port ? 50 : 46, roof: true, interior: false },
+    pavilion_rain: { pos: port ? [3.45, 2.04, 10.15] : [3.05, 1.96, 10.05], tgt: [4.75, 1.22, 4.10], fov: port ? 64 : 50, roof: true, interior: false },
+    decking_table: { pos: port ? [3.20, 1.78, 9.30]  : [3.22, 1.66, 8.30], tgt: [4.95, 0.92, 4.95], fov: port ? 52 : 46, roof: true, interior: false },
+    garden:        { pos: port ? [-0.25, 6.20, 16.5] : [0.35, 5.45, 15.8], tgt: [4.55, 0.72, 6.00], fov: port ? 56 : 48, roof: true, interior: false },
+    inside:        interiorPreset([4.30, 1.44, 3.06], [5.56, 1.22, 1.90], port ? 76 : 64),
+    warmer:        interiorPreset(port ? [4.62, 1.26, 3.14] : [4.54, 1.26, 3.14], [6.32, 0.96, 3.14], port ? 70 : 56),
+    storage:       interiorPreset([4.84, 1.28, 2.34], [5.52, 1.06, 3.86], port ? 74 : 60),
+    roofoff:       { pos: [4.25, 5.15, 6.18], tgt: [4.72, 0.92, 2.75], fov: port ? 56 : 48, roof: false, interior: false },
   };
   return map[name] || map.pavilion;
 }
 
 let flyAnim = null;
 function setCameraImmediate(v) {
+  isInteriorView = Boolean(v.interior);
+  applyControlsProfile(isInteriorView, false);
   camera.position.set(...v.pos);
   controls.target.set(...v.tgt);
   camera.fov = v.fov; camera.updateProjectionMatrix();
@@ -2208,14 +2259,20 @@ window.flyTo = (name) => {
   }
 
   const v = getPreset(name);
+  isInteriorView = Boolean(v.interior);
   if (typeof v.roof === 'boolean') roofVisible = v.roof;
   syncSceneVisibility();
   rebuildPlantPins();
+  applyControlsProfile(isInteriorView, true);
   flyAnim = {
     t0: performance.now(), dur: 720,
     p0: camera.position.clone(), tStart: controls.target.clone(), f0: camera.fov,
     p1: new THREE.Vector3(...v.pos), tEnd: new THREE.Vector3(...v.tgt), f1: v.fov
   };
+  if (name === 'inside' && !insideTipShown && !ideasOpen) {
+    insideTipShown = true;
+    showToast('Drag to look 360° around inside · Pinch to zoom');
+  }
   syncSubBar();
   syncRailStates();
   applyLightingMode();
@@ -3083,6 +3140,10 @@ window.setMode = (mode, subId) => {
 
 window.zoomStep = (dir) => {
   if (activeMode === '3d') {
+    if (isInteriorView && !walkActive) {
+      setInteriorFov(camera.fov + (dir > 0 ? -9 : 9));
+      return;
+    }
     const offset = camera.position.clone().sub(controls.target);
     offset.multiplyScalar(dir > 0 ? 0.80 : 1.24);
     const len = offset.length();
@@ -3108,8 +3169,46 @@ window.resetCurrentView = () => {
   }
 };
 
+// Smooth FOV zoom (pinch + wheel) when standing inside the clubhouse so zooming never pushes the camera through the walls
+const inPinchPtrs = new Map();
+let inPinchD = 0, inPinchFov = 64;
+renderer.domElement.addEventListener('pointerdown', (e) => {
+  if (activeMode !== '3d' || !isInteriorView || walkActive || measureActive) return;
+  inPinchPtrs.set(e.pointerId, { x: e.clientX, y: e.clientY });
+  if (inPinchPtrs.size === 2) {
+    const pts = [...inPinchPtrs.values()];
+    inPinchD = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
+    inPinchFov = camera.fov;
+  }
+});
+renderer.domElement.addEventListener('pointermove', (e) => {
+  if (!inPinchPtrs.has(e.pointerId)) return;
+  inPinchPtrs.set(e.pointerId, { x: e.clientX, y: e.clientY });
+  if (activeMode === '3d' && isInteriorView && !walkActive && !measureActive && inPinchPtrs.size === 2 && inPinchD > 10) {
+    const pts = [...inPinchPtrs.values()];
+    const d = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
+    if (d > 10) setInteriorFov(inPinchFov * (inPinchD / d));
+  }
+});
+const endInPinch = (e) => { inPinchPtrs.delete(e.pointerId); if (inPinchPtrs.size < 2) inPinchD = 0; };
+renderer.domElement.addEventListener('pointerup', endInPinch);
+renderer.domElement.addEventListener('pointercancel', endInPinch);
+renderer.domElement.addEventListener('wheel', (e) => {
+  if (activeMode !== '3d' || !isInteriorView || walkActive || measureActive) return;
+  e.preventDefault();
+  setInteriorFov(camera.fov + e.deltaY * 0.04);
+}, { passive: false });
+
 controls.addEventListener('start', () => {
-  flyAnim = null;
+  if (flyAnim) {
+    const wasInterior = isInteriorView;
+    flyAnim = null;
+    if (wasInterior) {
+      setCameraImmediate(getPreset(active3dPreset));
+    } else {
+      applyControlsProfile(false, false);
+    }
+  }
   dismissWelcome();
 });
 
@@ -3117,6 +3216,7 @@ window.addEventListener('resize', () => {
   camera.aspect = window.innerWidth / window.innerHeight;
   camera.updateProjectionMatrix();
   renderer.setSize(window.innerWidth, window.innerHeight);
+  if (!flyAnim) applyControlsProfile(isInteriorView, false);
   resizePano();
 });
 
@@ -3173,7 +3273,10 @@ function animate(now) {
         controls.target.lerpVectors(flyAnim.tStart, flyAnim.tEnd, t);
         camera.fov = THREE.MathUtils.lerp(flyAnim.f0, flyAnim.f1, t);
         camera.updateProjectionMatrix();
-        if (raw >= 1) flyAnim = null;
+        if (raw >= 1) {
+          flyAnim = null;
+          applyControlsProfile(isInteriorView, false);
+        }
       }
       controls.update();
     }
