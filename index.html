@@ -225,6 +225,11 @@
   .idea-q {
     margin: 0 0 9px; font-size: 14px; font-weight: 600; line-height: 1.3; color: var(--ink);
   }
+  .opt-sub-lbl {
+    margin: 8px 2px 5px; font-size: 11px; font-weight: 700; text-transform: uppercase;
+    letter-spacing: .06em; color: var(--ink-muted);
+  }
+  .opt-sub-lbl:first-child { margin-top: 0; }
   .opt-seg {
     display: flex; gap: 4px; padding: 4px;
     background: rgba(128, 146, 164, 0.16);
@@ -761,11 +766,11 @@
       bottom: calc(max(10px, env(safe-area-inset-bottom)) + 110px);
       padding: 11px 12px 12px;
     }
-    .ideas-tabs { gap: 2px; }
-    .itab { font-size: 11.4px; padding: 5px 7px; }
-    .idea-q { font-size: 13.4px; }
-    .opt-seg .obtn { font-size: 12.4px; padding: 6px 6px; min-height: 38px; }
-    .opt-note { font-size: 12px; }
+    .ideas-tabs { gap: 1.5px; }
+    .itab { font-size: 11px; padding: 5px 5.5px; }
+    .idea-q { font-size: 13.2px; margin-bottom: 7px; }
+    .opt-seg .obtn { font-size: 12.2px; padding: 5px 5px; min-height: 36px; }
+    .opt-note { font-size: 11.8px; }
     #welcome-tip {
       bottom: calc(max(10px, env(safe-area-inset-bottom)) + 112px);
       font-size: 11.8px; padding: 7px 9px 7px 12px; gap: 7px;
@@ -977,10 +982,11 @@
     <div class="ideas-tabs" role="tablist">
       <button class="itab on" data-step="0" role="tab" aria-selected="true" onclick="goIdeaStep(0)">Roof</button>
       <button class="itab" data-step="1" role="tab" aria-selected="false" onclick="goIdeaStep(1)">Side</button>
-      <button class="itab" data-step="2" role="tab" aria-selected="false" onclick="goIdeaStep(2)">Warmer</button>
-      <button class="itab" data-step="3" role="tab" aria-selected="false" onclick="goIdeaStep(3)">Table</button>
-      <button class="itab" data-step="4" role="tab" aria-selected="false" onclick="goIdeaStep(4)">Plants</button>
-      <button class="itab" data-step="5" role="tab" aria-selected="false" onclick="goIdeaStep(5)">Done</button>
+      <button class="itab" data-step="2" role="tab" aria-selected="false" onclick="goIdeaStep(2)">Bar</button>
+      <button class="itab" data-step="3" role="tab" aria-selected="false" onclick="goIdeaStep(3)">Inside</button>
+      <button class="itab" data-step="4" role="tab" aria-selected="false" onclick="goIdeaStep(4)">Kit</button>
+      <button class="itab" data-step="5" role="tab" aria-selected="false" onclick="goIdeaStep(5)">Plants</button>
+      <button class="itab" data-step="6" role="tab" aria-selected="false" onclick="goIdeaStep(6)">Done</button>
     </div>
     <button class="opt-close" onclick="toggleIdeasCard(false)" aria-label="Close">✕</button>
   </div>
@@ -1005,25 +1011,51 @@
   </div>
 
   <div class="idea-pane" data-pane="2">
-    <p class="idea-q">How would you like to warm boules by the radiator?</p>
-    <div class="opt-seg" role="group" aria-label="Boule warming rack">
-      <button class="obtn on" data-warmer="A" onclick="setWarmer('A')">Brass Rails</button>
-      <button class="obtn" data-warmer="B" onclick="setWarmer('B')">Oak Shelf</button>
-      <button class="obtn" data-warmer="C" onclick="setWarmer('C')">Rad Grille</button>
+    <p class="idea-q">How should the right bar corner finish? <span style="font-weight:400;opacity:.75;">(+ top rack storage)</span></p>
+    <div class="opt-seg" role="group" aria-label="Right bar corner finish">
+      <button class="obtn on" data-bar-corner="curved" onclick="setBarCorner('curved')">Curved End</button>
+      <button class="obtn" data-bar-corner="shelves" onclick="setBarCorner('shelves')">Bottle Shelves</button>
+      <button class="obtn" data-bar-corner="basket" onclick="setBarCorner('basket')">Bedding Basket</button>
     </div>
-    <p class="opt-note" id="warmer-note">Recommended — open brass rails give the best warm airflow, plus a small cup for the jacks.</p>
+    <p class="opt-note" id="bar-corner-note">Parisian bistro curved oak top &amp; fluted blue end — softens the 127° corner cleanly beside the radiator.</p>
   </div>
 
   <div class="idea-pane" data-pane="3">
-    <p class="idea-q">Fold-up table &amp; chairs — hung inside or out on deck?</p>
+    <div class="opt-sub-lbl">Seating → Pull-out guest bed</div>
+    <div class="opt-seg" role="group" aria-label="Inside seating or guest bed">
+      <button class="obtn on" data-seat-mode="day" onclick="setSeatMode('day')">Day Sofa</button>
+      <button class="obtn" data-seat-mode="bed" onclick="setSeatMode('bed')">Pull-Out Guest Bed</button>
+    </div>
+    <div class="opt-sub-lbl">Clever centre table idea</div>
+    <div class="opt-seg" role="group" aria-label="Interior centre table idea">
+      <button class="obtn" data-ctable="floor" onclick="setCenterTable('floor')">Pop-Up Floor</button>
+      <button class="obtn" data-ctable="ceiling" onclick="setCenterTable('ceiling')">Roof Drop-Down</button>
+      <button class="obtn on" data-ctable="classic" onclick="setCenterTable('classic')">Marble Bistro</button>
+    </div>
+    <div class="opt-plant-foot">
+      <span class="opt-note" id="ctable-note" style="margin:0;">Classic round marble bistro table — stows clear when pulling out the guest bed.</span>
+      <button class="opt-chip-toggle" id="btn-ctable-stow" style="display:none;" onclick="toggleCenterTableStow()">
+        <span id="lbl-ctable-stow">Drop flush</span>
+      </button>
+    </div>
+  </div>
+
+  <div class="idea-pane" data-pane="4">
+    <div class="opt-sub-lbl">Boule warmer above electric radiator</div>
+    <div class="opt-seg" role="group" aria-label="Boule warming rack">
+      <button class="obtn on" data-warmer="A" onclick="setWarmer('A', true)">Brass Rails</button>
+      <button class="obtn" data-warmer="B" onclick="setWarmer('B', true)">Oak Shelf</button>
+      <button class="obtn" data-warmer="C" onclick="setWarmer('C', true)">Rad Grille</button>
+    </div>
+    <div class="opt-sub-lbl">Fold-up outdoor bistro set &amp; circles</div>
     <div class="opt-seg" role="group" aria-label="Outdoor table placement">
       <button class="obtn on" data-table="stored" onclick="setTableState('stored', true)">Hung on Wall</button>
       <button class="obtn" data-table="outside" onclick="setTableState('outside', true)">Out on Decking</button>
     </div>
-    <p class="opt-note" id="table-note">Table and 2 chairs hang flat beside the brass hook holding your 2 pétanque circles.</p>
+    <p class="opt-note" id="warmer-note">Recommended — open brass rails give warm airflow + jack dish; circles &amp; bistro set hang flat on the clock wall.</p>
   </div>
 
-  <div class="idea-pane" data-pane="4">
+  <div class="idea-pane" data-pane="5">
     <p class="idea-q">Which garden planting style do you prefer?</p>
     <div class="opt-seg" role="group" aria-label="Garden planting variations">
       <button class="obtn on" data-plant="provence" onclick="setPlanting('provence')">Provence</button>
@@ -1039,14 +1071,15 @@
     </div>
   </div>
 
-  <div class="idea-pane" data-pane="5">
+  <div class="idea-pane" data-pane="6">
     <p class="idea-q">Your chosen build setup</p>
     <div class="summary-grid">
-      <div class="sum-pill"><div class="sum-k">Roof Cover</div><div class="sum-v" id="sum-roof">Standard Roof (770 mm)</div></div>
-      <div class="sum-pill"><div class="sum-k">Clock Side Wall</div><div class="sum-v" id="sum-shield">Open (as now)</div></div>
+      <div class="sum-pill"><div class="sum-k">Roof &amp; Clock Side</div><div class="sum-v" id="sum-roof">Standard Roof · Open</div></div>
+      <div class="sum-pill"><div class="sum-k">Bar Right Corner</div><div class="sum-v" id="sum-bar">Curved Bistro End</div></div>
+      <div class="sum-pill"><div class="sum-k">Inside Table &amp; Bed</div><div class="sum-v" id="sum-ctable">Marble · Pull-out ready</div></div>
       <div class="sum-pill"><div class="sum-k">Boule Warmer</div><div class="sum-v" id="sum-warmer">Brass Rails</div></div>
-      <div class="sum-pill"><div class="sum-k">Fold-Up Table</div><div class="sum-v" id="sum-table">Hung on Wall</div></div>
-      <div class="sum-pill" style="grid-column:span 2;"><div class="sum-k">Garden Plants</div><div class="sum-v" id="sum-plants">Provence</div></div>
+      <div class="sum-pill"><div class="sum-k">Outdoor Bistro Set</div><div class="sum-v" id="sum-table">Hung on Wall</div></div>
+      <div class="sum-pill"><div class="sum-k">Garden Plants</div><div class="sum-v" id="sum-plants">Provence</div></div>
     </div>
     <div style="display:flex; gap:8px;">
       <button class="sum-copy-btn" id="btn-copy-choices" onclick="copyMyChoices()" style="flex:1;">Copy choices to send</button>
@@ -1056,7 +1089,7 @@
 
   <div class="ideas-nav">
     <button class="inav-btn" id="idea-prev" onclick="stepIdeas(-1)" disabled>← Back</button>
-    <span class="ideas-step-lbl" id="idea-step-lbl">Idea 1 of 5</span>
+    <span class="ideas-step-lbl" id="idea-step-lbl">Idea 1 of 6</span>
     <button class="inav-btn primary" id="idea-next" onclick="stepIdeas(1)">Next idea →</button>
   </div>
 </section>
@@ -1224,6 +1257,8 @@
         <div class="spec-choice-grid">
           <div><strong>Roof:</strong> <span id="cs-roof">Standard Roof — 770 mm cantilever (0 posts)</span></div>
           <div><strong>Clock Side Wall:</strong> <span id="cs-shield">Open right side (as now)</span></div>
+          <div><strong>Bar Right Corner:</strong> <span id="cs-barcorner">Curved Parisian Bistro End (+ 4-corner overhead storage rack)</span></div>
+          <div><strong>Centre Table &amp; Bed:</strong> <span id="cs-ctable">Classic marble bistro + pull-out guest bed option (1,860 × 860 mm)</span></div>
           <div><strong>Boule Warmer:</strong> <span id="cs-warmer">Option A — Open brushed-brass rails (160 mm above rad)</span></div>
           <div><strong>Table &amp; Circles:</strong> <span id="cs-table">Wall-hung fold-up bistro set + 2 × 500 mm circles hook</span></div>
           <div><strong>Garden Planting:</strong> <span id="cs-plants">Provence (Olive pots, Hidcote lavender, Stipa, rosemary)</span></div>
@@ -1268,9 +1303,9 @@
           <tbody>
             <tr><th>Interior Floor</th><td>Matte-black engineered oak planks (hard-wearing satin-matte lacquer, flush transition to black decking)</td></tr>
             <tr><th>Wall Finishes</th><td>Lower half vertical timber panelling in deep Ricard Cobalt Blue; upper half warm Provençal ochre lime-wash plaster; honey-oak dado rail &amp; skirting</td></tr>
-            <tr><th>Far-Back Ricard Bar (1,996 mm)</th><td>Wall-to-wall fitted Ricard-blue base units (1,780 mm) with 2-tier drawers, honey-oak worktop, integrated under-counter glass-door drinks fridge (unobstructed floor access), overhead black-steel &amp; oak rack for <strong>8 hanging glasses</strong>, wall rail for <strong>4 inverted Ricard optics</strong></td></tr>
+            <tr><th>Far-Back Ricard Bar (1,996 mm)</th><td>Flush-left Ricard-blue base units (1,560 mm) with 2-tier drawers, zero bottom footrail, <span id="cs-bar-detail">quarter-round curved Parisian bistro oak &amp; fluted blue right end</span>, glass-door drinks fridge, <strong>4-corner ceiling-hung rack</strong> for <strong>8 hanging glasses</strong> + <strong>brushed-brass overhead top storage gallery</strong>, and <strong>4 inverted Ricard optics</strong></td></tr>
             <tr><th>Heating (No Wood Burner)</th><td>Wall-mounted matte-black vertical-column <strong>electric radiator</strong> on fused spur (1,690 mm right wall) + <span id="cs-warmer-spec">twin open brushed-brass boule-warming rails 160 mm above radiator + turned brass/oak jack dish</span></td></tr>
-            <tr><th>Built-In Bench &amp; Match Wall</th><td>Left-wall upholstered bench with 2 deep Ricard-blue storage drawers, oak trophy shelf &amp; brass medal rail; interior clock-wall honey-oak peg rail with brass hook for <strong>2 × 500 mm pétanque circles</strong> &amp; fold-up café table/2 chairs</td></tr>
+            <tr><th>Seating, Bed &amp; Centre Table</th><td>Left-wall 1,260 mm upholstered banquette beside sliding doors (550 mm clear bar drawer pull), convertible into <strong>1,860 × 860 mm pull-out guest bed</strong> across floor; <span id="cs-ctable-detail">classic round marble bistro table (stows clear for bed)</span>; interior clock-wall oak peg rail &amp; brass hook for <strong>2 × 500 mm pétanque circles</strong> &amp; fold-up outdoor bistro set</td></tr>
             <tr><th>Electrical Schedule</th><td>Armoured SWA supply to consumer unit · Dedicated fused spur for electric radiator · Weatherproof feed &amp; warm LED backlight inside Ø 1,320 mm single-hand Bristol Bus Station clock · Dimmable brass pendant, bar LED strip, fridge socket, soffit downlights &amp; festoon switch</td></tr>
           </tbody>
         </table>
@@ -1297,7 +1332,7 @@
       </div>
 
       <dl class="guide-list">
-        <div class="guide-row"><dt>Try ideas</dt><dd>Steps through 5 simple choices one at a time — <strong>Roof cover</strong>, <strong>Clock side wall</strong>, <strong>Boule warmer</strong>, <strong>Fold-up table</strong>, and <strong>Garden plants</strong> — automatically moving the camera to show each one.</dd></div>
+        <div class="guide-row"><dt>Try ideas</dt><dd>Steps through 6 easy choices one at a time — <strong>Roof</strong>, <strong>Clock side</strong>, <strong>Bar corner</strong>, <strong>Guest bed &amp; clever table</strong>, <strong>Match-day kit</strong>, and <strong>Garden plants</strong> — automatically gliding the camera to show each one live.</dd></div>
         <div class="guide-row"><dt>Bottom bar</dt><dd>Jump straight to <strong>Outside</strong>, <strong>Garden</strong>, <strong>Inside</strong>, <strong>Roof off</strong>, <strong>Top view</strong>, or switch between <strong>Day</strong> and <strong>Evening</strong> lighting.</dd></div>
         <div class="guide-row"><dt>Photos &amp; 360°</dt><dd>Browse high-resolution photos or drag around full 360° views from the black decking and inside the Ricard bar. Pinch or double-tap any photo to zoom in.</dd></div>
         <div class="guide-row"><dt>Plans &amp; sizes</dt><dd>Pinch with two fingers (or double-tap) to zoom right into the floor plan and side elevations. In <strong>3D → Top view → Measure</strong>, tap any two spots to check a distance.</dd></div>
@@ -1365,6 +1400,10 @@ let active3dPreset = 'pavilion';
 let isDusk = true;              // Opens in dramatic blue-hour Dusk (matches The Summer House!)
 let roofMode = 'standard';      // 'standard' (770 mm) | 'rain' (~1.84 m Rain Canopy)
 let clockShield = 'open';       // 'open' | 'short' (+770 mm wing) | 'full' (+1.84 m full side wall)
+let barCornerOpt = 'curved';    // 'curved' | 'shelves' | 'basket'
+let seatMode = 'day';           // 'day' | 'bed' (1.86 x 0.86 m pull-out guest bed)
+let centerTableOpt = 'classic'; // 'floor' | 'ceiling' | 'classic'
+let centerTableStowed = false;  // true = dropped flush into floor OR folded flat at roof
 let warmerOpt = 'A';            // 'A' (Brass Rails) | 'B' (Oak Tray) | 'C' (Rad Grille)
 let tableOpt = 'stored';        // 'stored' (Wall) | 'outside' (Black Decking)
 let plantOpt = 'provence';      // 'provence' | 'riviera' | 'kitchen'
@@ -1393,6 +1432,11 @@ const SHIELD_NOTES = {
   open: 'Open right side as now — clean outlook onto the stone wall and flower border.',
   short: 'Right cedar wing extends 770 mm to the roof edge — mirrors the left door wing and shields the clock.',
   full: 'Full 1.84 m cedar side wall under the Rain Canopy — total wind & rain cover for clock and bench (zero posts).',
+};
+const BAR_CORNER_NOTES = {
+  curved: 'Parisian bistro curved oak top & fluted blue end — softens the 127° corner cleanly beside the radiator.',
+  shelves: '3-tier 127° angled honey-oak bottle & barware display shelves with slim brass retaining rails.',
+  basket: 'Cleanly capped bar end + woven French willow lidded hamper storing guest duvet & pillows in the corner.',
 };
 const WARMER_NOTES = {
   A: 'Recommended — open brass rails give the best warm airflow, plus a small cup for the jacks.',
@@ -1518,8 +1562,14 @@ const VIEWS_PLATES = [
   { id: 'rain_day',   label: 'Rain Day',   title: 'Rain Canopy Afternoon · Sheltered Decking & Café Table',          src: './images/final_plan/v3_rain_canopy_golden.jpg?v=17' },
   { id: 'shield_s',   label: 'Clock Wing', title: 'Clock Side Wing (+770 mm) · Matches Left Door Wing to Roofline',  src: './images/final_plan/v3_clock_shield_short.jpg?v=22' },
   { id: 'shield_f',   label: 'Full Side',  title: 'Full Right Side Wall (+1.84 m) · Enclosed Clock & Bench Shelter', src: './images/final_plan/v3_clock_shield_full.jpg?v=22' },
-  { id: 'bar',        label: 'Ricard Bar', title: 'Inside · Ricard Blue & Yellow Bar & Electric Radiator',           src: './images/final_plan/final_01_hero_ricard_optics_editorial.jpg?v=23' },
+  { id: 'bar',        label: 'Ricard Bar', title: 'Inside · Curved Bistro Bar, 4-Corner Overhead Storage & Radiator',  src: './images/final_plan/final_01_hero_ricard_optics_editorial.jpg?v=24' },
   { id: 'optics',     label: 'Optics',     title: 'Bar Detail · 8 Hanging Glasses Up & 4 Ricard Optics Down',        src: './images/final_plan/final_01b_ricard_optics_closeup.jpg?v=23' },
+  { id: 'bar_curv',   label: 'Curved Bar', title: 'Idea · Curved Parisian Bistro End & 4-Corner Top Rack Storage',   src: './images/final_plan/v3_idea_bar_curved.jpg?v=24' },
+  { id: 'bar_shlf',   label: 'Bar Shelves',title: 'Idea · 127° Angled Oak Bottle Shelves & Overhead Storage',        src: './images/final_plan/v3_idea_bar_shelves.jpg?v=24' },
+  { id: 'bar_bskt',   label: 'Basket End', title: 'Idea · Shortened Bar + Woven French Bedding Basket in Corner',    src: './images/final_plan/v3_idea_bar_basket.jpg?v=24' },
+  { id: 'guest_bed',  label: 'Guest Bed',  title: 'Idea · 1.86 × 0.86 m Pull-Out Guest Bed Across Black Oak Floor',  src: './images/final_plan/v3_idea_guest_bed.jpg?v=24' },
+  { id: 'tbl_floor',  label: 'Floor Table',title: 'Idea · Pop-Up Recessed Floor Table (Rises From Flush Hatch)',     src: './images/final_plan/v3_idea_table_floor_up.jpg?v=24' },
+  { id: 'tbl_roof',   label: 'Roof Table', title: 'Idea · Ceiling Drop-Down Fold-Out Table (Folds Flat at Roof)',    src: './images/final_plan/v3_idea_table_ceiling_down.jpg?v=24' },
   { id: 'warmer_a',   label: 'Brass Rails',title: 'Boule Warmer · Open Brass Rails + Jack Cup above Radiator',       src: './images/final_plan/v3_warmer_a_brass_rails.jpg?v=17' },
   { id: 'warmer_b',   label: 'Oak Shelf',  title: 'Boule Warmer · Honey-Oak Shelf with 6 Brass-Lined Air Vents',     src: './images/final_plan/v3_warmer_b_oak_tray.jpg?v=17' },
   { id: 'warmer_c',   label: 'Rad Grille', title: 'Boule Warmer · Matte-Black Slotted Steel Radiator-Top Grille',    src: './images/final_plan/v3_warmer_c_radiator_grille.jpg?v=17' },
@@ -1534,7 +1584,7 @@ const VIEWS_PLATES = [
 function getPlansPlates() {
   const isRain = (roofMode === 'rain');
   return [
-    { id: 'floor',   label: 'Floor plan', title: isRain ? 'Floor Plan · Extended 1840 mm Rain Canopy Dashed Footprint' : 'Furnished Floor Plan · Exact Millimeters & Dashed 770 mm Overhang', src: './images/plans/plan_floor.jpg?v=23', hasSvg: true },
+    { id: 'floor',   label: 'Floor plan', title: isRain ? 'Floor Plan · Extended 1840 mm Rain Canopy Dashed Footprint' : 'Furnished Floor Plan · Exact Millimeters & Dashed 770 mm Overhang', src: './images/plans/plan_floor.jpg?v=24', hasSvg: true },
     { id: 'site',    label: 'Site plan',  title: 'Measured Garden Site Plan · All 6 Outer Dimensions Verified', src: './images/plans/plan_site.jpg?v=15', hasSvg: true },
     { id: 'front',   label: 'Front',      title: isRain ? 'Rain Canopy Front Elevation · 1840 mm Cover, 1 Post & Café Table' : 'Front Elevation · Bi-Folds, Ø 1320 mm Clock & Zero Posts', src: isRain ? './images/plans/plan_rain_front_elevation.jpg?v=15' : './images/plans/plan_front_elevation.jpg?v=15', hasSvg: true },
     { id: 'side',    label: 'Side slope', title: isRain ? 'Rain Canopy Side Profile · 1840 mm Shelter & Matte-Black Steel Post' : 'Side Elevation · 340 mm EPDM Roof Slope & 770 mm Cantilever', src: isRain ? './images/plans/plan_rain_side_elevation.jpg?v=15' : './images/plans/plan_side_elevation.jpg?v=15', hasSvg: true },
@@ -1560,7 +1610,7 @@ const PLAN_COORDS = {
     ROOF:[[867.0,51.0],[1158.6,270.4],[1158.6,718.4],[798.6,718.4],[469.2,500.0]],
     RAIN_ROOF:[[867.0,50.9],[1158.5,270.4],[1166.9,891.2],[746.1,891.2],[380.9,607.7]],
     RAIN_POST:[1153.0,880.8],
-    BAR:[996.4,188.0], RAD:[1121.7,432.2], SOFA:[724.2,325.1], SCALE_PX:173.9
+    BAR:[980.4,175.9], RAD:[1121.7,432.2], SOFA:[724.2,325.1], SCALE_PX:173.9
   },
   site: {
     A:[745.1,367.4], B:[1028.6,367.4], C:[1028.6,15.4], E:[575.5,198.7], F:[772.8,237.8],
@@ -1620,6 +1670,9 @@ function buildChoicesUrl() {
   const p = new URLSearchParams();
   if (roofMode !== 'standard') p.set('roof', roofMode);
   if (clockShield !== 'open') p.set('side', clockShield);
+  if (barCornerOpt !== 'curved') p.set('bar', barCornerOpt);
+  if (seatMode !== 'day') p.set('bed', '1');
+  if (centerTableOpt !== 'classic') p.set('ctable', centerTableOpt);
   if (warmerOpt !== 'A') p.set('warmer', warmerOpt);
   if (tableOpt !== 'stored') p.set('table', tableOpt);
   if (plantOpt !== 'provence') p.set('plants', plantOpt);
@@ -1637,30 +1690,56 @@ function getChoicesReadable() {
     short: 'Short Right Wing (+770 mm cedar wing to standard roofline)',
     full: 'Full Right Side Wall (+1,840 mm cedar wall to Rain Canopy edge)',
   }[clockShield];
+  const barCornerTxt = {
+    curved: 'Curved Parisian Bistro End (+ 4-corner top rack storage)',
+    shelves: '127° Angled Oak Bottle Shelves (+ 4-corner top rack storage)',
+    basket: 'Clean Capped Bar + Woven French Bedding Basket (+ 4-corner top rack storage)',
+  }[barCornerOpt];
+  const ctableTxt = {
+    floor: 'Pop-Up Recessed Floor Table (charred oak & brass, drops flush for 1.86 m guest bed)',
+    ceiling: 'Ceiling Drop-Down Fold-Out Table (4 slim steel cables, folds flat at roof with LED)',
+    classic: 'Classic Round Carrara Marble Bistro Table (+ pull-out guest bed ready)',
+  }[centerTableOpt];
   const warmerTxt = { A: 'Brass Rails (above radiator)', B: 'Oak Shelf (6 brass vents)', C: 'Radiator-Top Grille' }[warmerOpt];
   const tableTxt = tableOpt === 'outside' ? 'Out on Decking (+ wall circle hook)' : 'Hung on Wall (+ wall circle hook)';
   const plantTxt = { provence: 'Provence (Olives & Lavender)', riviera: 'Riviera (Agapanthus & Gold)', kitchen: 'Kitchen (Bay Trees & Herbs)' }[plantOpt];
-  return { roofTxt, shieldTxt, warmerTxt, tableTxt, plantTxt };
+  return { roofTxt, shieldTxt, barCornerTxt, ctableTxt, warmerTxt, tableTxt, plantTxt };
 }
 function syncSummaryUi() {
   const c = getChoicesReadable();
   const isRain = (roofMode === 'rain');
   const fullSide = (clockShield === 'full');
-  const sr = document.getElementById('sum-roof'); if (sr) sr.textContent = isRain ? 'Rain Canopy (1.84 m)' : 'Standard Roof (770 mm)';
-  const ssh = document.getElementById('sum-shield'); if (ssh) ssh.textContent = { open: 'Open (as now)', short: 'Short Wing (+770 mm)', full: 'Full Cover (+1.84 m)' }[clockShield];
+  const sr = document.getElementById('sum-roof');
+  if (sr) sr.textContent = (isRain ? 'Rain Canopy' : 'Standard Roof') + ' · ' + ({ open: 'Open', short: '+770 mm Wing', full: 'Full Side' }[clockShield]);
+  const sbar = document.getElementById('sum-bar');
+  if (sbar) sbar.textContent = { curved: 'Curved Bistro End', shelves: 'Angled Shelves', basket: 'Bedding Basket' }[barCornerOpt];
+  const sct = document.getElementById('sum-ctable');
+  if (sct) sct.textContent = ({ floor: 'Pop-Up Floor', ceiling: 'Roof Drop-Down', classic: 'Marble Bistro' }[centerTableOpt]) + (seatMode === 'bed' ? ' · Bed Out' : ' · Bed Ready');
   const sw = document.getElementById('sum-warmer'); if (sw) sw.textContent = { A: 'Brass Rails', B: 'Oak Shelf', C: 'Radiator Grille' }[warmerOpt];
   const st = document.getElementById('sum-table'); if (st) st.textContent = tableOpt === 'outside' ? 'Out on Decking' : 'Hung on Wall';
   const sp = document.getElementById('sum-plants'); if (sp) sp.textContent = { provence: 'Provence', riviera: 'Riviera', kitchen: 'Kitchen' }[plantOpt];
   const urlEl = document.getElementById('share-url'); if (urlEl) urlEl.value = buildChoicesUrl();
   const noteEl = document.getElementById('share-choices-note');
-  if (noteEl) noteEl.textContent = `Current choices: ${sr?.textContent} · ${ssh?.textContent} · ${sw?.textContent} · ${sp?.textContent}`;
+  if (noteEl) noteEl.textContent = `Current choices: ${sr?.textContent} · ${sbar?.textContent} · ${sw?.textContent} · ${sp?.textContent}`;
 
   const setTxt = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
   setTxt('cs-roof', c.roofTxt);
   setTxt('cs-shield', c.shieldTxt);
+  setTxt('cs-barcorner', c.barCornerTxt);
+  setTxt('cs-ctable', c.ctableTxt);
   setTxt('cs-warmer', c.warmerTxt);
   setTxt('cs-table', c.tableTxt);
   setTxt('cs-plants', c.plantTxt);
+  setTxt('cs-bar-detail', {
+    curved: 'quarter-round curved Parisian bistro oak worktop & fluted Ricard-blue right end (1,780 mm total incl. curve)',
+    shelves: '3-tier 127° chamfered honey-oak open bottle & barware display shelves with brass rails',
+    basket: 'clean bullnose-capped right end + woven French willow lidded bedding hamper tucked into the 127° corner',
+  }[barCornerOpt]);
+  setTxt('cs-ctable-detail', {
+    floor: 'flush-recessed 600 × 600 mm charred-oak & brass Pop-Up Floor Table on telescopic column (requires ~650 × 650 × 300 mm waterproof subfloor recess pit built into floor base)',
+    ceiling: '840 × 560 mm 3-leaf honey-oak Ceiling Drop-Down Table suspended on 4 slim steel cables from overhead rafters (folds flat to ceiling with recessed LED when stowed)',
+    classic: 'classic round Carrara marble bistro table (stows clear when pulling out the guest bed)',
+  }[centerTableOpt]);
   setTxt('cs-rightwall', {
     open: '1,690 mm (open right side past clock)',
     short: '2,460 mm (incl. +770 mm right cedar clock wing)',
@@ -1702,8 +1781,10 @@ window.copyContractorSpec = async () => {
     "SELECTED OPTIONS:",
     `• Roof: ${c.roofTxt}`,
     `• Clock Side Wall: ${c.shieldTxt}`,
+    `• Right Bar Corner: ${c.barCornerTxt}`,
+    `• Centre Table & Bed: ${c.ctableTxt}`,
     `• Boule Warmer: ${c.warmerTxt}`,
-    `• Table & Circles: ${c.tableTxt}`,
+    `• Outdoor Table & Circles: ${c.tableTxt}`,
     `• Garden Planting: ${c.plantTxt}`,
     "",
     "EXACT MEASUREMENTS (mm):",
@@ -1725,9 +1806,9 @@ window.copyContractorSpec = async () => {
     "INTERIOR FINISHES & M&E:",
     "• Floor: Matte-black engineered oak planks",
     "• Walls: Deep Ricard Cobalt Blue lower vertical panelling, Provençal ochre upper plaster, honey-oak trims",
-    "• Bar (1,996 mm back wall): Wall-to-wall fitted Ricard-blue units (1,780 mm) with 2-tier drawers, honey-oak worktop, glass-door drinks fridge (unobstructed floor access), overhead rack for 8 hanging glasses, 4 inverted Ricard optics",
+    `• Bar (1,996 mm back wall): Flush-left Ricard-blue 2-tier drawer units (1,560 mm, NO bottom footrail), ${c.barCornerTxt}, honey-oak worktop, glass-door drinks fridge, 4-corner ceiling-hung rack for 8 hanging glasses + top brass-railed storage gallery, 4 inverted Ricard optics`,
     "• Heating: Wall-mounted matte-black electric column radiator (NO wood burner / NO flue) + boule warmer above",
-    "• Storage: Built-in bench shifted toward bi-folds (550 mm unobstructed bar drawer pull clearance), oak trophy shelf & medal rail; interior clock-wall oak peg rail + brass hook for 2 x 500 mm pétanque circles & folded bistro table/2 chairs",
+    `• Seating, Guest Bed & Table: Built-in 1,260 mm banquette beside sliding doors (550 mm clear bar drawer pull), pull-out 1,860 x 860 mm guest bed across floor; ${c.ctableTxt}; clock-wall oak peg rail + brass hook for 2 x 500 mm pétanque circles & folded outdoor bistro set`,
   ].join("\n");
   try { await navigator.clipboard.writeText(txt); }
   catch {
@@ -1744,7 +1825,7 @@ window.copyContractorSpec = async () => {
 window.copyMyChoices = async () => {
   const c = getChoicesReadable();
   const url = buildChoicesUrl();
-  const msg = `Mark's Boules Pavilion — my favourite setup:\n• Roof: ${c.roofTxt}\n• Clock Side Wall: ${c.shieldTxt}\n• Boule Warmer: ${c.warmerTxt}\n• Table: ${c.tableTxt}\n• Garden: ${c.plantTxt}\n\nOpen my setup in 3D: ${url}`;
+  const msg = `Mark's Boules Pavilion — my favourite setup:\n• Roof: ${c.roofTxt}\n• Clock Side: ${c.shieldTxt}\n• Right Bar Corner: ${c.barCornerTxt}\n• Centre Table & Bed: ${c.ctableTxt}\n• Boule Warmer: ${c.warmerTxt}\n• Outdoor Table: ${c.tableTxt}\n• Garden: ${c.plantTxt}\n\nOpen my setup in 3D: ${url}`;
   try { await navigator.clipboard.writeText(msg); }
   catch {
     const ta = document.createElement('textarea'); ta.value = msg;
@@ -1894,8 +1975,11 @@ function applyLightingMode() {
 window.toggleDaylight = () => { userPickedLighting = true; isDusk = !isDusk; applyLightingMode(); };
 
 // 3D Scene Handles, Live Configurator Groups & Bi-Fold Quaternion Animation
-let roofStdGroup = null, roofRainGroup = null, surrGroup = null;
+let roofStdGroup = null, roofRainGroup = null, surrGroup = null, interiorRugObj = null;
 let shieldShortGroup = null, shieldFullGroup = null;
+const barCornerGroups = { curved: null, shelves: null, basket: null };
+let seatDayGroup = null, seatBedGroup = null;
+const ctableGroups = { floorUp: null, floorFlush: null, ceilingDown: null, ceilingStowed: null, classic: null };
 const rainPostObjs = [];
 const warmerGroups = { A: null, B: null, C: null };
 let furnStoredGroup = null, furnOutsideGroup = null;
@@ -1913,6 +1997,17 @@ function syncSceneVisibility() {
   if (shieldShortGroup) shieldShortGroup.visible = (clockShield === 'short');
   if (shieldFullGroup)  shieldFullGroup.visible  = (clockShield === 'full');
   rainPostObjs.forEach(p => { p.visible = (clockShield !== 'full'); });
+  Object.entries(barCornerGroups).forEach(([k, g]) => { if (g) g.visible = (barCornerOpt === k); });
+  if (seatDayGroup) seatDayGroup.visible = (seatMode === 'day');
+  if (seatBedGroup) seatBedGroup.visible = (seatMode === 'bed');
+  const stowed = centerTableStowed || (seatMode === 'bed');
+  if (ctableGroups.floorUp)       ctableGroups.floorUp.visible       = (centerTableOpt === 'floor' && !stowed);
+  if (ctableGroups.floorFlush)    ctableGroups.floorFlush.visible    = (centerTableOpt === 'floor' && stowed);
+  if (ctableGroups.ceilingDown)   ctableGroups.ceilingDown.visible   = (centerTableOpt === 'ceiling' && !stowed);
+  if (ctableGroups.ceilingStowed) ctableGroups.ceilingStowed.visible = (centerTableOpt === 'ceiling' && stowed);
+  if (ctableGroups.classic)       ctableGroups.classic.visible       = (centerTableOpt === 'classic' && !stowed);
+  // Hide woven rug when showcasing the flush-recessed Pop-Up Floor Table so the brass floor bezel & lift hatch read cleanly!
+  if (interiorRugObj) interiorRugObj.visible = (centerTableOpt !== 'floor');
   Object.entries(warmerGroups).forEach(([k, g]) => { if (g) g.visible = (warmerOpt === k); });
   if (furnStoredGroup)  furnStoredGroup.visible  = (tableOpt === 'stored');
   if (furnOutsideGroup) furnOutsideGroup.visible = (tableOpt === 'outside');
@@ -2034,8 +2129,89 @@ window.toggleIdeasCard = (force) => {
   if (ideasOpen) goIdeaStep(activeIdeaStep);
 };
 
+function syncInsideIdeasUi() {
+  document.querySelectorAll('#ideas-card [data-bar-corner]').forEach(b => b.classList.toggle('on', b.dataset.barCorner === barCornerOpt));
+  const bcn = document.getElementById('bar-corner-note');
+  if (bcn) bcn.textContent = BAR_CORNER_NOTES[barCornerOpt];
+  document.querySelectorAll('#ideas-card [data-seat-mode]').forEach(b => b.classList.toggle('on', b.dataset.seatMode === seatMode));
+  document.querySelectorAll('#ideas-card [data-ctable]').forEach(b => b.classList.toggle('on', b.dataset.ctable === centerTableOpt));
+  const stowBtn = document.getElementById('btn-ctable-stow');
+  const stowLbl = document.getElementById('lbl-ctable-stow');
+  const noteEl = document.getElementById('ctable-note');
+  const stowed = centerTableStowed || (seatMode === 'bed');
+  if (stowBtn && stowLbl) {
+    if (centerTableOpt === 'floor') {
+      stowBtn.style.display = 'inline-flex';
+      stowBtn.classList.toggle('on', stowed);
+      stowLbl.textContent = stowed ? 'Raise from floor' : 'Drop flush';
+    } else if (centerTableOpt === 'ceiling') {
+      stowBtn.style.display = 'inline-flex';
+      stowBtn.classList.toggle('on', stowed);
+      stowLbl.textContent = stowed ? 'Lower from roof' : 'Fold up to roof';
+    } else {
+      stowBtn.style.display = 'none';
+    }
+  }
+  if (noteEl) {
+    if (seatMode === 'bed') {
+      noteEl.textContent = '1.86 × 0.86 m guest bed pulled out across the floor — table stowed clear, left bar drawers still accessible!';
+    } else if (centerTableOpt === 'floor') {
+      noteEl.textContent = stowed
+        ? 'Dropped 100% flush into the black oak floor (brass lift ring) — flat floor ready for the guest bed.'
+        : 'Charred-oak & brass table rises smoothly out of a flush floor hatch on a telescopic column.';
+    } else if (centerTableOpt === 'ceiling') {
+      noteEl.textContent = stowed
+        ? 'Folded flat up against the honey-oak roof rafters with warm recessed LED — zero floor footprint.'
+        : '3-leaf folding oak table lowered from the roof on 4 slim steel cables — completely leg-free floor.';
+    } else {
+      noteEl.textContent = 'Classic round marble bistro table — stows clear when pulling out the guest bed.';
+    }
+  }
+}
+
+window.setBarCorner = (opt) => {
+  if (!['curved', 'shelves', 'basket'].includes(opt)) return;
+  barCornerOpt = opt;
+  syncInsideIdeasUi();
+  syncSceneVisibility();
+  syncSummaryUi();
+};
+
+window.setSeatMode = (mode) => {
+  seatMode = (mode === 'bed') ? 'bed' : 'day';
+  if (seatMode === 'bed') centerTableStowed = true;
+  else centerTableStowed = false;
+  syncInsideIdeasUi();
+  syncSceneVisibility();
+  syncSummaryUi();
+};
+
+window.setCenterTable = (opt) => {
+  if (!['floor', 'ceiling', 'classic'].includes(opt)) return;
+  centerTableOpt = opt;
+  // Picking a table while Guest Bed is out smoothly returns to Day Sofa so you immediately see the raised/lowered table!
+  if (seatMode === 'bed') seatMode = 'day';
+  centerTableStowed = false;
+  syncInsideIdeasUi();
+  syncSceneVisibility();
+  syncSummaryUi();
+};
+
+window.toggleCenterTableStow = () => {
+  if (centerTableOpt === 'classic') return;
+  if (seatMode === 'bed') {
+    seatMode = 'day';
+    centerTableStowed = false;
+  } else {
+    centerTableStowed = !centerTableStowed;
+  }
+  syncInsideIdeasUi();
+  syncSceneVisibility();
+  syncSummaryUi();
+};
+
 window.goIdeaStep = (step) => {
-  activeIdeaStep = Math.max(0, Math.min(5, step));
+  activeIdeaStep = Math.max(0, Math.min(6, step));
   document.querySelectorAll('#ideas-card .itab').forEach(b => {
     const on = Number(b.dataset.step) === activeIdeaStep;
     b.classList.toggle('on', on);
@@ -2045,13 +2221,14 @@ window.goIdeaStep = (step) => {
   document.querySelectorAll('#ideas-card .idea-pane').forEach(p => {
     p.classList.toggle('on', Number(p.dataset.pane) === activeIdeaStep);
   });
+  syncInsideIdeasUi();
   syncSummaryUi();
   const prev = document.getElementById('idea-prev');
   const next = document.getElementById('idea-next');
   const lbl = document.getElementById('idea-step-lbl');
   if (prev) prev.disabled = (activeIdeaStep === 0);
-  if (next) next.textContent = activeIdeaStep === 5 ? 'Done ✓' : (activeIdeaStep === 4 ? 'See summary →' : 'Next idea →');
-  if (lbl) lbl.textContent = activeIdeaStep === 5 ? 'Ready to share' : `Idea ${activeIdeaStep + 1} of 5`;
+  if (next) next.textContent = activeIdeaStep === 6 ? 'Done ✓' : (activeIdeaStep === 5 ? 'See summary →' : 'Next idea →');
+  if (lbl) lbl.textContent = activeIdeaStep === 6 ? 'Ready to share' : `Idea ${activeIdeaStep + 1} of 6`;
 
   // Automatically glide the 3D camera right to what Mark is choosing!
   if (activeMode !== '3d') return;
@@ -2061,30 +2238,30 @@ window.goIdeaStep = (step) => {
     flyTo('clock_side');
   } else if (activeIdeaStep === 2) {
     if (!biFoldOpen) { biFoldOpen = true; bfAnim.tgt = 1.0; syncRailStates(); }
-    flyTo('warmer');
+    flyTo('bar_corner');
   } else if (activeIdeaStep === 3) {
-    if (tableOpt === 'outside') flyTo('decking_table');
-    else {
-      if (!biFoldOpen) { biFoldOpen = true; bfAnim.tgt = 1.0; syncRailStates(); }
-      flyTo('storage');
-    }
+    if (!biFoldOpen) { biFoldOpen = true; bfAnim.tgt = 1.0; syncRailStates(); }
+    flyTo('inside_room');
   } else if (activeIdeaStep === 4) {
+    if (!biFoldOpen) { biFoldOpen = true; bfAnim.tgt = 1.0; syncRailStates(); }
+    flyTo('warmer');
+  } else if (activeIdeaStep === 5) {
     if (isDusk && !userPickedLighting) { isDusk = false; applyLightingMode(); }
     flyTo('garden');
-  } else if (activeIdeaStep === 5) {
+  } else if (activeIdeaStep === 6) {
     flyTo(roofMode === 'rain' ? 'pavilion_rain' : 'pavilion');
   }
 };
 
 window.stepIdeas = (dir) => {
-  if (dir > 0 && activeIdeaStep === 5) {
+  if (dir > 0 && activeIdeaStep === 6) {
     toggleIdeasCard(false);
     return;
   }
   goIdeaStep(activeIdeaStep + dir);
 };
 
-window.setWarmer = (opt) => {
+window.setWarmer = (opt, autoFly = false) => {
   if (!['A', 'B', 'C'].includes(opt)) return;
   warmerOpt = opt;
   document.querySelectorAll('#ideas-card [data-warmer]').forEach(b => b.classList.toggle('on', b.dataset.warmer === opt));
@@ -2092,6 +2269,7 @@ window.setWarmer = (opt) => {
   if (note) note.textContent = WARMER_NOTES[opt];
   syncSceneVisibility();
   syncSummaryUi();
+  if (autoFly && activeMode === '3d') flyTo('warmer');
   if (!ideasOpen) {
     const labels = { A: 'Boule Warmer · Brass Rails', B: 'Boule Warmer · Oak Shelf', C: 'Boule Warmer · Radiator Grille' };
     showToast(labels[opt]);
@@ -2338,6 +2516,8 @@ function getPreset(name) {
     decking_table: { pos: port ? [3.20, 1.78, 9.30]  : [3.22, 1.66, 8.30], tgt: [4.95, 0.92, 4.95], fov: port ? 52 : 46, roof: true, interior: false },
     garden:        { pos: port ? [-0.25, 6.20, 16.5] : [0.35, 5.45, 15.8], tgt: [4.55, 0.72, 6.00], fov: port ? 56 : 48, roof: true, interior: false },
     inside:        interiorPreset([4.40, 1.44, 3.02], [5.62, 1.22, 1.94], port ? 76 : 64),
+    bar_corner:    interiorPreset([4.16, 1.46, 3.16], [5.68, 1.22, 1.96], port ? 78 : 66),
+    inside_room:   interiorPreset([3.92, 1.48, 3.18], [5.32, 1.06, 2.58], port ? 80 : 68),
     warmer:        interiorPreset(port ? [4.62, 1.26, 3.14] : [4.54, 1.26, 3.14], [6.32, 0.96, 3.14], port ? 70 : 56),
     storage:       interiorPreset([4.84, 1.28, 2.34], [5.52, 1.06, 3.86], port ? 74 : 60),
     roofoff:       { pos: [4.25, 5.15, 6.18], tgt: [4.72, 0.92, 2.75], fov: port ? 56 : 48, roof: false, interior: false },
@@ -2361,7 +2541,7 @@ window.flyTo = (name) => {
   const isPlan = (name === 'plan');
   active3dPreset = name;
   document.querySelectorAll('#dock-3d [id^="v-"]').forEach(b => b.classList.remove('on'));
-  const dockKey = (name === 'warmer' || name === 'storage') ? 'inside' : ((name === 'decking_table' || name === 'pavilion_rain' || name === 'clock_side') ? 'pavilion' : name);
+  const dockKey = (name === 'warmer' || name === 'storage' || name === 'bar_corner' || name === 'inside_room') ? 'inside' : ((name === 'decking_table' || name === 'pavilion_rain' || name === 'clock_side') ? 'pavilion' : name);
   document.getElementById('v-' + dockKey)?.classList.add('on');
 
   if (!isPlan && measureActive) setMeasureActive(false);
@@ -2666,7 +2846,7 @@ const loaderEl = document.getElementById('loader');
 const loaderFill = document.getElementById('loader-fill');
 const loaderSub = document.getElementById('loader-sub');
 const loaderFallback = document.getElementById('loader-fallback');
-const GLB_UNCOMPRESSED_BYTES = 11822860; // Exact byte size of marks_pavilion.glb?v=23 (avoids gzip Content-Length mismatch!)
+const GLB_UNCOMPRESSED_BYTES = 12573112; // Exact byte size of marks_pavilion.glb?v=24 (avoids gzip Content-Length mismatch!)
 let glbDone = false;
 const slowTimer = setTimeout(() => {
   if (!glbDone && loaderFallback) loaderFallback.style.display = 'inline-flex';
@@ -2711,7 +2891,7 @@ function attachFoliageWindShader(mat) {
 }
 
 new GLTFLoader().load(
-  './marks_pavilion.glb?v=23',
+  './marks_pavilion.glb?v=24',
   (gltf) => {
     loaderFill.style.width = '94%';
     loaderSub.textContent = 'Preparing 3D scene…';
@@ -2722,8 +2902,19 @@ new GLTFLoader().load(
       if (obj.name === '00_Clubhouse_Roof')            roofStdGroup = obj;
       if (obj.name === '00_Clubhouse_Roof_RainCanopy') roofRainGroup = obj;
       if (obj.name === '00_Garden_Surroundings')       surrGroup = obj;
+      if (obj.name === 'F01_Rug')                      interiorRugObj = obj;
       if (obj.name === '05_ClockShield_ShortWing')     shieldShortGroup = obj;
       if (obj.name === '05_ClockShield_FullSide')      shieldFullGroup = obj;
+      if (obj.name === '06_BarCorner_Curved')          barCornerGroups.curved = obj;
+      if (obj.name === '06_BarCorner_AngledShelves')   barCornerGroups.shelves = obj;
+      if (obj.name === '06_BarCorner_Basket')          barCornerGroups.basket = obj;
+      if (obj.name === '07_Seat_Daytime')              seatDayGroup = obj;
+      if (obj.name === '07_Seat_BedOut')               seatBedGroup = obj;
+      if (obj.name === '08_Table_FloorUp')             ctableGroups.floorUp = obj;
+      if (obj.name === '08_Table_FloorFlush')          ctableGroups.floorFlush = obj;
+      if (obj.name === '08_Table_CeilingDown')         ctableGroups.ceilingDown = obj;
+      if (obj.name === '08_Table_CeilingStowed')       ctableGroups.ceilingStowed = obj;
+      if (obj.name === '08_Table_ClassicMarble')       ctableGroups.classic = obj;
       if (obj.name === 'RainRoof_CornerPost' || obj.name === 'RainRoof_CornerPostBase') rainPostObjs.push(obj);
       if (obj.name === '02_Warmer_A_BrassRails')       warmerGroups.A = obj;
       if (obj.name === '02_Warmer_B_OakPerforated')    warmerGroups.B = obj;
@@ -3420,11 +3611,14 @@ function animate(now) {
   }
 }
 
-// URL Deep-Link Support (?mode=plans&sheet=floor&roof=rain&side=full&warmer=B&table=outside&plants=riviera&light=day)
+// URL Deep-Link Support (?mode=plans&sheet=floor&roof=rain&side=full&bar=shelves&bed=1&ctable=ceiling&warmer=B&table=outside&plants=riviera&light=day)
 const qs = new URLSearchParams(location.search);
 if (qs.get('light') === 'day') { isDusk = false; applyLightingMode(); }
 if (qs.get('roof') === 'rain') setRoofMode('rain');
 if (['short', 'full'].includes(qs.get('side'))) setClockShield(qs.get('side'));
+if (['curved', 'shelves', 'basket'].includes(qs.get('bar'))) setBarCorner(qs.get('bar'));
+if (['floor', 'ceiling', 'classic'].includes(qs.get('ctable'))) setCenterTable(qs.get('ctable'));
+if (qs.get('bed') === '1') setSeatMode('bed');
 if (['A', 'B', 'C'].includes(qs.get('warmer'))) setWarmer(qs.get('warmer'));
 if (qs.get('table') === 'outside') setTableState('outside');
 if (['provence', 'riviera', 'kitchen'].includes(qs.get('plants'))) setPlanting(qs.get('plants'));
