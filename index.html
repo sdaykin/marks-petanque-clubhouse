@@ -895,7 +895,7 @@
   <div class="header-center">
     <div id="roof-toggle" class="glass pill-group" role="group" aria-label="Roof shelter option">
       <button class="pbtn on" id="roof-std" data-roof="standard" aria-pressed="true" onclick="setRoofMode('standard')">Standard<span class="roof-long"> Roof</span></button>
-      <button class="pbtn" id="roof-rain" data-roof="rain" aria-pressed="false" onclick="setRoofMode('rain')">Rain Canopy</button>
+      <button class="pbtn" id="roof-rain" data-roof="rain" aria-pressed="false" onclick="setRoofMode('rain')"><span class="roof-long">Rain </span>Canopy</button>
     </div>
   </div>
   <nav id="modes" class="glass pill-group" aria-label="View type">
@@ -2166,7 +2166,7 @@ function getPreset(name) {
   }
   const map = {
     pavilion:      { pos: port ? [3.65, 2.02, 11.45] : [3.45, 1.88, 9.05], tgt: [4.55, 1.18, 3.55], fov: port ? 50 : 46, roof: true },
-    pavilion_rain: { pos: port ? [2.85, 2.18, 13.45] : [2.80, 1.98, 10.65], tgt: [4.68, 1.12, 3.90], fov: port ? 52 : 48, roof: true },
+    pavilion_rain: { pos: port ? [3.45, 2.04, 10.15] : [3.05, 1.96, 10.05], tgt: [4.75, 1.22, 4.10], fov: port ? 64 : 50, roof: true },
     decking_table: { pos: port ? [3.20, 1.78, 9.30]  : [3.22, 1.66, 8.30], tgt: [4.95, 0.92, 4.95], fov: port ? 52 : 46, roof: true },
     garden:        { pos: port ? [-0.25, 6.20, 16.5] : [0.35, 5.45, 15.8], tgt: [4.55, 0.72, 6.00], fov: port ? 56 : 48, roof: true },
     inside:        { pos: port ? [3.84, 1.44, 3.44]  : [3.82, 1.44, 3.34], tgt: [5.52, 1.24, 1.86], fov: port ? 74 : 62, roof: true },
