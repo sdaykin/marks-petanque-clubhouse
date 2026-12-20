@@ -1268,7 +1268,7 @@
           <tbody>
             <tr><th>Interior Floor</th><td>Matte-black engineered oak planks (hard-wearing satin-matte lacquer, flush transition to black decking)</td></tr>
             <tr><th>Wall Finishes</th><td>Lower half vertical timber panelling in deep Ricard Cobalt Blue; upper half warm Provençal ochre lime-wash plaster; honey-oak dado rail &amp; skirting</td></tr>
-            <tr><th>Far-Back Ricard Bar (1,996 mm)</th><td>Bespoke Ricard-blue base units, honey-oak worktop, brushed-brass foot rail, integrated under-counter glass-door drinks fridge, overhead black-steel &amp; oak rack for <strong>8 hanging glasses</strong>, wall rail for <strong>4 inverted Ricard optics</strong></td></tr>
+            <tr><th>Far-Back Ricard Bar (1,996 mm)</th><td>Wall-to-wall fitted Ricard-blue base units (1,780 mm) with 2-tier drawers, honey-oak worktop, integrated under-counter glass-door drinks fridge (unobstructed floor access), overhead black-steel &amp; oak rack for <strong>8 hanging glasses</strong>, wall rail for <strong>4 inverted Ricard optics</strong></td></tr>
             <tr><th>Heating (No Wood Burner)</th><td>Wall-mounted matte-black vertical-column <strong>electric radiator</strong> on fused spur (1,690 mm right wall) + <span id="cs-warmer-spec">twin open brushed-brass boule-warming rails 160 mm above radiator + turned brass/oak jack dish</span></td></tr>
             <tr><th>Built-In Bench &amp; Match Wall</th><td>Left-wall upholstered bench with 2 deep Ricard-blue storage drawers, oak trophy shelf &amp; brass medal rail; interior clock-wall honey-oak peg rail with brass hook for <strong>2 × 500 mm pétanque circles</strong> &amp; fold-up café table/2 chairs</td></tr>
             <tr><th>Electrical Schedule</th><td>Armoured SWA supply to consumer unit · Dedicated fused spur for electric radiator · Weatherproof feed &amp; warm LED backlight inside Ø 1,320 mm single-hand Bristol Bus Station clock · Dimmable brass pendant, bar LED strip, fridge socket, soffit downlights &amp; festoon switch</td></tr>
@@ -1518,8 +1518,8 @@ const VIEWS_PLATES = [
   { id: 'rain_day',   label: 'Rain Day',   title: 'Rain Canopy Afternoon · Sheltered Decking & Café Table',          src: './images/final_plan/v3_rain_canopy_golden.jpg?v=17' },
   { id: 'shield_s',   label: 'Clock Wing', title: 'Clock Side Wing (+770 mm) · Matches Left Door Wing to Roofline',  src: './images/final_plan/v3_clock_shield_short.jpg?v=22' },
   { id: 'shield_f',   label: 'Full Side',  title: 'Full Right Side Wall (+1.84 m) · Enclosed Clock & Bench Shelter', src: './images/final_plan/v3_clock_shield_full.jpg?v=22' },
-  { id: 'bar',        label: 'Ricard Bar', title: 'Inside · Ricard Blue & Yellow Bar & Electric Radiator',           src: './images/final_plan/final_01_hero_ricard_optics_editorial.jpg?v=21' },
-  { id: 'optics',     label: 'Optics',     title: 'Bar Detail · 8 Hanging Glasses Up & 4 Ricard Optics Down',        src: './images/final_plan/final_01b_ricard_optics_closeup.jpg?v=21' },
+  { id: 'bar',        label: 'Ricard Bar', title: 'Inside · Ricard Blue & Yellow Bar & Electric Radiator',           src: './images/final_plan/final_01_hero_ricard_optics_editorial.jpg?v=23' },
+  { id: 'optics',     label: 'Optics',     title: 'Bar Detail · 8 Hanging Glasses Up & 4 Ricard Optics Down',        src: './images/final_plan/final_01b_ricard_optics_closeup.jpg?v=23' },
   { id: 'warmer_a',   label: 'Brass Rails',title: 'Boule Warmer · Open Brass Rails + Jack Cup above Radiator',       src: './images/final_plan/v3_warmer_a_brass_rails.jpg?v=17' },
   { id: 'warmer_b',   label: 'Oak Shelf',  title: 'Boule Warmer · Honey-Oak Shelf with 6 Brass-Lined Air Vents',     src: './images/final_plan/v3_warmer_b_oak_tray.jpg?v=17' },
   { id: 'warmer_c',   label: 'Rad Grille', title: 'Boule Warmer · Matte-Black Slotted Steel Radiator-Top Grille',    src: './images/final_plan/v3_warmer_c_radiator_grille.jpg?v=17' },
@@ -1528,23 +1528,23 @@ const VIEWS_PLATES = [
   { id: 'riviera',    label: 'Riviera',    title: 'Garden · Riviera (Blue Agapanthus, Gold Achillea & Salvia)',      src: './images/final_plan/v3_plants_riviera.jpg?v=17' },
   { id: 'kitchen',    label: 'Kitchen',    title: 'Garden · Evergreen & Kitchen (Bay Trees, Borage & Dwarf Pines)',  src: './images/final_plan/v3_plants_kitchen.jpg?v=17' },
   { id: 'cantilever', label: 'Side Angle', title: 'Side View · Sloping Black Roof & Extended Cedar Wing Wall',       src: './images/final_plan/final_00_cantilever_slope_profile.jpg?v=17' },
-  { id: 'cutaway',    label: 'Roof off',   title: 'Roof-Off View · Black Oak Floor & Ricard Bar Layout',             src: './images/final_plan/final_01_cutaway_ricard_optics.jpg?v=21' },
+  { id: 'cutaway',    label: 'Roof off',   title: 'Roof-Off View · Black Oak Floor & Ricard Bar Layout',             src: './images/final_plan/final_01_cutaway_ricard_optics.jpg?v=23' },
 ];
 
 function getPlansPlates() {
   const isRain = (roofMode === 'rain');
   return [
-    { id: 'floor',   label: 'Floor plan', title: isRain ? 'Floor Plan · Extended 1840 mm Rain Canopy Dashed Footprint' : 'Furnished Floor Plan · Exact Millimeters & Dashed 770 mm Overhang', src: './images/plans/plan_floor.jpg?v=21', hasSvg: true },
+    { id: 'floor',   label: 'Floor plan', title: isRain ? 'Floor Plan · Extended 1840 mm Rain Canopy Dashed Footprint' : 'Furnished Floor Plan · Exact Millimeters & Dashed 770 mm Overhang', src: './images/plans/plan_floor.jpg?v=23', hasSvg: true },
     { id: 'site',    label: 'Site plan',  title: 'Measured Garden Site Plan · All 6 Outer Dimensions Verified', src: './images/plans/plan_site.jpg?v=15', hasSvg: true },
     { id: 'front',   label: 'Front',      title: isRain ? 'Rain Canopy Front Elevation · 1840 mm Cover, 1 Post & Café Table' : 'Front Elevation · Bi-Folds, Ø 1320 mm Clock & Zero Posts', src: isRain ? './images/plans/plan_rain_front_elevation.jpg?v=15' : './images/plans/plan_front_elevation.jpg?v=15', hasSvg: true },
     { id: 'side',    label: 'Side slope', title: isRain ? 'Rain Canopy Side Profile · 1840 mm Shelter & Matte-Black Steel Post' : 'Side Elevation · 340 mm EPDM Roof Slope & 770 mm Cantilever', src: isRain ? './images/plans/plan_rain_side_elevation.jpg?v=15' : './images/plans/plan_side_elevation.jpg?v=15', hasSvg: true },
-    { id: 'roofoff', label: 'Roof off',   title: 'Isometric Cutaway · Interior Joinery & Sheltered Bi-Fold Alcove', src: './images/final_plan/final_01_cutaway_ricard_optics.jpg?v=21', hasSvg: false },
+    { id: 'roofoff', label: 'Roof off',   title: 'Isometric Cutaway · Interior Joinery & Sheltered Bi-Fold Alcove', src: './images/final_plan/final_01_cutaway_ricard_optics.jpg?v=23', hasSvg: false },
   ];
 }
 
 const PANO_NODES = [
   { id: 'decking', label: 'Black Decking', title: 'Black Decking · Uniform Overhang, Bi-Folds & 1.32 m Clock', file: './tour/pano_360_final_decking.jpg?v=15',            thumb: './images/final_plan/final_00_front_bifold_clock.jpg?v=15',        yaw: 0.14, pitch: -0.02 },
-  { id: 'bar',     label: 'Ricard Bar',    title: 'Inside · Far-Back Ricard Optics Bar & Electric Radiator',   file: './tour/pano_360_final_01_ricard_optics.jpg?v=21',  thumb: './images/final_plan/final_01_ricard_optics_bar_interior.jpg?v=21', yaw: 0.34, pitch: -0.05 },
+  { id: 'bar',     label: 'Ricard Bar',    title: 'Inside · Far-Back Ricard Optics Bar & Electric Radiator',   file: './tour/pano_360_final_01_ricard_optics.jpg?v=23',  thumb: './images/final_plan/final_01_ricard_optics_bar_interior.jpg?v=23', yaw: 0.34, pitch: -0.05 },
 ];
 
 let activeViewId = 'dusk';
@@ -1560,7 +1560,7 @@ const PLAN_COORDS = {
     ROOF:[[867.0,51.0],[1158.6,270.4],[1158.6,718.4],[798.6,718.4],[469.2,500.0]],
     RAIN_ROOF:[[867.0,50.9],[1158.5,270.4],[1166.9,891.2],[746.1,891.2],[380.9,607.7]],
     RAIN_POST:[1153.0,880.8],
-    BAR:[1006.4,195.6], RAD:[1121.7,432.2], SOFA:[724.2,325.1], SCALE_PX:173.9
+    BAR:[996.4,188.0], RAD:[1121.7,432.2], SOFA:[724.2,325.1], SCALE_PX:173.9
   },
   site: {
     A:[745.1,367.4], B:[1028.6,367.4], C:[1028.6,15.4], E:[575.5,198.7], F:[772.8,237.8],
@@ -1725,7 +1725,7 @@ window.copyContractorSpec = async () => {
     "INTERIOR FINISHES & M&E:",
     "• Floor: Matte-black engineered oak planks",
     "• Walls: Deep Ricard Cobalt Blue lower vertical panelling, Provençal ochre upper plaster, honey-oak trims",
-    "• Bar (1,996 mm back wall): Ricard-blue units with 2-tier drawers, oak worktop, brass foot rail, glass-door drinks fridge, overhead rack for 8 hanging glasses, 4 inverted Ricard optics",
+    "• Bar (1,996 mm back wall): Wall-to-wall fitted Ricard-blue units (1,780 mm) with 2-tier drawers, honey-oak worktop, glass-door drinks fridge (unobstructed floor access), overhead rack for 8 hanging glasses, 4 inverted Ricard optics",
     "• Heating: Wall-mounted matte-black electric column radiator (NO wood burner / NO flue) + boule warmer above",
     "• Storage: Built-in bench shifted toward bi-folds (550 mm unobstructed bar drawer pull clearance), oak trophy shelf & medal rail; interior clock-wall oak peg rail + brass hook for 2 x 500 mm pétanque circles & folded bistro table/2 chairs",
   ].join("\n");
@@ -2666,7 +2666,7 @@ const loaderEl = document.getElementById('loader');
 const loaderFill = document.getElementById('loader-fill');
 const loaderSub = document.getElementById('loader-sub');
 const loaderFallback = document.getElementById('loader-fallback');
-const GLB_UNCOMPRESSED_BYTES = 11831340; // Exact byte size of marks_pavilion.glb?v=22 (avoids gzip Content-Length mismatch!)
+const GLB_UNCOMPRESSED_BYTES = 11822860; // Exact byte size of marks_pavilion.glb?v=23 (avoids gzip Content-Length mismatch!)
 let glbDone = false;
 const slowTimer = setTimeout(() => {
   if (!glbDone && loaderFallback) loaderFallback.style.display = 'inline-flex';
@@ -2711,7 +2711,7 @@ function attachFoliageWindShader(mat) {
 }
 
 new GLTFLoader().load(
-  './marks_pavilion.glb?v=22',
+  './marks_pavilion.glb?v=23',
   (gltf) => {
     loaderFill.style.width = '94%';
     loaderSub.textContent = 'Preparing 3D scene…';
